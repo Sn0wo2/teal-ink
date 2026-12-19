@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "Teal Ink · A design system for Vue 3",
-    "description": "Teal Ink is a design system for Vue 3 built on Naive UI. Warm paper and warm black carry the page, teal is kept for primary actions, and light and dark share one set of semantic roles. A Web Components build covers plain HTML and other frameworks."
+    "title": "Teal Ink · Design documentation",
+    "description": "Teal Ink is a design language for screens of all sizes. Warm paper and ink frame the content; teal points to the next action. Use the tokens alone or choose the Vue or Web Components library."
   },
   "common": {
     "copy": "Copy",
@@ -15,17 +15,26 @@
     "skip": "Skip to content",
     "language": "中文",
     "nav": {
-      "label": "Main",
+      "label": "Design documentation",
       "colors": "Color",
       "type": "Type",
-      "components": "Components",
-      "start": "Get started"
-    },
-    "hero": {
-      "title": "Paper, ink,",
-      "titleEnd": "and one stroke of teal",
-      "lede": "Teal Ink is a design system for Vue 3 and Naive UI. Warm paper and warm black fill the page, teal is saved for the step that matters most, and light and dark share one set of semantic roles.",
-      "browse": "Browse components"
+      "components": "Component reference",
+      "start": "Integration",
+      "language": "Overview",
+      "foundations": "Foundations",
+      "patterns": "Guidelines",
+      "development": "Development",
+      "layout": "Spacing and layout",
+      "interaction": "Interaction and motion",
+      "accessibility": "Accessibility",
+      "content": "Writing and localization",
+      "imagery": "Identity and imagery",
+      "contents": "Contents",
+      "tasks": "Task patterns",
+      "navigation": "Navigation and return",
+      "search": "Search and filters",
+      "selection": "Selection and bulk actions",
+      "sync": "Offline work and conflicts"
     },
     "palette": {
       "groups": {
@@ -83,7 +92,10 @@
         "info": "Info",
         "warning": "Warning",
         "error": "Error"
-      }
+      },
+      "copyHint": "Choose a format, then select a role below. Prefer variables for interfaces.",
+      "token": "CSS variable",
+      "hex": "HEX"
     },
     "type": {
       "title": "Three typefaces, one job each",
@@ -98,21 +110,446 @@
       },
       "mono": {
         "usage": "Code and numbers"
-      }
+      },
+      "preview": "Compare your text across typefaces and sizes",
+      "scale": "Field notes"
     },
     "components": {
       "lede": "Every Naive UI component has an example in the Teal Ink theme, alongside seven Teal Ink components. Preview each one, then read its source and runtime props."
     },
     "start": {
-      "lede": "Two ways in, one design.",
+      "lede": "Try the same flow in both libraries. Tab to Archive note, press Space to archive, then Enter to undo. Focus should stay on the button.",
       "vue": "All of Naive UI in the Teal Ink theme, plus seven Teal Ink components. Wrap your app in TiProvider and the theme applies.",
       "elements": "For pages without Vue: plain HTML, jQuery, React, Svelte, or Angular. Styles come bundled.",
-      "hello": "Hello, Teal Ink"
+      "archive": "Archive note",
+      "undo": "Undo archive",
+      "active": "Note in inbox",
+      "archived": "Note archived",
+      "code": "View integration code"
     },
     "footer": {
-      "note": "Apache-2.0 licensed · Built on Naive UI",
+      "note": "Teal Ink · Apache-2.0",
       "links": "Project links",
       "top": "Back to top"
+    },
+    "guide": {
+      "lede": "Establish the reading order, then use semantic tokens for surfaces, text and action states. Save the CSS as teal-ink.css and load it on your page to follow system appearance.",
+      "space": {
+        "title": "Group with space",
+        "text": "Work in 4 px steps. Leave 8 px between a label and its input, 16 px between fields and 32 px between sections. Try space before adding a divider."
+      },
+      "action": {
+        "title": "Highlight one decision",
+        "text": "Use ink on teal for Save and a neutral button for Cancel. If saving fails, keep the draft and explain the fix beside the field rather than just turning its border red."
+      },
+      "adapt": {
+        "title": "Adapt to available space",
+        "text": "Show the outline beside the note on wide screens. On narrow screens use a drawer. On close, restore focus to its trigger and keep the reading position. Allow 44 × 44 px for touch."
+      },
+      "motion": {
+        "title": "Make changes clear",
+        "text": "Ease button states out over 160 ms. Show keyboard focus immediately and keep a mark on selected items. With reduced motion, show the final state directly."
+      },
+      "copy": "Copy light and dark CSS",
+      "access": {
+        "title": "Keep controls legible",
+        "text": "In both themes, aim for at least 4.5:1 for body text and 3:1 for essential outlines and focus rings. At 200% text size, wrap actions without clipping labels."
+      },
+      "recovery": {
+        "title": "Offer a way back",
+        "text": "After archiving, announce the result and offer Undo in place without moving focus. Before permanent deletion, name the item and consequence and focus Cancel first."
+      },
+      "keyboard": {
+        "title": "Keyboard and focus",
+        "text": "Match tab order to reading order. Keep a focus ring of at least 2 px clear of sticky navigation. Move focus inside a modal dialog on open and return it to the trigger after Escape."
+      },
+      "feedback": {
+        "title": "Screen readers and status",
+        "text": "Keep field labels visible. Connect errors with aria-describedby and focus the first invalid field after submission. Announce routine results in an existing role=\"status\" region without moving focus."
+      },
+      "collection": "Reading notes · Chapter 3",
+      "note": "Space on the page",
+      "read": "Explore type",
+      "progress": "Reading progress",
+      "surface": "Group related content on a local surface. Keep the grouping when switching themes and adjust lightness.",
+      "text": "Use primary text for headings and body copy. Vary weight and size first; reserve lower contrast for metadata.",
+      "accent": "Reserve a solid teal fill for the next action. Set ink on teal and use the adaptive accent text color for inline links.",
+      "css": "Apply tokens to native HTML",
+      "cssHint": "With a bundler, install the Vue package and import only tokens.css. No component runtime is loaded. If you copied the CSS above, replace the first import with your local path."
+    },
+    "content": {
+      "lede": "Explain what happened, then offer a next step. Name actions with a verb and object so they still make sense outside their context.",
+      "states": "Four reasons a page can be empty",
+      "hint": "Compare the condition, suggested copy and action, and recovery behavior. Avoid a generic “No data” message.",
+      "empty": {
+        "name": "First use",
+        "title": "No notes yet",
+        "body": "Write down an idea. You can organize it into a notebook later.",
+        "action": "Create note",
+        "why": "Offer a starting point. Do not suggest a failure or ask for a retry."
+      },
+      "nothing": {
+        "name": "No match",
+        "title": "No results for “teal”",
+        "body": "Try another keyword or widen the search.",
+        "action": "Clear filters",
+        "why": "Keep the query and input focus. Search again after clearing filters."
+      },
+      "offline": {
+        "name": "Offline",
+        "title": "Couldn’t sync notes",
+        "body": "Your draft is saved on this device. Sync when you’re online.",
+        "action": "Retry sync",
+        "why": "Promise local storage only after a successful write. Retries must not duplicate notes."
+      },
+      "denied": {
+        "name": "No permission",
+        "title": "This notebook is private",
+        "body": "Ask the owner for permission to read it.",
+        "action": "Request access",
+        "why": "Hide private content. Show pending requests to prevent duplicate submissions."
+      },
+      "locale": "Test with real data",
+      "localeHint": "The same date and file size vary in length, order and digits. Allow wrapping, isolate bidirectional content and format units with the locale."
+    },
+    "imagery": {
+      "lede": "Use fixed teal in the brand mark. A small detail can carry the theme in an illustration, but keep instructions and status in readable text.",
+      "brand": "Mark and clear space",
+      "clearance": "Scale the book mark proportionally. Leave at least a quarter of its width clear on each side. The dashed line marks the exclusion zone. Captions show icon size and padding per side.",
+      "zh": "Chinese lockup",
+      "en": "English lockup",
+      "crop": "Protect the subject",
+      "hint": "Change the aspect ratio and check that the teal boat stays in view.",
+      "alt": "A teal boat floats on a lake below distant mountains.",
+      "caption": "The subject sits low in this scene. Anchor the crop near the boat. For diagrams or screenshots, use contain to preserve every detail.",
+      "access": "Describe the key information in meaningful images. Use an empty alt for decoration so screen readers do not repeat nearby headings."
+    },
+    "layout": {
+      "intro": "Lay out notes so reading order survives every width. Group with the 4 px space scale, tuck the outline into a drawer when space runs out, and separate layers with surfaces and radii instead of decorative frames.",
+      "demoLabel": "Live demo",
+      "space": {
+        "label": "Space scale",
+        "base": "Base unit · 4 px",
+        "uses": {
+          "micro": "Icon inset",
+          "label": "Label to field",
+          "inset": "Control padding",
+          "field": "Between fields",
+          "card": "Inside a card",
+          "section": "Between sections",
+          "chapter": "Page chapter"
+        },
+        "specs": [
+          "Every step is a multiple of 4 px; write the token name rather than a raw pixel value.",
+          "Group related fields first, then separate larger sections with 32 px before reaching for a divider."
+        ]
+      },
+      "sim": {
+        "label": "Responsive note layout",
+        "width": "Available width",
+        "reset": "Reset width",
+        "deviceLabel": "Adaptive note preview",
+        "app": "Field notes",
+        "beside": "Beside",
+        "outline": "Outline",
+        "closeOutline": "Close outline",
+        "outlineNav": "Note list",
+        "noteRegion": "Current note",
+        "splitStatus": "{width} px · Outline stays beside the note. Resize below 600 px to move it into a drawer.",
+        "drawerStatus": "{width} px · Outline sits in a drawer. Open it, press Escape, and focus returns to the trigger.",
+        "notes": [
+          {
+            "id": "01",
+            "title": "River at dawn",
+            "meta": "Field note · 08:12",
+            "body": [
+              "The fog lifts first along the stone steps, then across the ferry ropes.",
+              "Old Zhou counts seven passengers for the last crossing, one fewer than yesterday.",
+              "He marks the time in the margin and lets the rope slip free."
+            ]
+          },
+          {
+            "id": "02",
+            "title": "Space on the page",
+            "meta": "Layout · 09:40",
+            "body": [
+              "Group a label with its field, then let 16 px separate one field from the next.",
+              "Before adding a rule, try 32 px between sections. Most dividers become unnecessary.",
+              "On wide screens the outline sits beside the note; narrow screens move it into a drawer."
+            ]
+          },
+          {
+            "id": "03",
+            "title": "A drawer for small screens",
+            "meta": "Layout · 10:05",
+            "body": [
+              "On narrow windows the outline moves into a drawer so the note keeps a readable column.",
+              "Closing the drawer returns keyboard focus to the Outline button and leaves reading position untouched.",
+              "At 200% text size the drawer still scrolls, and labels wrap instead of clipping."
+            ]
+          }
+        ],
+        "specs": [
+          "Below 600 px the outline moves into the drawer; the reading column keeps its own scroll position.",
+          "Opening moves focus to Close outline; Escape or Close returns focus to the Outline trigger.",
+          "Every interactive target in the preview is at least 44 × 44 px, including each outline row.",
+          "Resize with the slider or switch notes: focus rings stay visible and text wraps without horizontal scrolling."
+        ]
+      },
+      "surfaces": {
+        "title": "Stack surfaces by depth",
+        "text": "Start on the page base. Group related notes on a local surface, and reserve a raised surface, with its shadow, for menus and overlays that leave the reading flow. Keep the same roles as light and dark swap lightness.",
+        "label": "Surface depth",
+        "kicker": "Chapter 3 · Reading notes",
+        "noteTitle": "Space on the page",
+        "noteText": "Related notes stay together on the local surface, so the grouping survives when the theme changes.",
+        "raisedTitle": "Move to notebook",
+        "raisedText": "Floating menus use the raised surface and shadow.",
+        "specs": [
+          "Page base, local surface and raised surface keep the same semantic roles across themes, adjusting only lightness.",
+          "A raised surface uses a one-step lighter fill with --ti-shadow-floating; no blur, gradient or glow."
+        ]
+      },
+      "radii": {
+        "title": "Round by containment",
+        "text": "Use the 12 px control radius for buttons and inputs, the 20 px surface radius for panels, and a pill for tags and compact toggles. Apply the shared corner shape to keep curves in one family.",
+        "label": "Radius and corner shape",
+        "names": {
+          "control": "Controls",
+          "surface": "Panels",
+          "pill": "Tags & pills"
+        },
+        "note": "The shared corner shape keeps every curve in one family.",
+        "specs": [
+          "Use --ti-radius-control (12 px) for controls, --ti-radius-surface (20 px) for panels, and --ti-radius-pill for capsules.",
+          "Keep corner-shape: var(--ti-corner-shape) on global surfaces so mixed radii share the same superellipse curve."
+        ]
+      }
+    },
+    "interaction": {
+      "intro": "Validate while typing, keep one primary action per decision, and make every result recoverable.",
+      "demoLabel": "Live demo",
+      "form": {
+        "label": "Profile form",
+        "tip": "Clear a field or submit an invalid value. Enter taken@teal-ink.me to simulate a rejected save.",
+        "nameLabel": "Name",
+        "nameHint": "Shown on saved notes.",
+        "nameRequired": "Enter a name so the profile can be saved.",
+        "emailLabel": "Email",
+        "emailHint": "Used only for save notifications.",
+        "emailRequired": "Enter an email address.",
+        "emailInvalid": "Use an address like name@example.com.",
+        "emailTaken": "That address is already registered. Try another.",
+        "save": "Save profile",
+        "cancel": "Cancel",
+        "idle": "Draft matches the saved profile.",
+        "editing": "Unsaved changes. Save to apply, or cancel to restore the saved profile.",
+        "submitting": "Saving profile…",
+        "saved": "Profile saved.",
+        "discarded": "Changes discarded. Draft restored to the saved profile.",
+        "invalid": "Check the highlighted fields, then save again.",
+        "rejected": "Couldn’t save. Fix the email and try again.",
+        "specs": [
+          "Labels stay visible; errors appear after blur or submit.",
+          "Each error is linked with aria-describedby and specific text.",
+          "Failed submit keeps the draft and focuses the first invalid field.",
+          "Saving blocks duplicate commits; success is announced in role=\"status\"."
+        ]
+      },
+      "recovery": {
+        "label": "Feedback and recovery",
+        "statusIdle": "Actions announce changes in this status region.",
+        "notes": ["Design review notes", "Sprint checklist"],
+        "inbox": "Note in inbox",
+        "archived": "Note archived",
+        "archive": "Archive",
+        "undo": "Undo archive",
+        "delete": "Delete",
+        "confirmGroup": "Confirm permanent deletion",
+        "confirmCancel": "Cancel",
+        "confirmDelete": "Delete permanently",
+        "confirmText": "Delete “{title}”? This cannot be undone.",
+        "archivedMsg": "“{title}” archived. Undo archive stays available.",
+        "restoredMsg": "“{title}” restored to the inbox.",
+        "deletedMsg": "“{title}” deleted permanently.",
+        "empty": "No notes left.",
+        "restore": "Restore sample notes",
+        "restoredAll": "Sample notes restored.",
+        "specs": [
+          "Archive commits immediately; the same focused button becomes Undo archive.",
+          "The row changes wording, not just color, and Undo never times out.",
+          "Delete names the note, states the irreversible result, and focuses Cancel first.",
+          "Escape cancels and restores focus to the opener; after deletion focus moves to the next item or empty-state action."
+        ]
+      },
+      "motion": {
+        "label": "Motion preview",
+        "reduce": "Reduce motion",
+        "systemReduce": "Reduce motion (system setting is on)",
+        "groupLabel": "Notification delivery",
+        "options": ["Daily digest", "Mentions only"],
+        "stageLabel": "Reveal a notice to compare transitions.",
+        "show": "Reveal notice",
+        "hide": "Hide notice",
+        "notice": "Your changes were saved. The check mark and text carry the result.",
+        "normalReadout": "160 ms ease-out for state transitions; focus appears immediately.",
+        "reducedReadout": "0 ms: final state appears directly; feedback and marks remain.",
+        "chosen": "Selected {option}.",
+        "revealed": "Notice revealed.",
+        "hidden": "Notice hidden.",
+        "statusIdle": "Selection and notice changes are announced here.",
+        "specs": [
+          "State transitions use --ti-motion-duration (160 ms) and --ti-motion-easing.",
+          "Focus outlines are immediate; selected options keep a check mark and aria-pressed.",
+          "The control previews reduced motion, and @media (prefers-reduced-motion: reduce) enforces it.",
+          "Reduced motion removes timing without removing status text or live-region feedback."
+        ]
+      }
+    },
+    "accessibility": {
+      "lede": "Test the rules against real tokens and controls: contrast in both themes, focus that returns, keyboard order, 200% text and polite status updates.",
+      "calcTitle": "Contrast check",
+      "calcNote": "Opaque semantic tokens only · WCAG AA",
+      "calcModeLabel": "Theme mode",
+      "light": "Light",
+      "dark": "Dark",
+      "calcPairsLabel": "Semantic pairs",
+      "pairNames": {
+        "body": "Body",
+        "secondary": "Secondary",
+        "primary": "Action",
+        "accent": "Accent",
+        "focus": "Focus",
+        "error": "Error"
+      },
+      "calcForeground": "Foreground",
+      "calcBackground": "Background",
+      "swap": "Swap",
+      "swapLabel": "Swap foreground and background",
+      "calcRatio": "Contrast ratio",
+      "calcNormal": "Body text ≥ 4.5:1",
+      "calcLarge": "Large text, focus & controls ≥ 3:1",
+      "pass": "Pass",
+      "fail": "Fail",
+      "calcSampleTitle": "Readable by default",
+      "calcSampleText": "Check labels, actions and focus rings in both themes.",
+      "calcFootnote": "Only opaque semantic tokens are listed; borderSubtle and shadow values are excluded.",
+      "zoomTitle": "Text at 200%",
+      "zoomNote": "The viewport stays the same width; only the text size changes.",
+      "zoomLabel": "Text size",
+      "zoomEyebrow": "Inbox · Note",
+      "zoomHeading": "Last ferry at dusk",
+      "zoomBody": "Seven passengers waited in the fog.",
+      "zoomCancel": "Cancel",
+      "zoomArchive": "Archive note",
+      "zoomFootnote": "Actions wrap instead of clipping; every control stays inside the card.",
+      "focusTitle": "Focus enters and returns",
+      "focusNote": "A modal dialog takes focus on open. Escape closes it and returns focus to the trigger.",
+      "focusMeta": "2 px focus ring",
+      "openDialog": "Open dialog",
+      "focusHint": "closes and returns focus",
+      "dialog": {
+        "eyebrow": "Draft · Delete",
+        "title": "Delete this draft?",
+        "text": "This demo keeps the draft. Focus starts on Keep editing and returns to Open dialog when the dialog closes.",
+        "keep": "Keep editing",
+        "discard": "Discard draft"
+      },
+      "keysTitle": "One tab stop, arrows inside",
+      "keysNote": "Tab enters the selected tab; Left, Right, Home and End move and activate; Tab then moves into the panel.",
+      "keysLabel": "Reading order steps",
+      "tabs": {
+        "trigger": {
+          "label": "Trigger",
+          "title": "Trigger",
+          "text": "Tab reaches the trigger first. Enter or Space opens the layer."
+        },
+        "inside": {
+          "label": "Inside",
+          "title": "Inside",
+          "text": "Focus moves to the first control inside. Escape closes the layer."
+        },
+        "return": {
+          "label": "Return",
+          "title": "Return",
+          "text": "Closing returns focus to the trigger, never to the top of the page."
+        }
+      },
+      "statusTitle": "Explain errors, announce results",
+      "statusNote": "Submit empty to see the linked error and focus move; submit a title to update the status region while focus stays on Save.",
+      "fieldLabel": "Note title",
+      "fieldPlaceholder": "e.g. Ferry timetable",
+      "fieldHint": "Keep the label visible. 24 characters max.",
+      "titleRequired": "Enter a note title before saving.",
+      "save": "Save note",
+      "liveLabel": "Live region",
+      "statusIdle": "Routine results appear here.",
+      "saved": "Saved “{title}” to drafts."
+    },
+    "tasks": {
+      "good": "Prefer",
+      "bad": "Avoid",
+      "test": "Walkthrough",
+      "navigation": {
+        "intro": "A note looks the same whether opened from Recents or from search, but Back leads somewhere different. Trace the arrival path before choosing navigation controls.",
+        "first": "Recents",
+        "next": "White space · Chapter 3",
+        "last": "Back to Recents · Item 12",
+        "title1": "Destinations or views?",
+        "body1": "Library, Notes and Settings support independent tasks and deserve stable destinations. All and Unread are views of one collection. Keep them near its heading. Preserve the sort order when switching views, and the view when changing the sort order.",
+        "title2": "Adapt the layout, keep the path",
+        "body2": "Show contents beside the text when space permits. Mark the current chapter with weight and a selection indicator. When only one pane fits, keep the text in view. Reopen contents at the current chapter, not the cover.",
+        "title3": "Plan for direct links",
+        "body3": "A shared link may have no previous in-app page. Offer an explicit parent link such as View book without overriding browser Back. If a chapter was removed, explain why and link to the surviving contents.",
+        "good": "Restore focus and scroll position to item 12",
+        "bad": "Return to the default shelf and make the reader search again",
+        "test": "Open a filtered item by keyboard, narrow the window and go back. Check the filter, current item and focus. Open the same link in a fresh tab and locate the book contents."
+      },
+      "search": {
+        "intro": "Readers may remember a phrase but not the book. Establish where search runs before offering ways to narrow it. A result count only makes sense alongside its criteria.",
+        "first": "All notes · White space",
+        "next": "Favorites only · 0 results",
+        "last": "Remove Favorites · 8 results",
+        "title1": "Keep scope visible",
+        "body1": "Placeholder text disappears as people type. Label the field Search this book and offer Search all notes above results. Carry the query across scopes and keep focus in the field so readers can refine it.",
+        "title2": "Show why each result matched",
+        "body2": "Emphasize matching words in a title. For a body match, show a short excerpt on either side and include the chapter name. Use weight or a subtle highlight rather than a teal row that looks selected.",
+        "title3": "Distinguish no matches from no response",
+        "body3": "Wait for input composition to finish. Only the latest query can replace results. On failure, keep the phrase and offer Retry. Suggest relaxing a filter only after a successful query returns no matches.",
+        "good": "No favorites match. View all 8 matching notes",
+        "bad": "Nothing found. Reset everything and return home",
+        "test": "Compose two queries and let the first response arrive last. Check that both the list and announcement reflect the second. Remove filters one by one without losing the phrase."
+      },
+      "selection": {
+        "intro": "Keyboard focus, the open note and checked items can coexist. Give each a distinct visual cue so readers know what an action will affect before committing.",
+        "first": "20 selected on this page",
+        "next": "Extend to all 86 matches",
+        "last": "Archive 86 notes",
+        "title1": "Separate reading from selection",
+        "body1": "Use a title link to open a note and a checkbox to select it. Focus follows the keyboard, an indicator marks the open note and checks show membership. A single click should never both open details and change the batch.",
+        "title2": "Define what All includes",
+        "body2": "Select the current page first, then offer to extend to all matches. Show a mixed header checkbox for partial selection. If filtering hides selected items, report how many are hidden and offer to act on visible items alone.",
+        "title3": "Respond to partial success",
+        "body3": "Remove successfully archived items and keep failures checked. A network failure calls for retry, while a read-only note needs permission. Separate those outcomes so the 84 completed items are not submitted again.",
+        "good": "84 archived. 1 to retry, 1 read-only",
+        "bad": "Action failed. Select all notes again",
+        "test": "Check two notes and open a third by keyboard. The count should remain two. Fail one archive and verify that Retry targets only that note and focus stays on a visible control."
+      },
+      "sync": {
+        "intro": "When writing, the first question is whether the words are safe. A local save, a cloud update and availability on another device are distinct promises. Report only what is confirmed.",
+        "first": "14:08 · Saved on device",
+        "next": "14:12 · Another version found",
+        "last": "14:15 · Both versions kept",
+        "title1": "Place feedback by impact",
+        "body1": "Mark a pending upload beside the note title without covering the editor. If the whole library is offline, explain at library level what remains available. Interrupt only when continuing would lose text.",
+        "title2": "Protect the draft before comparing",
+        "body2": "When two devices edit the same passage, show device, edit time and changed text for each. Compare side by side on wide screens and stack by passage with repeated source labels on narrow ones. Device clocks can disagree, so timestamps alone cannot decide which copy wins.",
+        "title3": "Allow a decision later",
+        "body3": "Offer Keep both so merging can wait. Before replacement, name the surviving copy and explain whether the other is recoverable. If local storage fails too, offer Copy text or Export immediately instead of showing a stale success message.",
+        "good": "Saved on this device. Sync will resume online",
+        "bad": "Saved and up to date on every device",
+        "test": "Edit offline, reopen the note and change the same passage on another device. Reconnect and locate both copies. Separately exhaust local storage and verify that unsaved text can still be copied."
+      }
     }
   },
   "workshop": {

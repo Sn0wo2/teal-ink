@@ -46,7 +46,6 @@ watchEffect(() => {
 
 <style lang="scss">
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 96px;
   scrollbar-color: var(--ti-color-border) var(--ti-color-canvas);
 }
@@ -67,7 +66,7 @@ body {
   mask: var(--icon) center / contain no-repeat;
 }
 
-@media (max-width: 720px) {
-  html { scroll-padding-top: var(--ti-space-4); }
+@media (max-width: 1100px) {
+  html { scroll-padding-top: 64px; }
 }
 </style>

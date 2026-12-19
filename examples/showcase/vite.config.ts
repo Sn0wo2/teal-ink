@@ -8,5 +8,5 @@ export default defineConfig({
     conditions: ["teal-ink-source", "module", "browser", "development|production"],
     dedupe: ["vue"],
   },
-  optimizeDeps: { exclude: ["@teal-ink/vue"] },
+  optimizeDeps: { exclude: ["@teal-ink/vue", "@teal-ink/elements"] },
 })
