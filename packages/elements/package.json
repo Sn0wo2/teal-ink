@@ -18,7 +18,8 @@
     "directory": "packages/elements"
   },
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "sideEffects": [
     "./dist/register.js",
@@ -30,6 +31,7 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "teal-ink-source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
