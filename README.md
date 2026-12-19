@@ -2,11 +2,11 @@
 
 <img src="examples/showcase/public/brand/logo-horizontal-en.svg" alt="Teal Ink" width="200" />
 
-Paper, ink, and one stroke of teal: a design system for Vue 3, built on Naive UI.
+Paper, ink, and one stroke of teal: a design language independent of any framework. Use the standalone CSS tokens (`@teal-ink/vue/tokens.css`) or the Vue and Web Components libraries.
 
-[Live preview](https://teal-ink.me0wo.cc/) · [Design spec](AGENTS.md)
+[Design documentation](https://teal-ink.me0wo.cc/) · [Design spec](AGENTS.md)
 
-<img src=".github/assets/showcase-light.png" alt="The Teal Ink showcase in light mode" width="49%" /><img src=".github/assets/showcase-dark.png" alt="The Teal Ink showcase in dark mode" width="49%" />
+<img src=".github/assets/showcase-light.png" alt="Teal Ink design documentation in light mode" width="49%" /><img src=".github/assets/showcase-dark.png" alt="Teal Ink design documentation in dark mode" width="49%" />
 
 </div>
 
