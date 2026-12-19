@@ -86,16 +86,32 @@ export const themes = {
   },
 } as const
 
+export const colorGroups = {
+  surfaces: ["canvas", "surface", "raised", "text", "textSecondary"],
+  accent: ["accent", "accentHover", "accentPressed", "accentText", "onAccent", "support"],
+  lines: ["border", "borderStrong", "borderSubtle", "selection", "onSelection", "focus"],
+  states: ["success", "info", "warning", "error"],
+} as const satisfies Record<string, readonly (keyof typeof themes.light)[]>
+
 const kebab = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
+
+export const colorVariables = Object.freeze(
+  Object.fromEntries(
+    Object.keys(themes.light)
+      .filter((role) => role !== "shadowFloating")
+      .map((role) => [role, `--ti-color-${kebab(role)}`]),
+  ) as Record<Exclude<keyof typeof themes.light, "shadowFloating">, `--ti-color-${string}`>,
+)
 
 export function createCssVariables(theme: TiTheme): Record<`--ti-${string}`, string> {
   return Object.fromEntries([
     ...Object.entries(palette).map(([key, value]) => [`--ti-palette-${key}`, value]),
     ...Object.entries(foundations).map(([key, value]) => [`--ti-${kebab(key)}`, value]),
-    ...Object.entries(themes[theme]).map(([key, value]) => [
-      `--ti-${key === "shadowFloating" ? "shadow-floating" : `color-${kebab(key)}`}`,
-      value,
+    ...Object.entries(colorVariables).map(([role, variable]) => [
+      variable,
+      themes[theme][role as keyof typeof colorVariables],
     ]),
+    ["--ti-shadow-floating", themes[theme].shadowFloating],
     ...[1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24].map((step) => [`--ti-space-${step}`, `${step * 4}px`]),
   ])
 }
