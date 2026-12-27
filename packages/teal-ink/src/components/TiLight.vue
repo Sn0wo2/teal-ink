@@ -16,7 +16,7 @@ const targets = [
 	".n-button, .n-a, .n-base-close, .n-base-clear, .n-float-button, .n-float-button-group, .n-back-top, .n-breadcrumb-item--clickable .n-breadcrumb-item__link",
 	".n-input, .n-base-selection, .n-checkbox, .n-radio, .n-radio-button, .n-switch, .n-color-picker, .n-upload-dragger, .n-date-panel-date, .n-date-panel-month, .n-date-panel-year",
 	".n-slider, .n-rate, .n-rate__item, .n-tabs-tab, .n-pagination-item, .n-tree-node-switcher, .n-collapse-item__header, .n-calendar-cell, .n-data-table-th",
-	".n-card, .n-tag, .n-alert, .n-dialog, .n-drawer, .n-message, .n-notification, .n-popover",
+	".n-element, .n-card, .n-tag, .n-alert, .n-dialog, .n-drawer, .n-message, .n-notification, .n-popover",
 	".n-carousel__slide, .n-carousel__dot, .n-carousel__arrow, .n-image, .n-ellipsis, .n-avatar, .n-thing, .n-step, .n-timeline-item, .n-progress, .n-statistic",
 ].join(", ")
 
