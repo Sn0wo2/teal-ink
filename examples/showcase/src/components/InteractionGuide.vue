@@ -1,10 +1,13 @@
 <script lang="tsx">
 import { foundations, NSwitch, TiButton, TiInput } from "@teal-ink/vue"
-import { Transition, defineComponent, computed, nextTick, onBeforeUnmount, reactive, ref } from "vue"
+import { useMediaQuery } from "@vueuse/core"
+import { Transition, defineComponent, computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 
-import type en from "../assets/i18n/en.json"
-
+import type en from "../../public/i18n/en.json"
+import GuideChecks from "./GuideChecks.vue"
+import GuideOptions from "./GuideOptions.vue"
+import ShowcaseIcon from "./ShowcaseIcon.vue"
 export default defineComponent(() => {
 	type FormState = "idle" | "editing" | "submitting" | "saved" | "discarded" | "invalid" | "rejected"
 	type NoteState = { id: number; archived: boolean; confirming: boolean }
@@ -163,8 +166,7 @@ export default defineComponent(() => {
 		notesEl.value?.querySelector<HTMLElement>("[data-row-action]")?.focus()
 	}
 
-	const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-	const prefersReduced = ref(motionQuery.matches)
+	const prefersReduced = useMediaQuery("(prefers-reduced-motion: reduce)")
 	const reduceDemo = ref(false)
 	const effectiveReduced = computed(() => prefersReduced.value || reduceDemo.value)
 	const replay = ref(0)
@@ -199,10 +201,9 @@ export default defineComponent(() => {
 		return m.statusIdle
 	})
 
-	function syncReducedPreference() {
+	watch(prefersReduced, () => {
 		replay.value = 0
-		prefersReduced.value = motionQuery.matches
-	}
+	})
 
 	function chooseMotion(index: number) {
 		choice.value = index
@@ -214,9 +215,7 @@ export default defineComponent(() => {
 		motionLive.value = { kind: noticeOpen.value ? "revealed" : "hidden" }
 	}
 
-	motionQuery.addEventListener("change", syncReducedPreference)
 	onBeforeUnmount(() => {
-		motionQuery.removeEventListener("change", syncReducedPreference)
 		if (saveTimer !== undefined) window.clearTimeout(saveTimer)
 	})
 	return () => (
@@ -305,14 +304,7 @@ export default defineComponent(() => {
 					<p class="feedback" role="status" aria-live="polite" aria-atomic="true">
 						{formStatus.value}
 					</p>
-					<details>
-						<summary>{t("showcase.checks")}</summary>
-						<ul class="specs">
-							{copy.value.form.specs.map((spec) => (
-								<li key={spec}>{spec}</li>
-							))}
-						</ul>
-					</details>
+					<GuideChecks items={copy.value.form.specs} />
 				</form>
 			</article>
 			<article class="rule">
@@ -421,14 +413,7 @@ export default defineComponent(() => {
 					<p class="feedback" role="status" aria-live="polite" aria-atomic="true">
 						{recoveryStatus.value}
 					</p>
-					<details>
-						<summary>{t("showcase.checks")}</summary>
-						<ul class="specs">
-							{copy.value.recovery.specs.map((spec) => (
-								<li key={spec}>{spec}</li>
-							))}
-						</ul>
-					</details>
+					<GuideChecks items={copy.value.recovery.specs} />
 				</div>
 			</article>
 			<article class="rule">
@@ -462,26 +447,16 @@ export default defineComponent(() => {
 									<strong>{name}</strong>
 								</div>
 							))}
-							<span class="ribbon" />
+							<ShowcaseIcon name="ribbon" class="ribbon" />
 						</div>
 					</div>
-					<fieldset class="segmented" aria-label={copy.value.motion.groupLabel}>
-						{copy.value.motion.options.map((option, index) => (
-							<button
-								key={index}
-								type="button"
-								class="segment ti-light"
-								disabled={noticeOpen.value}
-								aria-pressed={choice.value === index}
-								onClick={() => chooseMotion(index)}
-							>
-								<span class="segment__mark" aria-hidden="true">
-									{choice.value === index ? "✓" : ""}
-								</span>
-								<span>{option}</span>
-							</button>
-						))}
-					</fieldset>
+					<GuideOptions
+						label={copy.value.motion.groupLabel}
+						options={copy.value.motion.options}
+						selected={choice.value}
+						disabled={noticeOpen.value}
+						onSelect={chooseMotion}
+					/>
 					<div class="motion-stage">
 						<div class="motion-stage__head">
 							<p>{copy.value.motion.stageLabel}</p>
@@ -553,11 +528,7 @@ export default defineComponent(() => {
 							))}
 						</div>
 						<p>{copy.value.motion.spring}</p>
-						<ul class="specs">
-							{copy.value.motion.specs.map((spec) => (
-								<li key={spec}>{spec}</li>
-							))}
-						</ul>
+						<GuideChecks items={copy.value.motion.specs} inline={true} />
 					</details>
 				</div>
 			</article>
@@ -612,8 +583,7 @@ export default defineComponent(() => {
 	left: calc(25% - 8px)
 	width: 16px
 	height: 28px
-	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%)
-	background: var(--ti-color-accent-text)
+	color: var(--ti-color-accent-text)
 	transform: translateX(calc(var(--page) * 50cqw))
 	transition: transform var(--demo-motion) var(--ti-motion-easing)
 
@@ -851,56 +821,6 @@ export default defineComponent(() => {
 	font-size: var(--ti-font-size-label)
 	line-height: 1.4
 
-.segmented
-	display: grid
-	grid-template-columns: unquote("repeat(auto-fit, minmax(min(100%, 9rem), 1fr))")
-	gap: var(--ti-space-2)
-	min-inline-size: 0
-	margin: 0
-	padding: 0
-	border: 0
-
-.segment
-	display: inline-flex
-	align-items: center
-	justify-content: flex-start
-	gap: var(--ti-space-2)
-	min-width: 44px
-	min-height: 44px
-	padding: var(--ti-space-2)
-	border: 0
-	border-radius: var(--ti-radius-control)
-	corner-shape: var(--ti-corner-shape)
-	background: var(--ti-color-raised)
-	color: var(--ti-color-text)
-	font: unquote("500 var(--ti-font-size-label) / 1.4 var(--ti-font-sans)")
-	text-align: left
-	cursor: pointer
-	&:disabled
-		cursor: default
-	transition: background-color var(--demo-motion) var(--ti-motion-easing),
-    color var(--demo-motion) var(--ti-motion-easing)
-	&:hover
-		background-color: var(--ti-well)
-	&[aria-pressed="true"]
-		background: var(--ti-color-selection)
-		color: var(--ti-color-on-selection)
-	&:focus-visible
-		outline: 2px solid var(--ti-color-focus)
-		outline-offset: 2px
-
-.segment__mark
-	display: inline-grid
-	place-items: center
-	flex: none
-	width: 1.125rem
-	height: 1.125rem
-	border: 1px solid currentColor
-	border-radius: 0.3rem
-	font-size: 0.75rem
-	font-weight: 700
-	line-height: 1
-
 .motion-demo--reduced
 	--demo-motion: 0ms
 
@@ -994,28 +914,6 @@ export default defineComponent(() => {
 		margin-top: 0.45em
 		border-radius: 50%
 		background: var(--ti-color-accent-text)
-
-.specs
-	display: grid
-	gap: var(--ti-space-2)
-	padding: var(--ti-space-3) 0 0
-	border-top: 1px solid var(--ti-color-border-subtle)
-	list-style: none
-	color: var(--ti-color-text-secondary)
-	font-size: var(--ti-font-size-label)
-	line-height: 1.55
-	li
-		position: relative
-		padding-left: var(--ti-space-4)
-	li::before
-		content: ""
-		position: absolute
-		top: 0.55em
-		left: 0
-		width: 6px
-		height: 6px
-		border-radius: 50%
-		background: var(--ti-color-border-strong)
 
 @media (max-width: 360px)
 	.demo

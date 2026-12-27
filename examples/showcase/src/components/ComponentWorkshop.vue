@@ -443,6 +443,7 @@ code
 .directory__item
 	display: flex
 	flex-wrap: wrap
+	align-content: center
 	align-items: baseline
 	gap: 0 var(--ti-space-2)
 	width: 100%
@@ -605,6 +606,36 @@ code
 	.preview:not(.preview--frame)
 		min-height: 320px
 		padding: var(--ti-space-4)
+
+@container (max-width: 520px)
+	.workbench, .stage__head
+		gap: var(--ti-space-3)
+	.stage__head
+		display: grid
+		grid-template-columns: minmax(0, 1fr)
+	.stage__title
+		font-size: 1.25rem
+	.views
+		display: grid
+		grid-template-columns: repeat(3, minmax(0, 1fr))
+		button
+			min-height: 44px
+			min-width: 0
+			padding-inline: var(--ti-space-1)
+	.stage__body
+		margin-top: var(--ti-space-3)
+	.preview:not(.preview--frame)
+		min-height: unquote("min(280px, 45svh)")
+		padding: var(--ti-space-3)
+	.preview__tools
+		flex-wrap: wrap
+		gap: var(--ti-space-2)
+	.code__content, .api__table
+		max-height: 60dvh
+	.api > section
+		min-width: 0
+	.api__table :deep(table)
+		min-width: 30rem
 
 @media (pointer: coarse)
 	.directory__item

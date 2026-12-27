@@ -1,20 +1,12 @@
 <script lang="tsx">
 import { foundations, TiButton, TiTag } from "@teal-ink/vue"
-import {
-	Transition,
-	defineComponent,
-	computed,
-	nextTick,
-	onBeforeUnmount,
-	onMounted,
-	ref,
-	useTemplateRef,
-	watch,
-} from "vue"
+import { useElementSize } from "@vueuse/core"
+import { Transition, defineComponent, computed, nextTick, ref, useTemplateRef, watch } from "vue"
 import { useI18n } from "vue-i18n"
 
-import type en from "../assets/i18n/en.json"
-
+import type en from "../../public/i18n/en.json"
+import GuideChecks from "./GuideChecks.vue"
+import ShowcaseIcon from "./ShowcaseIcon.vue"
 export default defineComponent(() => {
 	const glass = ref(true)
 	const rightLight = ref(false)
@@ -49,11 +41,10 @@ export default defineComponent(() => {
 	const drawerLayer = useTemplateRef<HTMLDivElement>("drawerLayer")
 	const notePage = useTemplateRef<HTMLDivElement>("notePage")
 
-	const hostWidth = ref(0)
+	const { width: hostWidth } = useElementSize(stageEl)
 	const simWidth = ref(720)
 	const drawerOpen = ref(false)
 	const activeNote = ref(0)
-	let resizeObserver: ResizeObserver | undefined
 
 	const sliderMax = computed(() => {
 		const width = Math.floor(hostWidth.value || 720)
@@ -139,19 +130,9 @@ export default defineComponent(() => {
 		page.scrollTop = Math.max(0, page.scrollHeight - page.clientHeight) * progress
 	})
 
-	onMounted(() => {
-		const stage = stageEl.value
-		if (!stage || typeof ResizeObserver === "undefined") return
-		resizeObserver = new ResizeObserver((entries) => {
-			const entry = entries[0]
-			if (!entry) return
-			hostWidth.value = Math.floor(entry.contentRect.width)
-			if (simWidth.value > sliderMax.value) simWidth.value = sliderMax.value
-		})
-		resizeObserver.observe(stage)
+	watch(sliderMax, (max) => {
+		if (simWidth.value > max) simWidth.value = max
 	})
-
-	onBeforeUnmount(() => resizeObserver?.disconnect())
 	return () => (
 		<section
 			id="layout"
@@ -195,14 +176,7 @@ export default defineComponent(() => {
 							</li>
 						))}
 					</ol>
-					<details>
-						<summary>{t("showcase.checks")}</summary>
-						<ul class="specs">
-							{copy.value.space.specs.map((spec) => (
-								<li key={spec}>{spec}</li>
-							))}
-						</ul>
-					</details>
+					<GuideChecks items={copy.value.space.specs} />
 				</div>
 			</article>
 			<article class="rule">
@@ -263,11 +237,7 @@ export default defineComponent(() => {
 										aria-controls={drawerOpen.value ? "layout-note-outline" : undefined}
 										onClick={toggleDrawer}
 									>
-										<span class="outline-trigger__icon" aria-hidden="true">
-											<i />
-											<i />
-											<i />
-										</span>
+										<ShowcaseIcon name="menu" />
 										<span>{copy.value.sim.outline}</span>
 									</button>
 								)}
@@ -337,14 +307,7 @@ export default defineComponent(() => {
 						<span class="simulator__dot" aria-hidden="true" />
 						<span>{t(`showcase.layout.sim.${mode.value}Status`, { width: effectiveWidth.value })}</span>
 					</p>
-					<details>
-						<summary>{t("showcase.checks")}</summary>
-						<ul class="specs">
-							{copy.value.sim.specs.map((spec) => (
-								<li key={spec}>{spec}</li>
-							))}
-						</ul>
-					</details>
+					<GuideChecks items={copy.value.sim.specs} />
 				</div>
 			</article>
 			<article class="rule">
@@ -392,6 +355,7 @@ export default defineComponent(() => {
 						))}
 					</div>
 					<div class="covers" style={{ "--paper": papers[tint.value] }}>
+						<ShowcaseIcon name="covers" />
 						<div
 							class={["receipt", { "ti-glass": glass.value }]}
 							style={rightLight.value ? { "--ti-glass-light": "240deg" } : undefined}
@@ -400,11 +364,7 @@ export default defineComponent(() => {
 							<p>{copy.value.surfaces.sample}</p>
 						</div>
 					</div>
-					<ul class="specs">
-						{copy.value.surfaces.specs.map((spec) => (
-							<li key={spec}>{spec}</li>
-						))}
-					</ul>
+					<GuideChecks items={copy.value.surfaces.specs} inline={true} />
 				</div>
 			</article>
 			<article class="rule">
@@ -419,7 +379,10 @@ export default defineComponent(() => {
 							{radiusShapes.map((shape) => (
 								<div key={shape.key} class="radius-card">
 									<div class="radius-card__stage" aria-hidden="true">
-										<span class={["radius-shape", `radius-shape--${shape.key}`]} />
+										<ShowcaseIcon
+											name={shape.key}
+											class={["radius-shape", `radius-shape--${shape.key}`]}
+										/>
 									</div>
 									<p class="radius-card__name">{copy.value.radii.names[shape.key]}</p>
 									<p class="radius-card__meta">
@@ -433,14 +396,7 @@ export default defineComponent(() => {
 							))}
 						</div>
 					</div>
-					<details>
-						<summary>{t("showcase.checks")}</summary>
-						<ul class="specs">
-							{copy.value.radii.specs.map((spec) => (
-								<li key={spec}>{spec}</li>
-							))}
-						</ul>
-					</details>
+					<GuideChecks items={copy.value.radii.specs} />
 				</div>
 			</article>
 		</section>
@@ -631,16 +587,6 @@ export default defineComponent(() => {
 		outline: 2px solid var(--ti-color-focus)
 		outline-offset: 2px
 
-.outline-trigger__icon
-	display: grid
-	gap: 2px
-	inline-size: 12px
-	i
-		display: block
-		block-size: 2px
-		border-radius: 1px
-		background: currentColor
-
 .device__body
 	position: relative
 	display: grid
@@ -685,7 +631,7 @@ export default defineComponent(() => {
 
 .outline__item
 	display: flex
-	align-items: flex-start
+	align-items: center
 	gap: var(--ti-space-2)
 	inline-size: 100%
 	min-height: 44px
@@ -711,7 +657,6 @@ export default defineComponent(() => {
 
 .outline__num
 	flex: none
-	margin-top: 0.15em
 	color: inherit
 	font: unquote("400 var(--ti-font-size-caption) / 1.4 var(--ti-font-mono)")
 	opacity: 0.72
@@ -882,23 +827,13 @@ export default defineComponent(() => {
 	padding: var(--ti-space-16) var(--ti-space-3)
 	background: var(--ti-color-selection)
 	border-radius: var(--ti-radius-surface)
-	&::before, &::after
-		content: ""
+	svg
 		position: absolute
+		inset: 0
+		width: 100%
+		height: 100%
 		z-index: -1
-		top: 12%
-		left: 18%
-		width: 45%
-		height: 125%
-		border-radius: var(--ti-radius-control)
-		background: var(--ti-color-support)
-		transform: rotate(-12deg)
-		box-shadow: var(--ti-shadow-floating)
-	&::after
-		left: 40%
-		top: 18%
-		transform: rotate(9deg)
-		background: linear-gradient(to right, transparent 9%, var(--ti-color-on-accent) 9% 10%, transparent 10%), var(--paper)
+		filter: drop-shadow(0 4px 6px var(--ti-color-border))
 .receipt
 	display: grid
 	gap: var(--ti-space-2)
@@ -937,85 +872,24 @@ export default defineComponent(() => {
 	background: var(--ti-color-canvas)
 
 .radius-shape
-	position: relative
-	display: flex
-	align-items: center
-	justify-content: center
-	gap: 6px
-	max-inline-size: 100%
-
-.radius-shape--control
-	inline-size: 4.75rem
-	block-size: 2rem
-	justify-content: flex-start
-	padding-inline: 8px
-	border: 1px solid var(--ti-color-border-strong)
-	border-radius: var(--ti-radius-control)
+	width: 4.75rem
+	height: 2rem
+	max-width: 100%
+	border: 1px solid var(--ti-color-border)
+	color: var(--ti-color-border-strong)
 	corner-shape: var(--ti-corner-shape)
 	background: var(--ti-color-raised)
-	&::before
-		content: ""
-		flex: none
-		inline-size: 1rem
-		block-size: 1rem
-		border: 1px solid var(--ti-color-border)
-		border-radius: 50%
-		background: var(--ti-color-selection)
-	&::after
-		content: ""
-		inline-size: 1.5rem
-		block-size: 0.375rem
+	&--control
+		border-color: currentColor
+		border-radius: var(--ti-radius-control)
+	&--surface
+		width: 5.25rem
+		height: 4rem
+		border-radius: var(--ti-radius-surface)
+		background: var(--ti-color-surface)
+	&--pill
+		height: 1.75rem
 		border-radius: var(--ti-radius-pill)
-		background: var(--ti-color-border-strong)
-		opacity: 0.55
-
-.radius-shape--surface
-	flex-direction: column
-	align-items: flex-start
-	gap: 6px
-	inline-size: 5.25rem
-	block-size: 4rem
-	padding: 0.75rem 0.625rem
-	border: 1px solid var(--ti-color-border)
-	border-radius: var(--ti-radius-surface)
-	corner-shape: var(--ti-corner-shape)
-	background: var(--ti-color-surface)
-	&::before
-		content: ""
-		inline-size: 100%
-		block-size: 0.375rem
-		border-radius: var(--ti-radius-pill)
-		background: var(--ti-color-border-strong)
-		opacity: 0.5
-	&::after
-		content: ""
-		inline-size: 62%
-		block-size: 0.375rem
-		border-radius: var(--ti-radius-pill)
-		background: var(--ti-color-border-strong)
-		opacity: 0.32
-
-.radius-shape--pill
-	inline-size: 4.75rem
-	block-size: 1.75rem
-	padding-inline: 0.75rem
-	border: 1px solid var(--ti-color-border)
-	border-radius: var(--ti-radius-pill)
-	corner-shape: var(--ti-corner-shape)
-	background: var(--ti-color-raised)
-	&::before
-		content: ""
-		inline-size: 0.5rem
-		block-size: 0.5rem
-		border-radius: 50%
-		background: var(--ti-color-accent-text)
-	&::after
-		content: ""
-		inline-size: 1.75rem
-		block-size: 0.375rem
-		border-radius: var(--ti-radius-pill)
-		background: var(--ti-color-border-strong)
-		opacity: 0.55
 
 .radius-card__name
 	margin-top: var(--ti-space-1)
@@ -1038,29 +912,6 @@ export default defineComponent(() => {
 	span
 		font-variant-numeric: tabular-nums
 		white-space: nowrap
-
-.specs
-	display: grid
-	gap: var(--ti-space-2)
-	margin: 0
-	padding: var(--ti-space-3) 0 0
-	border-top: 1px solid var(--ti-color-border-subtle)
-	color: var(--ti-color-text-secondary)
-	font-size: var(--ti-font-size-label)
-	line-height: 1.55
-	list-style: none
-	li
-		position: relative
-		padding-left: var(--ti-space-4)
-	li::before
-		content: ""
-		position: absolute
-		top: 0.55em
-		left: 0
-		inline-size: 6px
-		block-size: 6px
-		border-radius: 50%
-		background: var(--ti-color-border-strong)
 
 @container layout-guide (max-width: 560px)
 	.space-row

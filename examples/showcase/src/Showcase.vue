@@ -1,6 +1,7 @@
 <script lang="tsx">
 import { TiLogo, TiThemeSwitch, useTiTheme } from "@teal-ink/vue"
 import { themes } from "@teal-ink/vue/tokens"
+import { useEventListener, useMediaQuery } from "@vueuse/core"
 import {
 	nextTick,
 	computed,
@@ -21,6 +22,7 @@ import { loading } from "./components/AsyncPlaceholder.vue"
 import IntegrationGuide from "./components/IntegrationGuide.vue"
 import InteractionGuide from "./components/InteractionGuide.vue"
 import LayoutGuide from "./components/LayoutGuide.vue"
+import ShowcaseIcon from "./components/ShowcaseIcon.vue"
 import VisualFoundations from "./components/VisualFoundations.vue"
 import { examples } from "./examples"
 
@@ -48,25 +50,7 @@ export default defineComponent(() => {
 		date: new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(Date.UTC(2026, 8, 18)),
 		size: new Intl.NumberFormat(lang, { style: "unit", unit: "megabyte" }).format(1820.5),
 	}))
-	const symbols: Record<string, string> = {
-		language: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
-		colors: "M12 3a9 9 0 1 0 0 18q3 0 2-3t3-3q4 0 4-4c0-4-4-8-9-8ZM7 11h1m2-4h1m4 1h1",
-		type: "M3 5h12M9 5v14m-3 0h6m1-8h8m-4 0v8m-2 0h4",
-		imagery: "M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm-2 12 5-5 5 5 3-3 5 5M15 8h1",
-		layout: "M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm4 0v16m0-10h12",
-		interaction: "M3 19C11 19 8 5 21 5m-5-3 5 3-3 5M3 14h2m-2-5h4",
-		content: "M4 6h16M4 12h16M4 18h10",
-		accessibility: "M10 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M3 8q9 3 18 0m-9 2v4l-4 7m4-7 4 7",
-		navigation: "M21 3 3 11l8 2 2 8 8-18Z",
-		search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
-		selection: "M20 11v7q0 2-2 2H6q-2 0-2-2V6q0-2 2-2h8m-6 7 4 4 9-10",
-		feedback: "M6 4h12q3 0 3 3v8q0 3-3 3h-8l-5 3v-3q-2 0-2-3V7q0-3 3-3Zm3 7 2 2 4-4",
-		sync: "M4 10a8 8 0 0 1 15-2m1-5v6h-6m6 5a8 8 0 0 1-15 2m-1 5v-6h6",
-		start: "m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18",
-		components: "M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z",
-	}
-	const narrow = matchMedia("(max-width: 1100px)")
-	const compact = ref(narrow.matches)
+	const compact = useMediaQuery("(max-width: 1100px)")
 	const sheet = useTemplateRef<HTMLDialogElement>("sheet")
 	const indexedHeadings: HTMLElement[] = []
 	const finder = useTemplateRef<HTMLDialogElement>("finder")
@@ -191,14 +175,10 @@ export default defineComponent(() => {
 	const workshopVisible = ref(
 		new URLSearchParams(location.search).has("component") || location.hash === "#components",
 	)
+	watch(compact, () => sheet.value?.close())
+	useEventListener(window, "keydown", shortcut)
+	useEventListener(window, "popstate", restore)
 	onMounted(() => {
-		const adapt = () => {
-			sheet.value?.close()
-			compact.value = narrow.matches
-		}
-		narrow.addEventListener("change", adapt)
-		window.addEventListener("keydown", shortcut)
-		window.addEventListener("popstate", restore)
 		for (const section of document.querySelectorAll("main > section:not(#components)")) {
 			section
 				.querySelectorAll<HTMLElement>(".rule > h3, .demo__title, .light-stage, .timing")
@@ -234,9 +214,6 @@ export default defineComponent(() => {
 		const workshop = document.getElementById("components")
 		if (workshop && !workshopVisible.value) observer.observe(workshop)
 		onBeforeUnmount(() => {
-			narrow.removeEventListener("change", adapt)
-			window.removeEventListener("keydown", shortcut)
-			window.removeEventListener("popstate", restore)
 			contents.disconnect()
 			observer.disconnect()
 		})
@@ -283,9 +260,7 @@ export default defineComponent(() => {
 								aria-current={current.value === link ? "location" : undefined}
 								onClick={follow}
 							>
-								<svg viewBox="0 0 24 24" aria-hidden="true">
-									<path d={symbols[link]} />
-								</svg>
+								<ShowcaseIcon name={link} />
 								{t(`showcase.nav.${link}`)}
 							</a>
 						))}
@@ -386,10 +361,7 @@ export default defineComponent(() => {
 						aria-haspopup="dialog"
 						aria-label={t("showcase.find")}
 					>
-						<svg viewBox="0 0 24 24" aria-hidden="true">
-							<circle cx="10.5" cy="10.5" r="7" />
-							<path d="m16 16 5 5" />
-						</svg>
+						<ShowcaseIcon name="search" />
 						{!compact.value ? (
 							<>
 								{t("showcase.find")}
@@ -687,11 +659,6 @@ main :deep(code)
 	width: 19px
 	height: 19px
 	flex: none
-	fill: none
-	stroke: currentColor
-	stroke-width: 1.75
-	stroke-linecap: round
-	stroke-linejoin: round
 
 .layout
 	display: grid
@@ -1120,7 +1087,8 @@ main :deep(.command)
 
 @media (max-width: 720px)
 	.showcase
-		--gutter: var(--ti-space-5)
+		--gutter: var(--ti-space-4)
+		--panel-inset: var(--ti-space-3)
 	.site-header
 		width: calc(100% - 24px)
 		grid-template-columns: 44px minmax(0, 1fr) 44px
@@ -1133,22 +1101,50 @@ main :deep(.command)
 	.chapter-picker
 		justify-self: center
 		max-width: 100%
+		padding-inline: var(--ti-space-2)
+	.finder
+		margin-top: var(--doc-top)
+		nav
+			max-height: calc(100dvh - var(--doc-offset) - var(--doc-top))
+			padding: var(--ti-space-2)
+			a
+				display: grid
+				gap: var(--ti-space-1)
+				padding: var(--ti-space-2) var(--ti-space-3)
+	.finder__bar
+		padding: var(--ti-space-2)
+		gap: var(--ti-space-1)
+	#language
+		padding-block: var(--ti-space-6) var(--ti-space-10)
+		h1
+			font-size: unquote("clamp(2rem, 10vw, 2.625rem)")
+			text-wrap: balance
+		.intro p
+			font-size: 1rem
 	.paths
+		display: grid
+		grid-template-columns: repeat(2, minmax(0, 1fr))
 		gap: var(--ti-space-2)
 		a
-			padding-inline: var(--ti-space-4)
+			padding-inline: var(--ti-space-2)
 			font-size: .9375rem
+			text-align: center
+	.site-footer__inner
+		padding-bottom: unquote("max(var(--ti-space-6), env(safe-area-inset-bottom))")
+		nav
+			gap: var(--ti-space-3)
 
 	main
 		& :deep(.section)
 			padding-block: var(--ti-space-8)
+		& :deep(.section__head)
+			margin-bottom: var(--ti-space-5)
+		& :deep(.rule + .rule)
+			margin-top: var(--ti-space-8)
 		& :deep(.section__head p)
 			font-size: 1rem
 
 @media (max-width: 360px)
-	.paths a
-		padding-inline: var(--ti-space-3)
-		gap: var(--ti-space-2)
 	.paths span
 		display: none
 	.sheet

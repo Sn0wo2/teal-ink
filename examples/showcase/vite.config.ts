@@ -31,7 +31,7 @@ export default defineConfig({
 			apply: "build",
 			enforce: "pre",
 			buildStart() {
-				for (const path of globSync("src/**/*.{json,ts,vue}")) {
+				for (const path of globSync(["src/**/*.{ts,vue}", "public/i18n/*.json"])) {
 					this.addWatchFile(path)
 					for (const char of readFileSync(path, "utf8")) characters.add(char.codePointAt(0) ?? 0)
 				}

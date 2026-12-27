@@ -44,15 +44,8 @@ export default defineComponent(() => {
 				>
 					<button type="button" class="back-top" aria-label={t("examples.NBackTop.label")}>
 						<NIcon size={20}>
-							<svg viewBox="0 0 24 24" aria-hidden="true">
-								<path
-									d="M12 19V5m-6 6 6-6 6 6"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="1.75"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
+							<svg aria-hidden="true">
+								<use href="./icons/showcase.svg#up" />
 							</svg>
 						</NIcon>
 					</button>

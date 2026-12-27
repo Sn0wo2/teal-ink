@@ -32,14 +32,8 @@ export default defineComponent(() => {
 					v-slots={{
 						icon: () => (
 							<NIcon>
-								<svg viewBox="0 0 16 16" aria-hidden="true">
-									<path
-										d="m4 6 4 4 4-4"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="1.5"
-										stroke-linecap="round"
-									/>
+								<svg aria-hidden="true">
+									<use href="./icons/showcase.svg#down" />
 								</svg>
 							</NIcon>
 						),

@@ -5,8 +5,8 @@ import { ColorSpace, contrastWCAG21, sRGB } from "colorjs.io/fn"
 import { defineComponent, computed, nextTick, ref, useTemplateRef, watch } from "vue"
 import { useI18n } from "vue-i18n"
 
-import type en from "../assets/i18n/en.json"
-
+import type en from "../../public/i18n/en.json"
+import GuideOptions from "./GuideOptions.vue"
 export default defineComponent(() => {
 	ColorSpace.register(sRGB)
 	const { t, tm } = useI18n<{ message: typeof en }, "en" | "zh-CN">({ useScope: "global" })
@@ -47,6 +47,30 @@ export default defineComponent(() => {
 
 	const foreground = ref<ThemeToken>("text")
 	const background = ref<ThemeToken>("canvas")
+	const colorField = (label: string, tokenRef: typeof foreground) => (
+		<label class="contrast__field">
+			<span class="contrast__label">{label}</span>
+			<span class="select-shell">
+				<select
+					v-model={tokenRef.value}
+					class="contrast__select ti-light"
+					style={{ colorScheme: calcMode.value }}
+				>
+					{tokenGroups.map((group) => (
+						<optgroup key={group.key} label={t(`showcase.colors.groups.${group.key}`)}>
+							{group.tokens.map((token) => (
+								<option key={token} value={token}>
+									{t(`showcase.colors.roles.${token}`)}
+									{" · "}
+									{themes[calcMode.value][token]}
+								</option>
+							))}
+						</optgroup>
+					))}
+				</select>
+			</span>
+		</label>
+	)
 	const foregroundHex = computed(() => themes[calcMode.value][foreground.value])
 	const backgroundHex = computed(() => themes[calcMode.value][background.value])
 
@@ -71,7 +95,6 @@ export default defineComponent(() => {
 	const zoom = ref(1)
 
 	const focusDialog = useTemplateRef<HTMLDialogElement>("focusDialog")
-	const focusCancel = useTemplateRef<HTMLButtonElement>("focusCancel")
 	const focusOpener = useTemplateRef<HTMLElement>("focusOpener")
 	const dialogOpen = ref(false)
 
@@ -80,7 +103,6 @@ export default defineComponent(() => {
 		if (!dialog || dialog.open) return
 		dialog.showModal()
 		dialogOpen.value = true
-		void nextTick().then(() => focusCancel.value?.focus())
 	}
 
 	function closeFocusDialog() {
@@ -175,34 +197,12 @@ export default defineComponent(() => {
 							<h4 class="demo__title">{copy.value.calcTitle}</h4>
 							<p class="demo__note">{copy.value.calcNote}</p>
 						</div>
-						<fieldset class="segmented" aria-label={copy.value.calcModeLabel}>
-							<button
-								class="ti-light"
-								type="button"
-								aria-pressed={calcMode.value === "light"}
-								onClick={() => {
-									calcMode.value = "light"
-								}}
-							>
-								<span class="option-mark" aria-hidden="true">
-									{"✓"}
-								</span>
-								{copy.value.light}
-							</button>
-							<button
-								class="ti-light"
-								type="button"
-								aria-pressed={calcMode.value === "dark"}
-								onClick={() => {
-									calcMode.value = "dark"
-								}}
-							>
-								<span class="option-mark" aria-hidden="true">
-									{"✓"}
-								</span>
-								{copy.value.dark}
-							</button>
-						</fieldset>
+						<GuideOptions
+							label={copy.value.calcModeLabel}
+							options={[copy.value.light, copy.value.dark]}
+							selected={calcMode.value === "light" ? 0 : 1}
+							onSelect={(index) => (calcMode.value = index ? "dark" : "light")}
+						/>
 					</div>
 					<fieldset class="contrast__presets" aria-label={copy.value.calcPairsLabel}>
 						{pairDefs.map((pair) => (
@@ -245,31 +245,7 @@ export default defineComponent(() => {
 						</div>
 						<div class="contrast__panel">
 							<div class="contrast__fields">
-								<label class="contrast__field">
-									<span class="contrast__label">{copy.value.calcForeground}</span>
-									<span class="select-shell">
-										<select
-											v-model={foreground.value}
-											class="contrast__select ti-light"
-											style={{ colorScheme: calcMode.value }}
-										>
-											{tokenGroups.map((group) => (
-												<optgroup
-													key={group.key}
-													label={t(`showcase.colors.groups.${group.key}`)}
-												>
-													{group.tokens.map((token) => (
-														<option key={token} value={token}>
-															{t(`showcase.colors.roles.${token}`)}
-															{" · "}
-															{themes[calcMode.value][token]}
-														</option>
-													))}
-												</optgroup>
-											))}
-										</select>
-									</span>
-								</label>
+								{colorField(copy.value.calcForeground, foreground)}
 								<div class="contrast__swap">
 									<TiButton
 										variant="secondary"
@@ -279,31 +255,7 @@ export default defineComponent(() => {
 										{copy.value.swap}
 									</TiButton>
 								</div>
-								<label class="contrast__field">
-									<span class="contrast__label">{copy.value.calcBackground}</span>
-									<span class="select-shell">
-										<select
-											v-model={background.value}
-											class="contrast__select ti-light"
-											style={{ colorScheme: calcMode.value }}
-										>
-											{tokenGroups.map((group) => (
-												<optgroup
-													key={group.key}
-													label={t(`showcase.colors.groups.${group.key}`)}
-												>
-													{group.tokens.map((token) => (
-														<option key={token} value={token}>
-															{t(`showcase.colors.roles.${token}`)}
-															{" · "}
-															{themes[calcMode.value][token]}
-														</option>
-													))}
-												</optgroup>
-											))}
-										</select>
-									</span>
-								</label>
+								{colorField(copy.value.calcBackground, background)}
 							</div>
 							<div class="contrast__result" role="status" aria-live="polite" aria-atomic="true">
 								<div class="contrast__ratio">
@@ -338,34 +290,12 @@ export default defineComponent(() => {
 							<h4 class="demo__title">{copy.value.zoomTitle}</h4>
 							<p class="demo__note">{copy.value.zoomNote}</p>
 						</div>
-						<fieldset class="segmented" aria-label={copy.value.zoomLabel}>
-							<button
-								class="ti-light"
-								type="button"
-								aria-pressed={zoom.value === 1}
-								onClick={() => {
-									zoom.value = 1
-								}}
-							>
-								<span class="option-mark" aria-hidden="true">
-									{"✓"}
-								</span>
-								{"100% "}
-							</button>
-							<button
-								class="ti-light"
-								type="button"
-								aria-pressed={zoom.value === 2}
-								onClick={() => {
-									zoom.value = 2
-								}}
-							>
-								<span class="option-mark" aria-hidden="true">
-									{"✓"}
-								</span>
-								{"200% "}
-							</button>
-						</fieldset>
+						<GuideOptions
+							label={copy.value.zoomLabel}
+							options={["100%", "200%"]}
+							selected={zoom.value - 1}
+							onSelect={(index) => (zoom.value = index ? 2 : 1)}
+						/>
 					</div>
 					<div class={["zoom__page", { "zoom__page--large": zoom.value === 2 }]}>
 						<p class="zoom__eyebrow">{copy.value.zoomEyebrow}</p>
@@ -423,17 +353,10 @@ export default defineComponent(() => {
 								{copy.value.dialog.text}
 							</p>
 							<div class="focus-dialog__actions">
-								<button
-									ref="focusCancel"
-									type="button"
-									class="dialog-button dialog-button--primary ti-light"
-									onClick={closeFocusDialog}
-								>
+								<TiButton variant="primary" onClick={closeFocusDialog}>
 									{copy.value.dialog.keep}
-								</button>
-								<button type="button" class="dialog-button ti-light" onClick={closeFocusDialog}>
-									{copy.value.dialog.discard}
-								</button>
+								</TiButton>
+								<TiButton onClick={closeFocusDialog}>{copy.value.dialog.discard}</TiButton>
 							</div>
 						</div>
 					</dialog>
@@ -627,17 +550,6 @@ export default defineComponent(() => {
 	color: var(--ti-color-text-secondary)
 	font: unquote("500 0.6875rem / 1 var(--ti-font-mono)")
 
-.segmented
-	display: inline-flex
-	flex: none
-	gap: 2px
-	min-width: 0
-	margin: 0
-	padding: var(--ti-space-1)
-	border: 0
-	border-radius: var(--ti-radius-pill)
-	background: var(--ti-well)
-
 .option-mark
 	display: inline-grid
 	place-items: center
@@ -649,29 +561,8 @@ export default defineComponent(() => {
 	line-height: 1
 	visibility: hidden
 
-.segmented button[aria-pressed='true'] .option-mark, .pair-chip[aria-pressed='true'] .option-mark, .keys__tab[aria-selected='true'] .option-mark
+.pair-chip[aria-pressed='true'] .option-mark, .keys__tab[aria-selected='true'] .option-mark
 	visibility: visible
-
-.segmented button
-	display: inline-flex
-	align-items: center
-	justify-content: center
-	gap: 4px
-	min-height: 36px
-	padding: 0 var(--ti-space-3)
-	border: 0
-	border-radius: var(--ti-radius-pill)
-	background: transparent
-	color: var(--ti-color-text-secondary)
-	font: unquote("500 var(--ti-font-size-label) / 1 var(--ti-font-sans)")
-	cursor: pointer
-	transition: background-color var(--ti-motion-duration) var(--ti-motion-easing),
-    color var(--ti-motion-duration) var(--ti-motion-easing)
-	&:hover
-		color: var(--ti-color-text)
-	&[aria-pressed='true']
-		background: var(--ti-color-selection)
-		color: var(--ti-color-on-selection)
 
 .contrast__presets
 	display: flex
@@ -989,31 +880,9 @@ export default defineComponent(() => {
 	gap: var(--ti-space-2)
 	margin-top: var(--ti-space-2)
 
-.dialog-button
-	min-height: 40px
-	padding: 0 var(--ti-space-3)
-	border: 1px solid var(--ti-color-border)
-	border-radius: var(--ti-radius-control)
-	background: var(--ti-color-surface)
-	color: var(--ti-color-text)
-	font: unquote("500 var(--ti-font-size-label) / 1.2 var(--ti-font-sans)")
-	cursor: pointer
-	transition: border-color var(--ti-motion-duration) var(--ti-motion-easing),
-    background-color var(--ti-motion-duration) var(--ti-motion-easing)
-	&:hover
-		border-color: var(--ti-color-border-strong)
-
-.focus-dialog .dialog-button:focus
+.focus-dialog :deep(.n-button:focus)
 	outline: 2px solid var(--ti-color-focus)
 	outline-offset: 2px
-
-.dialog-button--primary
-	border-color: var(--ti-color-accent)
-	background: var(--ti-color-accent)
-	color: var(--ti-color-on-accent)
-	&:hover
-		border-color: var(--ti-color-accent-hover)
-		background: var(--ti-color-accent-hover)
 
 .keys__hints
 	display: inline-flex
@@ -1147,7 +1016,7 @@ export default defineComponent(() => {
 		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr)
 
 @media (any-pointer: coarse)
-	.segmented button, .pair-chip, .contrast__select, .keys__tab, .dialog-button, .demo :deep(.n-button), .demo :deep(.n-input)
+	.pair-chip, .contrast__select, .keys__tab, .demo :deep(.n-button), .demo :deep(.n-input)
 		min-height: 44px
 
 @media (min-width: 820px)

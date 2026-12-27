@@ -1,15 +1,17 @@
 <script lang="tsx">
 import { NButton, NFlex, NStep, NSteps } from "@teal-ink/vue"
+import { useMediaQuery } from "@vueuse/core"
 import { defineComponent, ref } from "vue"
 import { useI18n } from "vue-i18n"
 
 export default defineComponent(() => {
 	const steps = ["draft", "edit", "copyedit", "publish"]
 	const current = ref(3)
+	const compact = useMediaQuery("(max-width: 600px)")
 	const { t } = useI18n()
 	return () => (
 		<NFlex vertical size={20} style="max-width: 720px">
-			<NSteps current={current.value}>
+			<NSteps current={current.value} vertical={compact.value}>
 				{steps.map((step) => (
 					<NStep
 						key={step}

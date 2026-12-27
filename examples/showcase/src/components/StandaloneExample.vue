@@ -27,4 +27,7 @@ export default defineComponent({
 <style scoped lang="stylus">
 .standalone
 	padding: var(--ti-space-6)
+	overflow-x: auto
+	@media (max-width: 560px)
+		padding: var(--ti-space-3)
 </style>

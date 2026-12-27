@@ -1,6 +1,7 @@
 <script lang="tsx">
 import { dateEnUS, dateZhCN, enUS, type TiColorMode, TiProvider, zhCN } from "@teal-ink/vue"
-import { defineComponent, onBeforeUnmount, onMounted, ref, watchEffect } from "vue"
+import { useEventListener } from "@vueuse/core"
+import { defineComponent, ref, watchEffect } from "vue"
 import { useI18n } from "vue-i18n"
 
 const preview = new URLSearchParams(location.search).get("preview")
@@ -31,8 +32,7 @@ export default defineComponent(() => {
 		if (url.href !== location.href) history.replaceState(history.state, "", url)
 	}
 	watchEffect(syncAddress)
-	onMounted(() => window.addEventListener("popstate", syncAddress))
-	onBeforeUnmount(() => window.removeEventListener("popstate", syncAddress))
+	useEventListener(window, "popstate", syncAddress)
 	return () => (
 		<TiProvider
 			v-model:mode={mode.value}

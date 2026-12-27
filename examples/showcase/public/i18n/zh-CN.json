@@ -1,0 +1,1810 @@
+{
+	"app": {
+		"title": "青墨 Teal Ink · 设计文档",
+		"description": "青墨是一套通用的界面设计系统，涵盖色彩、排版、布局和交互规范。"
+	},
+	"common": {
+		"loading": "正在加载…",
+		"reload": "内容加载失败，点击重新加载页面",
+		"copy": "复制",
+		"copyValue": "复制 {value}",
+		"copied": "已复制：{value}",
+		"copyFailed": "复制失败，请手动选中后复制。"
+	},
+	"showcase": {
+		"brand": "青墨",
+		"home": "青墨首页",
+		"skip": "跳到正文",
+		"language": "English",
+		"nav": {
+			"label": "设计文档",
+			"colors": "色彩",
+			"type": "字体与排版",
+			"components": "组件参考",
+			"start": "接入与示例",
+			"language": "概览",
+			"foundations": "设计基础",
+			"patterns": "使用规范",
+			"development": "开发参考",
+			"layout": "间距与布局",
+			"interaction": "交互与动效",
+			"accessibility": "无障碍",
+			"content": "文案与本地化",
+			"imagery": "标识与图像",
+			"contents": "目录",
+			"tasks": "任务模式",
+			"navigation": "导航与返回",
+			"search": "搜索与筛选",
+			"selection": "选择与批量操作",
+			"sync": "离线与版本冲突",
+			"feedback": "状态反馈与确认"
+		},
+		"palette": {
+			"colors": {
+				"paper": "纸白",
+				"ivory": "象牙白",
+				"sand": "细沙",
+				"ink": "墨黑",
+				"charcoal": "炭灰",
+				"teal": "青绿",
+				"sage": "灰绿"
+			},
+			"hint": "点击色块复制色值。"
+		},
+		"colors": {
+			"title": "色彩",
+			"lede": "页面和正文用纸白与墨黑。青绿用于主要操作，灰绿用于辅助标记。",
+			"light": {
+				"title": "浅色",
+				"note": "纸白背景，象牙白卡片"
+			},
+			"dark": {
+				"title": "深色",
+				"note": "墨黑背景，炭灰浮层"
+			},
+			"groups": {
+				"surfaces": "表面与文字",
+				"accent": "强调",
+				"lines": "边框、选中与焦点",
+				"states": "状态"
+			},
+			"roles": {
+				"canvas": "页面底色",
+				"surface": "局部表面",
+				"raised": "浮层",
+				"text": "正文",
+				"textSecondary": "次要文字",
+				"accent": "强调",
+				"accentHover": "强调悬停",
+				"accentPressed": "强调按下",
+				"accentText": "强调文字",
+				"onAccent": "强调色上的文字",
+				"support": "辅助",
+				"border": "边框",
+				"borderStrong": "加强边框",
+				"borderSubtle": "细分隔线",
+				"selection": "选中",
+				"onSelection": "选中项文字",
+				"focus": "焦点",
+				"success": "成功",
+				"info": "信息",
+				"warning": "警告",
+				"error": "错误"
+			},
+			"copyHint": "复制 CSS 变量后，颜色会随主题切换。",
+			"token": "CSS 变量",
+			"hex": "HEX 色值"
+		},
+		"type": {
+			"title": "字体与排版",
+			"lede": "章节标题用衬线体，正文用无衬线体。代码和需要对齐的数字用等宽体。",
+			"serif": {
+				"usage": "展示与标题",
+				"sample": "第十二章 · 起雾"
+			},
+			"sans": {
+				"usage": "正文阅读",
+				"sample": "雾从江面漫上来的时候，老周把渡船系在石阶下。他数了数最后一班的客人：七个，比昨天少一个。"
+			},
+			"mono": {
+				"usage": "代码与数字"
+			},
+			"preview": "用自己的文字试排",
+			"scale": "青墨笔记",
+			"leading": "正文行距",
+			"defaultLeading": "恢复默认行距"
+		},
+		"components": {
+			"lede": "选一个组件，直接在预览里操作。查看代码或 API 后，预览会保留刚才的状态。"
+		},
+		"start": {
+			"lede": "在 Vue 项目中安装组件包，或在 HTML 页面注册自定义元素。两种方式使用相同的主题。",
+			"vue": "完整的 Naive UI，加上青墨主题和 7 个青墨组件。用 TiProvider 包住应用，主题就会生效。",
+			"elements": "给不用 Vue 的页面：纯 HTML、jQuery、React、Svelte、Angular 都能直接用，样式已经打包在内。",
+			"archive": "归档笔记",
+			"undo": "撤销归档",
+			"active": "笔记在收件箱中",
+			"archived": "笔记已归档",
+			"code": "查看接入代码",
+			"jsx": "在 Vite 的 Vue 项目中使用 TSX，请执行 {install}。在 vite.config.ts 中默认导入 vueJsx，把插件列表设为 {plugins}。",
+			"config": "查看 Vue JSX 配置"
+		},
+		"footer": {
+			"note": "Teal Ink · Apache-2.0",
+			"links": "项目链接",
+			"top": "回到顶部"
+		},
+		"guide": {
+			"lede": "将明暗主题复制到 teal-ink.css，在页面中引入这个文件，配色会跟随系统切换。",
+			"space": {
+				"title": "间距与分组",
+				"text": "标签和输入框相隔 8 px，字段之间留 16 px，分组之间留 32 px。先调整距离，再决定是否加分隔线。"
+			},
+			"action": {
+				"title": "主要操作与次要操作",
+				"text": "突出「保存」，弱化「取消」。保存失败时保留草稿，在出错的字段旁说明如何修正。"
+			},
+			"adapt": {
+				"title": "窄屏下的目录",
+				"text": "宽屏时目录放在正文旁。窄屏时收进抽屉，关闭后把焦点还给目录按钮，保留正文位置。"
+			},
+			"motion": {
+				"title": "记住阅读位置",
+				"text": "从「雨声」切到「潮汐」，再归档并取回笔记。书签应该停在上次读到的章节。"
+			},
+			"copy": "复制主题 CSS",
+			"access": {
+				"title": "对比度与文字缩放",
+				"text": "正文对比度至少为 4.5:1，必要的控件边界和焦点环至少为 3:1。文字放大到 200% 后，按钮仍应完整显示。"
+			},
+			"recovery": {
+				"title": "撤销与确认",
+				"text": "归档后允许撤销。永久删除前说明要删除的内容和后果，让焦点先落在「取消」上。"
+			},
+			"keyboard": {
+				"title": "键盘与焦点",
+				"text": "Tab 顺序与阅读顺序一致。焦点环至少 2 px，不被固定导航遮挡。弹出对话框时将焦点移入框内，按 Escape 取消后将焦点还给触发按钮。"
+			},
+			"feedback": {
+				"title": "读屏与状态反馈",
+				"text": "为输入框保留可见标签，用 aria-describedby 关联错误提示。提交失败后聚焦第一个无效字段。非紧急结果写入已有的 role=\"status\" 区域，不打断用户当前操作。"
+			},
+			"css": "在网页中使用主题变量",
+			"cssHint": "用打包工具时，安装 Vue 组件包并引入下方的样式表即可。使用本地文件时，把第一行改为对应路径。",
+			"title": "青墨设计系统",
+			"routes": {
+				"components": "浏览组件",
+				"start": "快速开始"
+			},
+			"paths": "按目标阅读"
+		},
+		"content": {
+			"lede": "提示里写清原因和下一步操作。按钮用具体的动词，例如「重新上传封面」。",
+			"states": "空白页面该说什么",
+			"hint": "第一次打开笔记本、搜索无结果和暂时无法访问，都可能留下一张空白页。下一步取决于原因。",
+			"empty": {
+				"name": "首次使用",
+				"title": "还没有笔记",
+				"body": "写下第一条想法，稍后可以整理到笔记本。",
+				"action": "新建笔记",
+				"why": "提供起点，不提示故障，也不让用户重试。"
+			},
+			"nothing": {
+				"name": "没有匹配项",
+				"title": "没找到「青绿」",
+				"body": "试试其他关键词，或扩大查找范围。",
+				"action": "清除筛选",
+				"why": "保留搜索词和输入焦点，清除筛选后重新查找。"
+			},
+			"offline": {
+				"name": "连接中断",
+				"title": "无法同步笔记",
+				"body": "草稿已保存在这台设备上。联网后可继续同步。",
+				"action": "重新同步",
+				"why": "仅在本地保存成功后给出这条承诺。重试不创建副本。"
+			},
+			"denied": {
+				"name": "权限不足",
+				"title": "这本笔记尚未共享给你",
+				"body": "请向所有者申请阅读权限。",
+				"action": "申请访问",
+				"why": "不暴露私有内容。申请发出后显示状态，避免重复提交。"
+			},
+			"locale": "日期、数字与单位",
+			"localeHint": "同一个日期和文件大小，换个地区就可能改变长度与顺序。使用本地格式，给长文本留出换行空间。"
+		},
+		"imagery": {
+			"lede": "给标志留出空白。裁剪图片时，检查手机屏幕上能否看清主体。",
+			"brand": "标识与安全留白",
+			"clearance": "等比缩放标识。四周各留出至少四分之一个图标宽度，虚线内不放其他内容。",
+			"zh": "中文横版",
+			"en": "英文横版",
+			"crop": "保留图像主体",
+			"hint": "切换画幅，观察水面上的青色小船是否仍然完整。",
+			"alt": "远山前的水面上有一艘青色小船。",
+			"caption": "小船靠近画面下方，裁剪时把焦点移到船身。图表和截图则要保留完整画面。",
+			"access": "传递信息的图片用替代文字描述关键内容。纯装饰图片设置空 alt，避免读屏软件重复朗读相邻标题。"
+		},
+		"layout": {
+			"intro": "间距以 4 px 为单位。调整示例宽度，查看目录和正文的布局变化。",
+			"space": {
+				"label": "间距刻度",
+				"base": "基准单位 · 4 px",
+				"uses": {
+					"micro": "图标内边距",
+					"label": "标签到输入框",
+					"inset": "控件内边距",
+					"field": "字段之间",
+					"card": "卡片内部",
+					"section": "章节之间",
+					"chapter": "页面分章"
+				},
+				"specs": [
+					"间距按 4 px 递增，样式中使用对应的 CSS 变量。",
+					"相关字段放在一起，组与组之间留 32 px。分组仍不清楚时，再加分隔线。"
+				]
+			},
+			"sim": {
+				"label": "响应式笔记布局",
+				"width": "可用宽度",
+				"reset": "恢复宽度",
+				"deviceLabel": "自适应笔记预览",
+				"app": "田野笔记",
+				"beside": "并排",
+				"outline": "目录",
+				"closeOutline": "关闭目录",
+				"outlineNav": "笔记目录",
+				"noteRegion": "当前笔记",
+				"splitStatus": "{width} px · 目录与正文并排。缩到 600 px 以下，目录会收进抽屉。",
+				"drawerStatus": "{width} px · 目录已收进抽屉。打开后按 Escape 关闭，焦点回到目录按钮。",
+				"notes": [
+					{
+						"id": "01",
+						"title": "河边的清晨",
+						"meta": "田野笔记 · 08:12",
+						"body": [
+							"雾先漫过石阶，再漫过渡船的缆绳。",
+							"最后一班船，老周数了七个客人，比昨天少一个。",
+							"他在页边记下时间，然后松开缆绳。"
+						]
+					},
+					{
+						"id": "02",
+						"title": "纸上的留白",
+						"meta": "布局 · 09:40",
+						"body": [
+							"标签与输入框成组，字段之间留出 16 px。",
+							"加分隔线之前，先试试用 32 px 拉开章节。大多数分隔线其实并不需要。",
+							"宽屏时目录与正文并排，窄屏时收进抽屉，正文列始终保持可读。"
+						]
+					},
+					{
+						"id": "03",
+						"title": "窄屏里的抽屉目录",
+						"meta": "布局 · 10:05",
+						"body": [
+							"窗口变窄时，把目录收进抽屉，正文才能保留舒适的阅读宽度。",
+							"关闭抽屉后，焦点回到目录按钮，正文仍停在原来的阅读位置。",
+							"文字放大到 200% 时，抽屉仍可滚动，标签换行而不是被裁切。"
+						]
+					}
+				],
+				"specs": [
+					"低于 600 px 时目录移入抽屉；正文列保留自己的滚动位置。",
+					"打开抽屉后焦点进入关闭按钮；按 Escape 或点关闭，焦点回到目录按钮。",
+					"预览里的可操作区域至少 44 × 44 px，包括每一行目录。",
+					"拖动滑杆或切换笔记时，焦点环始终可见，文字换行而不产生横向滚动。"
+				]
+			},
+			"surfaces": {
+				"title": "纸面与玻璃",
+				"text": "阅读时，纸面保持稳定。保存笔记后，回执透出封面颜色，让人一眼看出刚才保存到了哪一本。",
+				"specs": [
+					"散射让装订线在回执下变得模糊，封面的颜色仍能透过来。",
+					"切换光源方向，迎光面的暖色与背光面的冷色对调。边缘色差模拟折射，文字保持清晰。",
+					"移动鼠标，观察反光如何沿最近的边缘向内外扩散。"
+				],
+				"material": "毛玻璃与纸面光感",
+				"solid": "改用实色",
+				"frost": "启用毛玻璃",
+				"flip": "切换光源方向",
+				"saved": "笔记已保存",
+				"sample": "书签还在「潮汐」",
+				"paper": "笔记本封面颜色",
+				"tints": ["青绿", "琥珀", "天蓝", "藤紫"]
+			},
+			"radii": {
+				"title": "内外圆角保持同心",
+				"text": "面板圆角比内部控件大一档。两者之间的留白越多，圆角半径的差值也越大。",
+				"label": "圆角与角形",
+				"names": {
+					"control": "控件",
+					"surface": "面板",
+					"pill": "标签与胶囊"
+				},
+				"specs": [
+					"控件与输入框使用 --ti-radius-control（16 px），面板使用 --ti-radius-surface（24 px），胶囊与标签使用 --ti-radius-pill。",
+					"24 px 圆角的面板向内留出 8 px，内层使用 16 px 圆角，让两条弧线保持同心。"
+				]
+			}
+		},
+		"interaction": {
+			"intro": "保存资料、归档笔记，或撤销刚才的操作。留意每一步的提示和焦点位置。",
+			"form": {
+				"label": "个人资料表单",
+				"tip": "清空字段、提交无效内容，或输入 taken@teal-ink.me 模拟保存被拒绝。",
+				"nameLabel": "姓名",
+				"nameHint": "显示在已保存的便签上。",
+				"nameRequired": "请填写姓名后再保存。",
+				"emailLabel": "邮箱",
+				"emailHint": "仅用于发送保存通知。",
+				"emailRequired": "请填写邮箱地址。",
+				"emailInvalid": "请输入有效的邮箱地址。",
+				"emailTaken": "该邮箱已被注册，请换一个。",
+				"save": "保存资料",
+				"cancel": "取消",
+				"idle": "已是最新版本。",
+				"editing": "有未保存的更改。",
+				"submitting": "正在保存资料…",
+				"saved": "资料已保存。",
+				"discarded": "已撤销更改。",
+				"invalid": "请检查标出的字段。",
+				"rejected": "保存失败，请修正邮箱后重试。",
+				"specs": [
+					"标签始终可见；字段在失焦或提交后显示错误。",
+					"每条错误都用 aria-describedby 关联到具体说明。",
+					"提交失败时保留草稿，并把焦点移到第一个无效字段。",
+					"保存期间阻止重复提交；成功结果通过 role=\"status\" 播报。"
+				]
+			},
+			"recovery": {
+				"label": "反馈与恢复",
+				"statusIdle": "操作结果会在此状态区域播报。",
+				"notes": ["设计评审记录", "迭代清单"],
+				"inbox": "便签在收件箱",
+				"archived": "便签已归档",
+				"archive": "归档",
+				"undo": "撤销归档",
+				"delete": "删除",
+				"confirmGroup": "确认永久删除",
+				"confirmCancel": "取消",
+				"confirmDelete": "永久删除",
+				"confirmText": "确定删除“{title}”吗？此操作无法撤销。",
+				"archivedMsg": "“{title}”已归档，可随时撤销。",
+				"restoredMsg": "“{title}”已恢复到收件箱。",
+				"deletedMsg": "“{title}”已永久删除。",
+				"empty": "便签已清空。",
+				"restore": "恢复示例便签",
+				"restoredAll": "示例便签已恢复。",
+				"specs": [
+					"归档立即生效；同一个获得焦点的按钮变为中性的“撤销归档”。",
+					"整行文字随状态变化而非只改颜色，撤销入口不会超时消失。",
+					"删除前说明对象与不可逆后果，并优先聚焦“取消”。",
+					"按 Escape 取消并把焦点还给触发按钮；删除后焦点移到下一项或空状态操作。"
+				]
+			},
+			"motion": {
+				"label": "书签与归档",
+				"reduce": "减少动态效果",
+				"systemReduce": "减少动态效果（系统设置已开启）",
+				"groupLabel": "阅读章节",
+				"options": ["雨声", "潮汐"],
+				"stageLabel": "归档会保留当前章节。",
+				"show": "归档笔记",
+				"hide": "取回笔记",
+				"notice": "已归档，书签随笔记一起保存。",
+				"normalReadout": "书签可以轻弹，章节标题留在纸面上。归档时整本笔记一起收拢。",
+				"reducedReadout": "直接呈现结果，保留书签、勾选和归档状态。",
+				"chosen": "书签移至「{option}」。",
+				"revealed": "笔记已归档。",
+				"hidden": "笔记已取回，书签位置已恢复。",
+				"statusIdle": "书签停在「雨声」。",
+				"specs": [
+					"书签从旧章节移动到新章节。连续切换时从当前位置转向，避免跳回起点。",
+					"主题开关的指示器需要精确停靠，采用临界阻尼。书签有足够留白，可以轻微回弹。",
+					"归档和取回共用一条路径。减少动态效果时保留最终构图和操作结果。"
+				],
+				"curveTitle": "动效曲线与弹簧",
+				"play": "同步播放",
+				"axes": "横轴代表时间，纵轴代表完成度。上沿是目标位置，越过它表示回弹。同步播放可比较起步和收尾。",
+				"names": ["匀速", "缓出", "缓入", "缓入缓出", "临界阻尼", "轻微回弹"],
+				"uses": [
+					"160 ms · 对比用。实际进度跟随数据，拖动跟随手指。",
+					"160 ms · 悬停、选中和提示出现，先响应再停稳。",
+					"160 ms · 提示退出，沿进入路径反向离开。",
+					"160 ms · 两个可见位置之间移动，起点和终点都放缓。",
+					"360 ms · 主题指示器精确停靠，不越过目标。",
+					"360 ms · 拖放松手后轻微越过目标，峰值约 2.8%。"
+				],
+				"spring": "两组弹簧均从静止释放，质量为 1，刚度为 400。阻尼从 40 降至 30 会产生回弹。需要精确对齐时选 40，文字、焦点和错误提示不回弹。",
+				"details": "查看曲线、弹簧与实现参数"
+			}
+		},
+		"accessibility": {
+			"lede": "切换主题、放大文字，再用键盘完成一次操作。检查文字对比度、焦点位置和结果提示。",
+			"calcTitle": "对比度检查",
+			"calcNote": "WCAG AA",
+			"calcModeLabel": "主题模式",
+			"light": "浅色",
+			"dark": "深色",
+			"calcPairsLabel": "语义色组合",
+			"pairNames": {
+				"body": "正文",
+				"secondary": "次要",
+				"primary": "操作",
+				"accent": "强调",
+				"focus": "焦点",
+				"error": "错误"
+			},
+			"calcForeground": "前景色",
+			"calcBackground": "背景色",
+			"swap": "交换",
+			"swapLabel": "交换前景色与背景色",
+			"calcRatio": "对比度",
+			"calcNormal": "正文 ≥ 4.5:1",
+			"calcLarge": "大字、焦点与控件 ≥ 3:1",
+			"pass": "通过",
+			"fail": "未通过",
+			"calcSampleTitle": "默认就清晰可读",
+			"calcSampleText": "在两种主题下检查标签、操作与焦点环。",
+			"calcFootnote": "半透明表面需要叠在实际背景上检查对比度。",
+			"zoomTitle": "文字放大到 200%",
+			"zoomNote": "视口宽度不变，只放大文字。",
+			"zoomLabel": "文字大小",
+			"zoomEyebrow": "收件箱 · 笔记",
+			"zoomHeading": "暮色里的末班船",
+			"zoomBody": "七位客人在雾里等末班船。",
+			"zoomCancel": "取消",
+			"zoomArchive": "归档笔记",
+			"zoomFootnote": "操作组自动换行而不裁切，所有控件都留在卡片内。",
+			"focusTitle": "焦点进得去，也回得来",
+			"focusNote": "模态对话框打开时接管焦点；按 Esc 关闭后，焦点回到触发按钮。",
+			"focusMeta": "2 px 焦点环",
+			"openDialog": "打开对话框",
+			"focusHint": "关闭并归还焦点",
+			"dialog": {
+				"eyebrow": "草稿 · 删除",
+				"title": "删除这份草稿？",
+				"text": "本演示不会删除草稿。焦点先落在「继续编辑」，关闭对话框后回到「打开对话框」。",
+				"keep": "继续编辑",
+				"discard": "丢弃草稿"
+			},
+			"keysTitle": "一个 Tab 停靠点，方向键在内部移动",
+			"keysNote": "Tab 进入当前标签；左右方向键及 Home/End 移动并激活；再按 Tab 进入面板。",
+			"keysLabel": "阅读顺序步骤",
+			"tabs": {
+				"trigger": {
+					"label": "触发",
+					"title": "触发",
+					"text": "Tab 先到达触发按钮，按 Enter 或空格打开浮层。"
+				},
+				"inside": {
+					"label": "层内",
+					"title": "层内",
+					"text": "焦点移入浮层内的第一个控件，按 Esc 关闭浮层。"
+				},
+				"return": {
+					"label": "返回",
+					"title": "返回",
+					"text": "关闭后焦点回到触发按钮，而不是页面顶部。"
+				}
+			},
+			"statusTitle": "错误说清原因，结果主动播报",
+			"statusNote": "留空提交可查看错误关联和焦点转移；填写标题提交后状态区域会更新，焦点留在保存按钮。",
+			"fieldLabel": "笔记标题",
+			"fieldPlaceholder": "例如：渡船时刻",
+			"fieldHint": "标签始终可见，最多 24 个字符。",
+			"titleRequired": "保存前请填写笔记标题。",
+			"save": "保存笔记",
+			"liveLabel": "实时区域",
+			"statusIdle": "常规结果会显示在这里。",
+			"saved": "已将「{title}」保存到草稿。"
+		},
+		"tasks": {
+			"good": "推荐",
+			"bad": "避免",
+			"test": "检查方法",
+			"navigation": {
+				"intro": "从「最近阅读」打开笔记，返回时应回到刚才那一条。从搜索结果进入时，还要保留搜索词和筛选条件。",
+				"first": "最近阅读",
+				"next": "纸上的留白 · 第三章",
+				"last": "返回最近阅读 · 第 12 条",
+				"title1": "入口和筛选分开放",
+				"body1": "书架、笔记和设置需要各自的入口。把「全部」「未读」放在列表标题旁，切换时保留排序。",
+				"title2": "换屏后保留阅读位置",
+				"body2": "窗口变窄时收起目录，保留正在读的段落。再次打开目录时，直接显示当前章节。",
+				"title3": "从外部链接进入",
+				"body3": "提供「查看整本书」入口，保留浏览器的返回行为。如果章节已移除，说明原因并给出目录链接。",
+				"good": "返回后恢复第 12 条的焦点与滚动位置",
+				"bad": "返回后打开默认书架，要求读者重新查找",
+				"test": "从筛选列表打开第 12 条，缩窄窗口后返回。核对筛选条件、滚动位置和键盘焦点。"
+			},
+			"search": {
+				"intro": "读者可能只记得一句话。先说明搜索范围，再让人逐步缩小结果。",
+				"first": "全部笔记 · 留白",
+				"next": "仅看收藏 · 0 条",
+				"last": "清除收藏筛选 · 8 条",
+				"title1": "始终显示搜索范围",
+				"body1": "在输入框外标明「搜索本书」。扩大到全部笔记时，保留原词和输入焦点。",
+				"title2": "显示命中的句子",
+				"body2": "在结果中列出章节名和匹配词前后的文字。只标记命中的词，整行底色留给当前选项。",
+				"title3": "区分空结果和请求失败",
+				"body3": "输入法组词时等待确认。请求失败时保留原词并提供重试，查无结果时再建议移除筛选。",
+				"good": "没有符合条件的收藏。查看全部 8 条匹配笔记",
+				"bad": "找不到内容。清空全部条件并返回首页",
+				"test": "连续提交两个词，让第一轮请求最后返回。列表和读屏播报都应对应第二个词。"
+			},
+			"selection": {
+				"intro": "在批量归档之前，读者需要知道哪些笔记会被移走，包括筛选后看不见的条目。",
+				"first": "本页已选 20 条",
+				"next": "另选全部 86 条匹配项",
+				"last": "归档 86 条笔记",
+				"title1": "打开和勾选各有入口",
+				"body1": "点标题阅读，勾选复选框加入批量操作。用焦点环标出键盘位置，单独标记正在阅读的笔记。",
+				"title2": "说清全选范围",
+				"body2": "先选本页，再允许扩展到全部匹配项。筛选后若有已选项被隐藏，显示数量并允许只处理可见项。",
+				"title3": "只重试失败项",
+				"body3": "归档成功的条目移出列表，失败的保持勾选。网络错误可以重试，只读笔记需要先申请权限。",
+				"good": "已归档 84 条。1 条等待重试，1 条只读",
+				"bad": "操作失败。请重新选择全部笔记",
+				"test": "勾选两条后打开第三条，已选数应保持为 2。让其中一条归档失败，检查重试范围。"
+			},
+			"sync": {
+				"intro": "断网后，先告诉作者草稿存在哪里。只有云端确认收到内容后，才能显示「已同步」。",
+				"first": "14:08 · 已存到本机",
+				"next": "14:12 · 发现另一版本",
+				"last": "14:15 · 已保留两个版本",
+				"title1": "把提示放在受影响的位置",
+				"body1": "单篇笔记等待上传时，在标题旁标记。整个书架离线时，在顶部说明还能读写哪些内容。",
+				"title2": "先保留草稿，再比较版本",
+				"body2": "列出设备、修改时间和变动片段。宽屏并排比较，窄屏逐段标明来源。设备时钟可能有误，别只按时间覆盖。",
+				"title3": "允许稍后决定",
+				"body3": "默认保留两版。替换前说明哪一版会消失。如果本机也无法保存，立即提供复制或导出。",
+				"good": "已存到这台设备。联网后将继续同步",
+				"bad": "保存成功，所有设备都已更新",
+				"test": "断网编辑，再从另一台设备修改同一段。联网后确认两版都在。模拟存储空间不足，检查能否复制全文。"
+			},
+			"related": "相关组件",
+			"feedback": {
+				"intro": "保存成功时让人继续写。上传失败时在封面旁给出修复方法。撤回文章会让公开链接失效，需要先确认。",
+				"first": "草稿已保存",
+				"next": "封面上传失败",
+				"last": "确认撤回文章",
+				"title1": "保存时保留光标",
+				"body1": "在标题旁显示「已保存」。只在状态变化时播报一次，保持光标和选区不变。",
+				"title2": "就地修复上传错误",
+				"body2": "在封面旁说明尺寸限制，提供「重新选择」。上传失败后仍可编辑正文。",
+				"title3": "说明撤回的影响",
+				"body3": "列出文章标题，说明公开链接会失效。提供「取消」和「撤回文章」，默认聚焦「取消」。",
+				"good": "《留白》已保存。封面超过 5 MB，请重新选择。",
+				"bad": "操作失败。关闭此提示后再试。",
+				"test": "选中一句话后触发自动保存，检查选区。再按 Escape 取消撤回，核对公开链接和焦点。"
+			},
+			"choices": {
+				"NMenu": "切换独立目的地，保留各自的浏览位置。",
+				"NTabs": "在同一篇文章中切换正文、批注和历史版本。",
+				"NInput": "输入自由文本，保留查询词供修改。",
+				"NSelect": "从已有分类中选取筛选条件。",
+				"NCheckbox": "独立勾选多个项目，部分选中时显示混合状态。",
+				"NRadio": "同组只能保留一个选项，例如导出格式。",
+				"NMessageProvider": "短暂告知操作结果，关闭后仍能查到状态。",
+				"NDialog": "继续会产生难以撤销的后果，需要明确决定。",
+				"NAlert": "离线期间持续说明哪些工作仍可进行。",
+				"NProgress": "已知总量时展示进度。完成上传后再宣布同步成功。"
+			}
+		},
+		"find": "搜索指南和组件",
+		"close": "关闭",
+		"checks": "设计检查要点"
+	},
+	"workshop": {
+		"directory": "组件目录",
+		"search": "搜索组件",
+		"placeholder": "组件名或分类",
+		"count": "{examples} 个示例，覆盖 {components} 个组件",
+		"picker": "选择组件",
+		"empty": "没有找到「{query}」",
+		"clear": "清除搜索",
+		"groups": {
+			"teal": "青墨组件",
+			"theme": "主题与配置",
+			"inputs": "输入与表单",
+			"display": "数据展示",
+			"feedback": "反馈",
+			"navigation": "导航",
+			"layout": "布局与排版"
+		},
+		"members": "同时演示 {names}",
+		"view": "视图",
+		"views": {
+			"preview": "预览",
+			"code": "代码",
+			"api": "API"
+		},
+		"isolated": "{name} 的独立预览",
+		"reset": "重置示例",
+		"open": "在新标签页打开",
+		"code": {
+			"import": "导入语句",
+			"source": "示例源码",
+			"importCopy": "复制导入语句",
+			"sourceCopy": "复制示例源码"
+		},
+		"apiNote": "这里只列出运行时 props，完整类型以 TypeScript 声明为准。",
+		"noProps": "没有运行时 props",
+		"sourceFailed": "未能加载示例源码。",
+		"apiFailed": "API 表格加载失败，请检查网络后重试。",
+		"retry": "重试",
+		"columns": {
+			"name": "名称",
+			"type": "类型",
+			"value": "默认值"
+		},
+		"aliases": {
+			"TiButton": "按钮",
+			"NButton": "按钮",
+			"NSelect": "选择器 下拉",
+			"TiInput": "输入框",
+			"NInput": "输入框 文本",
+			"NDatePicker": "时间 日期选择",
+			"NTimePicker": "时间选择",
+			"NDataTable": "表格 数据",
+			"NTable": "表格",
+			"NTabs": "标签页 选项卡",
+			"NCard": "卡片",
+			"TiCard": "卡片 浮层 玻璃",
+			"NSwitch": "开关",
+			"NMenu": "菜单",
+			"NTag": "标签",
+			"TiTag": "标签",
+			"NModal": "弹窗 模态框",
+			"NDialog": "对话框 弹窗",
+			"NDrawer": "抽屉",
+			"NMessageProvider": "消息",
+			"NNotificationProvider": "通知",
+			"NForm": "表单",
+			"NCheckbox": "多选 复选框",
+			"NRadio": "单选",
+			"NPopover": "气泡",
+			"NTooltip": "提示",
+			"NSpin": "加载",
+			"NSlider": "滑块",
+			"NProgress": "进度条",
+			"NTree": "树",
+			"NUpload": "上传",
+			"NPagination": "分页",
+			"TiThemeSwitch": "主题切换 浅色 深色 跟随系统",
+			"NAlert": "警告",
+			"NAvatar": "头像",
+			"NImage": "图片",
+			"NIcon": "图标",
+			"NLayout": "布局",
+			"NBreadcrumb": "面包屑",
+			"NEmpty": "空状态"
+		}
+	},
+	"standalone": {
+		"missing": "找不到名为「{name}」的示例"
+	},
+	"examples": {
+		"NAvatar": {
+			"portrait": "林青的肖像",
+			"initial": "青",
+			"studio": "北岸",
+			"reviewers": "{count} 位试读读者正在读第 12 章"
+		},
+		"NBadge": {
+			"letters": "读者来信",
+			"comments": "评论",
+			"proofs": "校样",
+			"chapter": "第 12 章",
+			"new": "新"
+		},
+		"NCalendar": {
+			"events": {
+				"chapter12": "第 12 章发出",
+				"proofs": "印前校样截止",
+				"chapter13": "第 13 章发出",
+				"ships": "新书发货"
+			}
+		},
+		"NCarousel": {
+			"ferry": {
+				"kind": "连载小说 · 第 12 章 12 月 4 日上线",
+				"title": "雾中渡口",
+				"blurb": "一个摆渡人，一座江边小镇，和一场带走了什么的雾。"
+			},
+			"hills": {
+				"kind": "随笔集 · 限印 500 册",
+				"title": "山间来信",
+				"blurb": "在厨房餐桌上写下的十二封信，每月一封。"
+			},
+			"zine": {
+				"kind": "诗歌小刊 · 第 7 期",
+				"title": "夜航",
+				"blurb": "写给回家路上的短诗，每季一期。"
+			}
+		},
+		"NCountdown": {
+			"label": "第 8 期征稿截止还剩",
+			"pause": "暂停",
+			"resume": "继续"
+		},
+		"NDataTable": {
+			"title": "标题",
+			"author": "作者",
+			"status": "状态",
+			"words": "字数",
+			"updated": "更新时间",
+			"people": {
+				"linQing": "林青",
+				"suWan": "苏晚"
+			},
+			"statuses": {
+				"draft": "草稿",
+				"review": "审阅中",
+				"copyediting": "校对中",
+				"scheduled": "已排期",
+				"published": "已发布"
+			},
+			"rows": {
+				"ferry12": {
+					"title": "第十二章 · 起雾",
+					"updated": "2 小时前"
+				},
+				"ferry13": {
+					"title": "第十三章 · 枯水",
+					"updated": "刚刚"
+				},
+				"well": {
+					"title": "老井",
+					"updated": "昨天"
+				},
+				"zine7": {
+					"title": "《夜航》第 7 期",
+					"updated": "11 月 28 日"
+				},
+				"pines": {
+					"title": "雨后松林",
+					"updated": "11 月 20 日"
+				},
+				"foreword": {
+					"title": "《山间来信》序",
+					"updated": "11 月 12 日"
+				}
+			}
+		},
+		"NDescriptions": {
+			"title": "山间来信",
+			"author": {
+				"label": "作者",
+				"value": "林青"
+			},
+			"editor": {
+				"label": "责任编辑",
+				"value": "苏晚"
+			},
+			"format": {
+				"label": "开本",
+				"value": "平装，130 × 184 mm"
+			},
+			"pages": {
+				"label": "页数",
+				"value": "248 页"
+			},
+			"printRun": {
+				"label": "印数",
+				"value": "限量编号 500 册"
+			},
+			"release": {
+				"label": "发货日期",
+				"value": "2026 年 12 月 23 日"
+			}
+		},
+		"NEllipsis": {
+			"synopsis": "内容简介",
+			"synopsisText": "老周在同一个渡口摆了四十年船。城里来的女教师每天搭头班船过江，却从不搭末班船回来；镇上的人开始议论，江上的雾也一天比一天散得晚。",
+			"letters": "最新读者来信",
+			"subjects": {
+				"ferry": "回复：第 9 章。读到最后一页坐过了站，但一点也不后悔",
+				"ending": "请别让女教师坐末班船走，我已经替她担心了一整个星期",
+				"map": "渡口背后真有这么一个小镇吗？我好像在 2019 年旅行时见过那座钟楼"
+			}
+		},
+		"NEquation": {
+			"legend": "按每分钟 250 字计算，w 字的章节大约需要 t 分钟读完",
+			"example": "第 12 章："
+		},
+		"NGradientText": {
+			"masthead": "值得慢慢读的故事"
+		},
+		"NHeatmap": {
+			"label": "2026 年 9 月至 11 月的写作记录"
+		},
+		"NHighlight": {
+			"query": "雾",
+			"placeholder": "在本章中查找",
+			"passage": "天还没亮，雾就上来了。到了中午，雾把渡船整个吞了进去；老周说起雾，就像别人说起自家孩子。"
+		},
+		"NIcon": {
+			"title": "纸质版",
+			"detail": "《山间来信》12 月 23 日发货"
+		},
+		"NImage": {
+			"caption": "许然画的封面草图，点击可放大对比",
+			"alt": {
+				"river": "草图：正午江边的山",
+				"ferryman": "草图：老周",
+				"dusk": "草图：黄昏的渡口"
+			}
+		},
+		"NImagePreview": {
+			"alt": "《山间来信》封面校样",
+			"title": "封面校样第 3 版",
+			"detail": "许然今早发来",
+			"open": "查看大图"
+		},
+		"NInfiniteScroll": {
+			"letter": "第 {number} 封读者来信",
+			"end": "目前的来信都在这里了",
+			"cities": {
+				"dali": "大理",
+				"hangzhou": "杭州",
+				"chengdu": "成都",
+				"xiamen": "厦门",
+				"harbin": "哈尔滨"
+			}
+		},
+		"NLog": {
+			"prepare": "正在准备第 11 章通讯",
+			"render": "已生成网页版和邮件版",
+			"send": "已发送给 1,286 位订阅读者",
+			"bounce": "3 个地址退信，已暂停发送",
+			"opened": "目前已有 400 次打开",
+			"replies": "12 封回信已转给苏晚"
+		},
+		"NMarquee": {
+			"quotes": {
+				"daiLin": "「为了读第 9 章，我坐过了站。」—— 戴琳",
+				"hanBo": "「老周像我从前认识的一个人。」—— 韩博",
+				"shenHe": "「起雾那一章我读了两遍，第二遍读得很慢。」—— 沈禾"
+			}
+		},
+		"NQrCode": {
+			"title": "扫码订阅",
+			"detail": "新章节每隔一周的周五通过邮件送达，免费，随时可以退订。"
+		},
+		"NStatistic": {
+			"subscribers": "订阅读者",
+			"openRate": "打开率",
+			"words": "本月字数"
+		},
+		"NTable": {
+			"stage": "环节",
+			"owner": "负责人",
+			"due": "截止日期",
+			"stages": {
+				"copyedit": {
+					"name": "校对",
+					"owner": "陆川",
+					"due": "12 月 2 日"
+				},
+				"cover": {
+					"name": "封面定稿",
+					"owner": "许然",
+					"due": "12 月 5 日"
+				},
+				"proofs": {
+					"name": "印前校样",
+					"owner": "苏晚",
+					"due": "12 月 11 日"
+				},
+				"delivery": {
+					"name": "寄送读者",
+					"owner": "林青",
+					"due": "12 月 23 日"
+				}
+			}
+		},
+		"NTag": {
+			"draft": "草稿",
+			"review": "审阅中",
+			"copyediting": "校对中",
+			"published": "已发布",
+			"returned": "已退回",
+			"city": "杭州周边",
+			"topics": {
+				"fiction": "小说",
+				"essays": "随笔",
+				"poetry": "诗歌"
+			}
+		},
+		"NTime": {
+			"edited": "上次编辑",
+			"published": "第 11 章发布于",
+			"next": "下一期通讯"
+		},
+		"NTimeline": {
+			"draft": {
+				"title": "初稿完成",
+				"content": "林青交稿，共 4,820 字"
+			},
+			"notes": {
+				"title": "编辑意见",
+				"content": "苏晚建议从江岸开篇"
+			},
+			"copyedit": {
+				"title": "校对中",
+				"content": "陆川就日期提了 2 处疑问"
+			},
+			"scheduled": {
+				"title": "已排期",
+				"content": "随下一期通讯发出"
+			}
+		},
+		"NTree": {
+			"ferry": "《雾中渡口》",
+			"partOne": "第一部 · 江上",
+			"partTwo": "第二部 · 渡",
+			"chapter": "第 {chapter} 章",
+			"extras": "附录",
+			"map": "江边小镇地图",
+			"afterword": "后记"
+		},
+		"NVirtualList": {
+			"reader": "订阅读者 {number}",
+			"cities": {
+				"dali": "大理",
+				"hangzhou": "杭州",
+				"chengdu": "成都",
+				"xiamen": "厦门",
+				"harbin": "哈尔滨"
+			}
+		},
+		"NWatermark": {
+			"mark": "校样 · 非卖品",
+			"title": "第十二章 · 起雾",
+			"body": "天亮前雾就上来了，一直没散。对岸有人在敲渡口的钟，敲得很慢，像是在数数。"
+		},
+		"NAlert": {
+			"review": {
+				"title": "苏晚正在审阅本章",
+				"content": "你可以继续写作，她的批注会出现在页边。"
+			},
+			"scheduled": {
+				"title": "第 12 章已排期",
+				"content": "将于 12 月 4 日（周五）8:30 发出。"
+			},
+			"queries": {
+				"title": "还有 2 处疑问",
+				"content": "陆川标出了两处与第 3 章对不上的日期。"
+			},
+			"bounced": {
+				"title": "3 封邮件被退回",
+				"content": "已暂停向这些读者发送。下次发送前，请核对他们的邮箱地址。"
+			}
+		},
+		"NDialog": {
+			"live": "第 11 章已对订阅读者公开",
+			"hidden": "第 11 章已对读者隐藏",
+			"open": "取消发布",
+			"republish": "重新发布",
+			"title": "取消发布第 11 章？",
+			"content": "读者打开链接时会看到一条简短的提示。评论都会保留，你可以随时重新发布。",
+			"confirm": "取消发布",
+			"cancel": "保持公开"
+		},
+		"NDialogProvider": {
+			"archiveButton": "归档草稿",
+			"archiveTitle": "归档《四点钟的茶》？",
+			"archiveContent": "它会从草稿中移出，之后可以随时从归档中恢复。",
+			"archive": "归档",
+			"cancel": "取消",
+			"archived": "草稿已归档",
+			"aboutButton": "归档有什么用？",
+			"aboutTitle": "关于归档",
+			"aboutContent": "归档的草稿仍然可以搜索，但不再出现在写作列表里，手头的稿子一目了然。",
+			"gotIt": "知道了"
+		},
+		"NDrawer": {
+			"open": "查看批注（{count}）",
+			"title": "第 12 章批注",
+			"later": "稍后再看",
+			"resolve": "全部解决",
+			"notes": {
+				"opening": {
+					"author": "苏晚 · 编辑",
+					"text": "试试从江岸开篇，第一页就该让人闻到水汽。"
+				},
+				"dates": {
+					"author": "陆川 · 校对",
+					"text": "渡船时刻表写的是 1987 年，第 3 章写的却是 1986 年。"
+				},
+				"bell": {
+					"author": "许然 · 设计",
+					"text": "渡口的钟能放在章首页吗？我很想画它。"
+				}
+			}
+		},
+		"NEmpty": {
+			"description": "第 13 章还没有评论",
+			"invite": "邀请试读读者"
+		},
+		"NLoadingBarProvider": {
+			"open": "打开第 12 章",
+			"missing": "打开已删除的草稿"
+		},
+		"NMessageProvider": {
+			"save": "保存",
+			"saved": "草稿已保存",
+			"who": "谁在编辑？",
+			"editing": "苏晚也在编辑这一章",
+			"spellcheck": "检查错别字",
+			"typos": "发现 3 处可能的错别字",
+			"export": "导出 EPUB",
+			"exporting": "正在导出 EPUB",
+			"exported": "EPUB 已可下载"
+		},
+		"NModal": {
+			"open": "预览邮件",
+			"title": "第十二章 · 起雾",
+			"excerpt": "六点钟，对岸已经看不见了。老周还是解开了缆绳，因为女教师已经站在石阶上等着。",
+			"close": "关闭",
+			"sendTest": "给我发一封测试邮件",
+			"sent": "测试邮件已发送"
+		},
+		"NModalProvider": {
+			"guidelines": "投稿须知",
+			"guidelinesTitle": "向《夜航》投稿",
+			"guidelinesContent": "每次最多投三首未发表的诗，请放在同一个文档里。苏晚会读每一份来稿，并在四周内回复。",
+			"discardButton": "放弃修改",
+			"discardTitle": "放弃这些修改？",
+			"discardContent": "10:42 之后的修改将会丢失，上次保存的版本不受影响。",
+			"discard": "放弃",
+			"keep": "继续编辑"
+		},
+		"NNotificationProvider": {
+			"reply": "检查回信",
+			"replyTitle": "戴琳回复了第 11 章",
+			"replyContent": "「最后一页我读了两遍。老周会没事吧？」",
+			"replyMeta": "刚刚",
+			"markRead": "标为已读",
+			"backup": "立即备份",
+			"backupTitle": "备份完成",
+			"backupContent": "3 份书稿已全部备份到工作室硬盘。"
+		},
+		"NPopconfirm": {
+			"reader": "韩博评论了第 11 章",
+			"comment": "有没有人觉得女教师就是老周的女儿？我先把话放这儿。",
+			"hide": "隐藏评论",
+			"question": "隐藏这条评论？它可能会给其他读者剧透第 12 章。",
+			"confirm": "隐藏",
+			"cancel": "保留",
+			"hidden": "评论已隐藏，只有你和韩博能看到。",
+			"undo": "重新显示"
+		},
+		"NPopover": {
+			"passage": "{name}熟悉这段江底的每一块石头，可划桨时还是会小声数着数。",
+			"name": "老周",
+			"role": "摆渡人 · 第 1 章登场",
+			"note": "原型是林青小时候在江边见过的船工。"
+		},
+		"NPopselect": {
+			"label": "可见范围",
+			"audiences": {
+				"everyone": "所有人",
+				"subscribers": "订阅读者",
+				"earlyReaders": "试读读者"
+			}
+		},
+		"NProgress": {
+			"draft": "第 13 章草稿",
+			"presale": "《山间来信》预售：{sold} / {total} 册",
+			"mailing": "当前套餐的订阅人数：{used} / {limit}"
+		},
+		"NResult": {
+			"label": "付款结果",
+			"success": {
+				"tab": "已付款",
+				"title": "已为你预留一册",
+				"description": "《山间来信》第 321 / 500 册，12 月 23 日发货。",
+				"action": "查看订单"
+			},
+			"warning": {
+				"tab": "待确认",
+				"title": "正在等待银行确认",
+				"description": "确认付款期间，我们会为你保留第 321 册 30 分钟。",
+				"action": "重新查询"
+			},
+			"error": {
+				"tab": "失败",
+				"title": "付款没有成功",
+				"description": "这笔订单没有扣款。可以换一张卡，或改用银行转账。",
+				"action": "重试"
+			}
+		},
+		"NSkeleton": {
+			"initial": "琳",
+			"name": "戴琳",
+			"letter": "读完第 11 章，我给外公打了个电话。直到 1979 年，他每天都坐渡船去上学。",
+			"show": "显示来信",
+			"reload": "重新加载"
+		},
+		"NSpin": {
+			"title": "印刷版 PDF",
+			"details": "《山间来信》· 248 页 · 130 × 184 mm",
+			"rendering": "正在排版",
+			"show": "显示结果",
+			"render": "重新生成"
+		},
+		"NTooltip": {
+			"readingTime": "约 20 分钟读完",
+			"readingTimeTip": "共 4,820 字，按每分钟约 250 字估算",
+			"publish": "发布",
+			"publishTip": "陆川完成校对后才能发布"
+		},
+		"NAutoComplete": {
+			"label": "审稿人邮箱",
+			"placeholder": "输入名字，自动补全邮箱"
+		},
+		"NButton": {
+			"chapter": "第 {n} 章",
+			"pier": "石阶一直伸到水里。",
+			"fog": "雾从对岸漫过来，渡船只剩一盏灯。",
+			"crossing": "一声汽笛，船离开了码头。",
+			"previous": "上一章",
+			"next": "下一章",
+			"mark": "在此留书签",
+			"remove": "移除书签",
+			"resume": "回到第 {n} 章"
+		},
+		"NCascader": {
+			"placeholder": "选择发表位置",
+			"ferry": "《雾中渡口》",
+			"partOne": "第一部 · 江上",
+			"partTwo": "第二部 · 渡",
+			"hills": "《山间来信》",
+			"spring": "春天的信",
+			"autumn": "秋天的信",
+			"zine": "《夜航》",
+			"issue": "第 {issue} 期"
+		},
+		"NCheckbox": {
+			"all": "全部检查完成",
+			"steps": {
+				"proofread": "陆川已校对",
+				"cover": "封面已确认",
+				"links": "链接已检查",
+				"schedule": "已设定发送时间"
+			}
+		},
+		"NColorPicker": {
+			"label": "封面点缀色"
+		},
+		"NDatePicker": {
+			"publishOn": "发布日期",
+			"preorder": "预售期"
+		},
+		"NDynamicInput": {
+			"label": "参考出处",
+			"placeholder": "添加一条出处",
+			"timetable": "县渡口船期表，1987 年",
+			"interview": "退休船工访谈录"
+		},
+		"NDynamicTags": {
+			"label": "关键词",
+			"river": "江河",
+			"fog": "雾",
+			"smallTowns": "小镇"
+		},
+		"NFloatButton": {
+			"excerpt": "渡船行到江心时，对岸已经看不见了。老周照旧划着，好像仍看得见岸，也没有人问他是怎么看见的。",
+			"note": "批注",
+			"bookmark": "书签"
+		},
+		"NForm": {
+			"title": "暂定标题",
+			"titlePlaceholder": "先起个名字，之后还能改",
+			"titleRequired": "请填写暂定标题",
+			"email": "邮箱",
+			"emailInvalid": "请输入能联系到你的邮箱",
+			"summary": "用几句话介绍你的作品",
+			"submit": "投稿",
+			"sent": "投稿已发送，苏晚通常会在一周内回复。",
+			"checkFields": "还有几项需要再看看"
+		},
+		"NFormItemCol": {
+			"recipient": "收件方",
+			"recipientValue": "山脚书店",
+			"copies": "册数",
+			"address": "收货地址",
+			"addressPlaceholder": "街道、城市和邮编"
+		},
+		"NFormItemGi": {
+			"penName": "笔名",
+			"penNameValue": "林青",
+			"city": "常住城市",
+			"cityValue": "杭州",
+			"bio": "简介",
+			"bioValue": "写江河、小镇，和那些一直没有离开的人。"
+		},
+		"NInput": {
+			"subject": "邮件标题",
+			"subjectValue": "第 12 章来了：起雾",
+			"excerpt": "显示在标题下方的摘要",
+			"search": "搜索书稿"
+		},
+		"NInputGroup": {
+			"address": "链接地址",
+			"copy": "复制链接",
+			"copied": "链接已复制",
+			"copyFailed": "复制失败，请手动选中链接复制。",
+			"printRun": "印量",
+			"copies": "册"
+		},
+		"NInputNumber": {
+			"printRun": "印量",
+			"copies": "册",
+			"lineHeight": "行高"
+		},
+		"NInputOtp": {
+			"hint": "请输入邮件里的 6 位验证码",
+			"verified": "验证成功，欢迎回来。"
+		},
+		"NLegacyTransfer": {
+			"drafts": "随笔草稿",
+			"book": "收入文集",
+			"essays": {
+				"well": "老井",
+				"tea": "四点钟的茶",
+				"letters": "没寄出的信",
+				"bus": "上山的末班车",
+				"pines": "雨后松林",
+				"snow": "迟来的初雪"
+			}
+		},
+		"NMention": {
+			"comment": "{name} 周五前能帮忙核对一下渡口那章的日期吗？",
+			"placeholder": "写下批注，输入 {'@'} 提及同事",
+			"team": {
+				"linQing": "林青",
+				"suWan": "苏晚",
+				"xuRan": "许然",
+				"luChuan": "陆川"
+			},
+			"roles": {
+				"linQing": "作者",
+				"suWan": "编辑",
+				"xuRan": "设计",
+				"luChuan": "校对"
+			}
+		},
+		"NRadio": {
+			"cadence": "通讯频率",
+			"cadences": {
+				"weekly": "每周",
+				"biweekly": "每两周",
+				"monthly": "每月"
+			},
+			"format": "版本",
+			"formats": {
+				"web": "网页版",
+				"epub": "电子书",
+				"print": "纸质书"
+			}
+		},
+		"NRate": {
+			"yourRating": "第 12 章读起来怎么样？",
+			"average": "{count} 位读者，平均 {score} 分"
+		},
+		"NSelect": {
+			"status": "状态",
+			"statuses": {
+				"draft": "草稿",
+				"review": "审阅中",
+				"scheduled": "已排期",
+				"published": "已发布"
+			},
+			"reviewers": "审阅人",
+			"reviewersPlaceholder": "添加审阅人",
+			"team": {
+				"linQing": "林青",
+				"suWan": "苏晚",
+				"xuRan": "许然",
+				"luChuan": "陆川"
+			}
+		},
+		"NSlider": {
+			"lineHeight": "行高",
+			"samplePages": "免费试读页",
+			"page": "第 {page} 页"
+		},
+		"NSwitch": {
+			"serif": "宋体",
+			"spacious": "宽松排版",
+			"notes": "显示批注",
+			"excerpt": "第一班船靠岸时，太阳还藏在山后。船夫把缆绳往木桩上一搭，河面又安静了下来。",
+			"note": "批注 · 在这里停一下，听听水声。"
+		},
+		"NTimePicker": {
+			"sendAt": "通讯发送时间",
+			"reminderAt": "写作提醒"
+		},
+		"NTransfer": {
+			"source": "订阅读者",
+			"target": "试读名单",
+			"readers": {
+				"chenYu": "陈雨",
+				"hanBo": "韩博",
+				"daiLin": "戴琳",
+				"fangQiao": "方乔",
+				"guYan": "顾言",
+				"shenHe": "沈禾",
+				"yeZhou": "叶舟"
+			}
+		},
+		"NTreeSelect": {
+			"placeholder": "选择文件夹",
+			"ferry": "《雾中渡口》",
+			"chapter": "第 {chapter} 章",
+			"hills": "《山间来信》",
+			"well": "老井",
+			"pines": "雨后松林",
+			"inbox": "未归类"
+		},
+		"NUpload": {
+			"chapterFile": "第十二章-起雾.docx",
+			"coverFile": "封面草图-v3.png",
+			"drop": "把书稿或封面图拖到这里，或点击选择文件",
+			"formats": "支持 Word、Markdown、纯文本、PNG 和 JPG，单个文件不超过 20 MB"
+		},
+		"NA": {
+			"sentence": "错过了哪一期？已发布的章节都在{archive}里，来信频率可以在{preferences}中调整。",
+			"archive": "往期存档",
+			"preferences": "邮件偏好设置"
+		},
+		"NBlockquote": {
+			"quote": "有些信走一周才到，却要一年才能回。我把它们放在窗边的抽屉里，下午的光照得到的地方。",
+			"source": "——林青《山间来信 · 没寄出的信》"
+		},
+		"NCard": {
+			"title": "山间来信",
+			"status": "预售中",
+			"description": "十二篇散文，写老井、午后的茶和迟来的雪，成于大理山间的三个冬天。",
+			"specs": "248 页 · 130 × 184 mm · 限印 500 册",
+			"sample": "试读",
+			"reserve": "预订第 321 册"
+		},
+		"NCollapse": {
+			"schedule": {
+				"title": "新章节什么时候发出？",
+				"answer": "隔周周五早上 8:30 发出。第 12 章将在 12 月 4 日送达。"
+			},
+			"archive": {
+				"title": "能补读之前的章节吗？",
+				"answer": "可以。订阅读者可以在工作室网站上读到所有已发布的章节，还有林青的创作笔记。"
+			},
+			"shipping": {
+				"title": "纸质书什么时候发货？",
+				"answer": "预售截至 12 月 20 日，编号本将在 12 月 23 日统一发出。"
+			}
+		},
+		"NCollapseTransition": {
+			"show": "展开第 12 章大纲",
+			"hide": "收起大纲",
+			"beats": {
+				"dawn": "天亮前，雾从水面升起",
+				"steps": "女教师在石阶上等船",
+				"river": "船到江心，桨声停了",
+				"bell": "对岸又一次传来钟声"
+			}
+		},
+		"NDivider": {
+			"details": {
+				"author": "林青",
+				"words": "4,820 字",
+				"time": "约 20 分钟读完"
+			},
+			"part": "第二部 · 渡",
+			"opening": "那年冬天，雾来得早。上课铃响的时候，渡船还系在对岸，女教师开始一级一级地数通往水边的石阶。",
+			"next": "第 13 章将在 12 月 18 日送达。"
+		},
+		"NElement": {
+			"label": "编辑批注",
+			"body": "保留钟声。只有它比船更早过江。",
+			"meta": "苏晚 · 第 12 章第 4 段"
+		},
+		"NFlex": {
+			"title": "第十二章 · 起雾",
+			"status": "已排期：12 月 4 日（周五）8:30",
+			"preview": "预览",
+			"edit": "编辑",
+			"motifs": {
+				"fog": "雾",
+				"river": "江",
+				"winter": "冬天",
+				"bell": "钟声",
+				"letters": "书信"
+			}
+		},
+		"NGrid": {
+			"ferry": {
+				"kind": "连载小说",
+				"title": "雾中渡口",
+				"status": "第 12 章 12 月 4 日发出"
+			},
+			"hills": {
+				"kind": "散文集",
+				"title": "山间来信",
+				"status": "已预订 320 / 500 册"
+			},
+			"zine": {
+				"kind": "诗歌小志",
+				"title": "夜航",
+				"status": "第 7 期排版中"
+			}
+		},
+		"NH1": {
+			"book": "雾中渡口",
+			"part": "第二部 · 渡",
+			"chapter": "第十二章 · 起雾",
+			"scene": "天亮之前",
+			"notes": "给校对的备注",
+			"edited": "林青最后修改于 12 月 1 日"
+		},
+		"NHr": {
+			"closing": "这一期就到这里。第 13 章将在 12 月 18 日到达，如果雾不太大的话。",
+			"footer": "你收到这封信，是因为订阅了北岸工作室。欢迎随时回信，林青会一封封读。"
+		},
+		"NLayout": {
+			"studio": "北岸工作室",
+			"folders": {
+				"drafts": "草稿",
+				"scheduled": "已排期",
+				"published": "已发布"
+			},
+			"chapter": "第十三章 · 枯水",
+			"excerpt": "到了一月，江水瘦成一条带子，老周踩着石头就能走到江心。",
+			"status": "1,960 字 · 9:40 已保存"
+		},
+		"NList": {
+			"header": "读者来信 · {count} 封新信",
+			"letters": {
+				"chenYu": {
+					"initials": "陈",
+					"name": "陈雨",
+					"excerpt": "在夜班车上读完了第 11 章。女教师还会回来吗？",
+					"date": "11 月 30 日"
+				},
+				"daiLin": {
+					"initials": "戴",
+					"name": "戴琳",
+					"excerpt": "我外婆也是一到四点就放下手里的事去泡茶。",
+					"date": "11 月 28 日"
+				},
+				"shenHe": {
+					"initials": "沈",
+					"name": "沈禾",
+					"excerpt": "我们读书会这个月一起读前十章。",
+					"date": "11 月 27 日"
+				}
+			}
+		},
+		"NOl": {
+			"stepsTitle": "一章是怎样发出的",
+			"steps": {
+				"draft": "林青写完初稿",
+				"edit": "苏晚调整结构和节奏",
+				"copyedit": "陆川逐行校对",
+				"send": "周五 8:30 准时发出"
+			},
+			"parcelTitle": "每个包裹里有",
+			"parcel": {
+				"copy": "一册编号本",
+				"bookmark": "一枚凸版印刷书签",
+				"postcard": "一张从大理寄出的明信片"
+			}
+		},
+		"NP": {
+			"synopsis": "老周在同一个渡口摆了四十年船。直到那个多雾的冬天，城里来了一位女教师，镇上开始有人说要修桥。",
+			"schedule": "隔周周五更新，订阅读者可以读到全部往期。"
+		},
+		"NRow": {
+			"pages": "页数",
+			"trim": "开本（毫米）",
+			"copies": "限量编号本",
+			"binding": "米白纸印刷，在杭州手工锁线装订。"
+		},
+		"NScrollbar": {
+			"page": "第 {page} 页",
+			"queries": {
+				"title": "章节标题和目录里的不一致。",
+				"fare": "两枚还是三枚硬币？第 7 章里渡资涨过一次。",
+				"years": "这里写四十年，第 3 章写的是三十九年。",
+				"steps": "这里石阶是 36 级，第 9 章是 38 级。",
+				"sunrise": "十二月早上 6:40 日出，似乎偏早。",
+				"teacher": "女教师的名字第一次出现，要加进体例表吗？",
+				"dialect": "老周的方言词是保留，还是加脚注？",
+				"bell": "这一页钟响了两次，是有意的吗？",
+				"dashes": "对话里的破折号长短混用。"
+			}
+		},
+		"NSpace": {
+			"saved": "9:40 已保存",
+			"discard": "放弃修改",
+			"save": "保存草稿",
+			"schedule": "排期第 13 章"
+		},
+		"NSplit": {
+			"manuscript": "正文",
+			"text": "女教师问，雾会不会在中午前散。老周划了三桨，才说：那要看是谁在问。",
+			"notes": "批注",
+			"list": {
+				"suWan": "苏晚：很好，保留「划了三桨」。",
+				"luChuan": "陆川：第 4 章用的是「正午」，不是「中午」。"
+			}
+		},
+		"NText": {
+			"strong": "人名首次出现",
+			"italic": "内心独白",
+			"underline": "校对时补入",
+			"delete": "校对时删去",
+			"success": "可以发送",
+			"warning": "还有 2 处疑问",
+			"error": "封面缺少替代文本",
+			"secondary": "页边批注"
+		},
+		"NThing": {
+			"initials": "韩",
+			"name": "韩博",
+			"time": "昨天 22:14",
+			"reader": "从第 1 章开始订阅 · 哈尔滨",
+			"letter": "我在一个很像这样的渡口边长大。桥修好以后，爷爷每天早上还是会走到老码头，看看有没有人在等船。谢谢你写出了老周。",
+			"reply": "回信",
+			"feature": "选入下期"
+		},
+		"NAffix": {
+			"hint": "滚动这段节选，章节标题会固定在顶部。",
+			"chapter": "第十二章 · 起雾",
+			"paragraphs": {
+				"dawn": "天还没亮，雾就从水面上来了，每年十二月都是这样。等头一声钟响，对岸已经只能靠猜。",
+				"steps": "女教师早已等在石阶上，把包紧紧抱在胸前，好像雾连它也要带走。",
+				"coins": "她付了两枚硬币，还带着口袋里的温度。老周看也不看，丢进铁盒，凭手感解开了缆绳。",
+				"river": "船到江心，桨声停了。前面没有岸，后面也没有，只有水声，和远处又一次敲响的钟。"
+			}
+		},
+		"NAnchor": {
+			"well": {
+				"title": "老井",
+				"body": "巷子里家家户户都从同一口井打水。我们还没学会认字，就先在井边听来了邻居家的消息。"
+			},
+			"tea": {
+				"title": "四点钟的茶",
+				"body": "一到四点，外婆就放下手里的活。水壶烧上，接下来的二十分钟，山也只好等着。"
+			},
+			"pines": {
+				"title": "雨后松林",
+				"body": "下了一夜雨，松林闻起来像一本新书。我宁愿绕远路去邮局，只为从那里走过。"
+			},
+			"snow": {
+				"title": "迟来的初雪",
+				"body": "那年的雪晚来了一个月，只待了一夜，孩子们却一直念叨到开春。"
+			}
+		},
+		"NBackTop": {
+			"label": "回到顶部",
+			"chapters": {
+				"ferryman": "摆渡人",
+				"coins": "过江的两枚硬币",
+				"flood": "1986 年的大水",
+				"persimmons": "屋顶上的柿子",
+				"teacher": "城里来的老师",
+				"lastBoat": "末班船",
+				"bridge": "要修桥的传言",
+				"letters": "隔江的信",
+				"bell": "渡口的钟",
+				"son": "老周的儿子",
+				"eve": "前一夜",
+				"fog": "起雾"
+			}
+		},
+		"NBreadcrumb": {
+			"studio": "北岸工作室",
+			"ferry": "《雾中渡口》",
+			"partTwo": "第二部 · 渡",
+			"chapter": "第十二章 · 起雾"
+		},
+		"NDropdown": {
+			"button": "章节操作",
+			"actions": {
+				"pin": "置顶",
+				"duplicate": "创建副本",
+				"move": "移动到",
+				"partOne": "第一部 · 江上",
+				"partTwo": "第二部 · 渡",
+				"archive": "归档"
+			},
+			"done": {
+				"pin": "第 12 章已置顶到草稿列表",
+				"duplicate": "已创建第 12 章的副本",
+				"partOne": "已将第 12 章移到第一部",
+				"archive": "第 12 章已归档"
+			}
+		},
+		"NMenu": {
+			"writing": "写作",
+			"drafts": "草稿",
+			"scheduled": "已排期",
+			"published": "已发布",
+			"readers": "读者",
+			"subscribers": "订阅读者",
+			"letters": "读者来信",
+			"settings": "工作室设置"
+		},
+		"NPageHeader": {
+			"studio": "北岸工作室",
+			"works": "作品",
+			"title": "雾中渡口",
+			"subtitle": "林青的连载小说",
+			"share": "分享",
+			"newChapter": "新建章节",
+			"chapters": "章节",
+			"words": "字数",
+			"subscribers": "订阅读者",
+			"next": "第 12 章将于 12 月 4 日（周五）发出。"
+		},
+		"NPagination": {
+			"range": "第 {from}–{to} 位，共 {total} 位订阅读者"
+		},
+		"NSteps": {
+			"back": "上一步",
+			"next": "下一步",
+			"draft": {
+				"title": "初稿",
+				"description": "4,820 字"
+			},
+			"edit": {
+				"title": "编辑",
+				"description": "苏晚的修改意见"
+			},
+			"copyedit": {
+				"title": "校对",
+				"description": "还有 2 处疑问"
+			},
+			"publish": {
+				"title": "发送",
+				"description": "12 月 4 日 8:30"
+			}
+		},
+		"NTab": {
+			"filters": {
+				"all": "全部",
+				"draft": "草稿",
+				"scheduled": "已排期",
+				"published": "已发布"
+			},
+			"statuses": {
+				"draft": "草稿",
+				"scheduled": "已排期",
+				"published": "已发布"
+			},
+			"pieces": {
+				"ferry13": "第十三章 · 枯水",
+				"tea": "四点钟的茶",
+				"ferry12": "第十二章 · 起雾",
+				"pines": "雨后松林",
+				"foreword": "《山间来信》序"
+			}
+		},
+		"NTabs": {
+			"text": "正文",
+			"notes": "批注",
+			"history": "历史版本",
+			"excerpt": "老周在这个渡口摆了四十年船，这么多年里，从来没有人问过他，下午的雾都去了哪里。",
+			"notesList": {
+				"suWan": {
+					"author": "苏晚 · 编辑",
+					"text": "最后一句很好。钟声能在这里再出现一次吗？"
+				},
+				"luChuan": {
+					"author": "陆川 · 校对",
+					"text": "第 3 章写的是三十九年，以哪个为准？"
+				}
+			},
+			"versions": {
+				"v4": {
+					"label": "第 4 版 · 林青",
+					"time": "今天 9:40"
+				},
+				"v3": {
+					"label": "第 3 版 · 苏晚",
+					"time": "11 月 28 日"
+				},
+				"v2": {
+					"label": "第 2 版 · 林青",
+					"time": "11 月 24 日"
+				}
+			}
+		},
+		"TiButton": {
+			"style": "按钮样式",
+			"primary": "主要",
+			"secondary": "次要",
+			"ghost": "描边",
+			"text": "文字",
+			"round": "胶囊形",
+			"save": "加入书架",
+			"undo": "移出书架",
+			"saved": "《雾中渡口》已在书架上",
+			"reading": "《雾中渡口》试读中"
+		},
+		"TiCard": {
+			"title": "雾中渡口",
+			"status": "连载中",
+			"summary": "第 12 章已交给校对，共 4,820 字，还有 2 条批注待处理。",
+			"continue": "继续写作",
+			"outline": "大纲",
+			"letter": "读者来信",
+			"letterBody": "「渡口那段我读了三遍，结局请别写得太急。」",
+			"close": "收起",
+			"rain": "码头听雨",
+			"fog": "起雾",
+			"departure": "最后一班船",
+			"draft": "本地试写"
+		},
+		"TiInput": {
+			"title": "章节标题",
+			"titleValue": "第十二章 · 起雾",
+			"titleHint": "不超过 30 个字",
+			"penName": "笔名",
+			"penNameValue": "林青",
+			"penNameTaken": "已有作者在用这个笔名",
+			"note": "给编辑的留言",
+			"notePlaceholder": "希望对方先看哪里？"
+		},
+		"TiLogo": {
+			"label": "青墨"
+		},
+		"TiTag": {
+			"draft": "草稿",
+			"featured": "编辑推荐",
+			"published": "已发布",
+			"inReview": "审阅中",
+			"needsSources": "待补出处",
+			"returned": "已退回",
+			"topic": "旅行写作",
+			"restore": "恢复标签"
+		},
+		"TiProvider": {
+			"title": "夜读预览",
+			"body": "这张卡片有自己的 TiProvider，读者可以单独试试深色页面，网站其余部分保持原样。",
+			"hint": "只影响这张卡片"
+		},
+		"TiThemeSwitch": {
+			"modes": {
+				"light": "浅色",
+				"dark": "深色",
+				"system": "跟随系统"
+			},
+			"status": "当前选择：{mode} · 实际显示：{theme}"
+		},
+		"NConfigProvider": {
+			"publish": "发布",
+			"description": "准备把《雾中渡口》推送给订阅读者了吗？发出后仍可修改。",
+			"later": "稍后",
+			"saved": "草稿已保存",
+			"savedDetail": "2 分钟前已保存在本机。"
+		},
+		"NGlobalStyle": {
+			"publish": "发布",
+			"title": "第一章 · 渡口",
+			"description": "雾一直压在江面上，到正午才散。老周把乘客数了两遍，好像江水会偷偷留下一个。"
+		},
+		"NThemeEditor": {
+			"publish": "发布",
+			"saveDraft": "保存草稿",
+			"title": "试试你的配色",
+			"description": "打开角落里的主题编辑器调整颜色，改动只作用于这块预览。"
+		}
+	}
+}

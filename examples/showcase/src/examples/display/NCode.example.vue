@@ -13,6 +13,6 @@ export function readingTime(words: number) {
 }
 
 readingTime(4820) // 20`
-	return () => <NCode hljs={hljs} code={code} language="typescript" showLineNumbers />
+	return () => <NCode hljs={hljs} code={code} language="typescript" showLineNumbers style="overflow: auto" />
 })
 </script>

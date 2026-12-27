@@ -1,0 +1,1810 @@
+{
+	"app": {
+		"title": "Teal Ink · Design documentation",
+		"description": "Teal Ink is a design system for user interfaces, with guidelines for color, typography, layout and interaction."
+	},
+	"common": {
+		"loading": "Loading…",
+		"reload": "Couldn’t load this section. Reload the page",
+		"copy": "Copy",
+		"copyValue": "Copy {value}",
+		"copied": "Copied: {value}",
+		"copyFailed": "Couldn’t copy. Select the text and copy it manually."
+	},
+	"showcase": {
+		"brand": "Teal Ink",
+		"home": "Teal Ink home",
+		"skip": "Skip to content",
+		"language": "中文",
+		"nav": {
+			"label": "Design documentation",
+			"colors": "Color",
+			"type": "Typography",
+			"components": "Components",
+			"start": "Integration",
+			"language": "Overview",
+			"foundations": "Foundations",
+			"patterns": "Guidelines",
+			"development": "Development",
+			"layout": "Layout and spacing",
+			"interaction": "Motion and interaction",
+			"accessibility": "Accessibility",
+			"content": "Writing and translation",
+			"imagery": "Brand and imagery",
+			"contents": "Contents",
+			"tasks": "Task patterns",
+			"navigation": "Navigation",
+			"search": "Search and filters",
+			"selection": "Bulk actions",
+			"sync": "Offline and sync",
+			"feedback": "Feedback"
+		},
+		"palette": {
+			"colors": {
+				"paper": "Paper",
+				"ivory": "Ivory",
+				"sand": "Sand",
+				"ink": "Ink",
+				"charcoal": "Charcoal",
+				"teal": "Teal",
+				"sage": "Sage"
+			},
+			"hint": "Select a swatch to copy its hex value."
+		},
+		"colors": {
+			"title": "Color",
+			"lede": "Paper and ink set the contrast for reading. Teal highlights primary actions and sage marks secondary details.",
+			"light": {
+				"title": "Light",
+				"note": "Paper background with ivory cards"
+			},
+			"dark": {
+				"title": "Dark",
+				"note": "Ink background with charcoal overlays"
+			},
+			"groups": {
+				"surfaces": "Surfaces and text",
+				"accent": "Accent",
+				"lines": "Borders, selection, and focus",
+				"states": "States"
+			},
+			"roles": {
+				"canvas": "Page base",
+				"surface": "Surface",
+				"raised": "Raised",
+				"text": "Text",
+				"textSecondary": "Secondary text",
+				"accent": "Accent",
+				"accentHover": "Accent hover",
+				"accentPressed": "Accent pressed",
+				"accentText": "Accent text",
+				"onAccent": "Text on accent",
+				"support": "Support",
+				"border": "Border",
+				"borderStrong": "Strong border",
+				"borderSubtle": "Subtle border",
+				"selection": "Selection",
+				"onSelection": "Text on selection",
+				"focus": "Focus",
+				"success": "Success",
+				"info": "Info",
+				"warning": "Warning",
+				"error": "Error"
+			},
+			"copyHint": "Use the CSS variable to follow the active theme.",
+			"token": "CSS variable",
+			"hex": "HEX"
+		},
+		"type": {
+			"title": "Typography",
+			"lede": "Serif headings separate chapters. Sans serif keeps body text legible, and monospace aligns code and numbers.",
+			"serif": {
+				"usage": "Display and headings",
+				"sample": "Chapter 12: The fog rolls in"
+			},
+			"sans": {
+				"usage": "Reading",
+				"sample": "When the fog came up off the river, Old Zhou tied the ferry below the stone steps. He counted the passengers for the last crossing: seven, one fewer than yesterday."
+			},
+			"mono": {
+				"usage": "Code and numbers"
+			},
+			"preview": "Try your own text",
+			"scale": "Field notes",
+			"leading": "Body line height",
+			"defaultLeading": "Reset line height"
+		},
+		"components": {
+			"lede": "Choose a component to try it here. Your preview stays as you left it while you browse the code or API."
+		},
+		"start": {
+			"lede": "Install the Vue package or register custom elements in HTML. Both use the same theme.",
+			"vue": "All of Naive UI in the Teal Ink theme, plus seven Teal Ink components. Wrap your app in TiProvider and the theme applies.",
+			"elements": "For pages without Vue: plain HTML, jQuery, React, Svelte, or Angular. Styles come bundled.",
+			"archive": "Archive note",
+			"undo": "Undo archive",
+			"active": "Note in inbox",
+			"archived": "Note archived",
+			"code": "View integration code",
+			"jsx": "For TSX in a Vite Vue project, run {install}. Import vueJsx from the plugin and set plugins to {plugins} in vite.config.ts.",
+			"config": "Vue JSX configuration"
+		},
+		"footer": {
+			"note": "Teal Ink · Apache-2.0",
+			"links": "Project links",
+			"top": "Back to top"
+		},
+		"guide": {
+			"lede": "Copy both themes into teal-ink.css and link the file to your page. The colors follow the system appearance.",
+			"space": {
+				"title": "Spacing and grouping",
+				"text": "Allow 8 px between a label and its input, 16 px between fields and 32 px between groups. Check the spacing before adding a divider."
+			},
+			"action": {
+				"title": "Make the main action clear",
+				"text": "Emphasize Save and keep Cancel secondary. If saving fails, keep the draft and explain how to correct the affected field."
+			},
+			"adapt": {
+				"title": "The outline on small screens",
+				"text": "Keep the outline beside the text on wide screens. When the drawer closes on a phone, return focus to its trigger and keep the reading position."
+			},
+			"motion": {
+				"title": "Keeping a reader’s place",
+				"text": "Move from Rain to Tide, then archive and retrieve the notebook. The bookmark should return with the chapter."
+			},
+			"copy": "Copy theme CSS",
+			"access": {
+				"title": "Contrast and text size",
+				"text": "Use at least 4.5:1 contrast for body text and 3:1 for essential control boundaries and focus rings. Keep labels intact at 200% text size."
+			},
+			"recovery": {
+				"title": "Undo and confirmation",
+				"text": "Offer Undo after archiving. Before permanent deletion, identify the item, explain the consequence and focus Cancel first."
+			},
+			"keyboard": {
+				"title": "Keyboard and focus",
+				"text": "Match tab order to reading order. Keep a focus ring of at least 2 px clear of sticky navigation. Move focus inside a modal dialog on open and return it to the trigger after Escape."
+			},
+			"feedback": {
+				"title": "Screen readers and status",
+				"text": "Keep field labels visible. Connect errors with aria-describedby and focus the first invalid field after submission. Announce routine results in an existing role=\"status\" region without moving focus."
+			},
+			"css": "Use the theme in a web page",
+			"cssHint": "With a bundler, install the Vue package and import the stylesheet below. For a local copy, replace the first line with the path to your file.",
+			"title": "Teal Ink",
+			"routes": {
+				"components": "Explore components",
+				"start": "Get started"
+			},
+			"paths": "Start with a goal"
+		},
+		"content": {
+			"lede": "Say what happened and what the reader can do next. Name the action and its target, as in “Upload cover again.”",
+			"states": "Writing for empty states",
+			"hint": "An empty notebook, a search with no matches and a connection failure can look alike. Each calls for a different next step.",
+			"empty": {
+				"name": "First use",
+				"title": "No notes yet",
+				"body": "Write down an idea. You can organize it into a notebook later.",
+				"action": "Create note",
+				"why": "Offer a starting point. Do not suggest a failure or ask for a retry."
+			},
+			"nothing": {
+				"name": "No match",
+				"title": "No results for “teal”",
+				"body": "Try another keyword or widen the search.",
+				"action": "Clear filters",
+				"why": "Keep the query and input focus. Search again after clearing filters."
+			},
+			"offline": {
+				"name": "Offline",
+				"title": "Couldn’t sync notes",
+				"body": "Your draft is saved on this device. Sync when you’re online.",
+				"action": "Retry sync",
+				"why": "Promise local storage only after a successful write. Retries must not duplicate notes."
+			},
+			"denied": {
+				"name": "No permission",
+				"title": "This notebook is private",
+				"body": "Ask the owner for permission to read it.",
+				"action": "Request access",
+				"why": "Hide private content. Show pending requests to prevent duplicate submissions."
+			},
+			"locale": "Dates, numbers and units",
+			"localeHint": "The same date and file size take up different amounts of space across locales. Use local formats and allow text to wrap."
+		},
+		"imagery": {
+			"lede": "Leave space around the logo. Check that the subject stays visible when the image is cropped for a phone.",
+			"brand": "Mark and clear space",
+			"clearance": "Scale the logo proportionally. Keep at least a quarter of its width clear on every side, inside the dashed line.",
+			"zh": "Chinese lockup",
+			"en": "English lockup",
+			"crop": "Protect the subject",
+			"hint": "Change the aspect ratio and check that the teal boat stays in view.",
+			"alt": "A teal boat floats on a lake below distant mountains.",
+			"caption": "Anchor the crop near the boat at the bottom of the frame. Keep charts and screenshots fully visible.",
+			"access": "Describe the key information in meaningful images. Use an empty alt for decoration so screen readers do not repeat nearby headings."
+		},
+		"layout": {
+			"intro": "Spacing follows a 4 px scale. Resize the example to see how the outline and text adapt.",
+			"space": {
+				"label": "Space scale",
+				"base": "Base unit · 4 px",
+				"uses": {
+					"micro": "Icon inset",
+					"label": "Label to field",
+					"inset": "Control padding",
+					"field": "Between fields",
+					"card": "Inside a card",
+					"section": "Between sections",
+					"chapter": "Page chapter"
+				},
+				"specs": [
+					"Every step is a multiple of 4 px; write the token name rather than a raw pixel value.",
+					"Group related fields first, then separate larger sections with 32 px before reaching for a divider."
+				]
+			},
+			"sim": {
+				"label": "Responsive note layout",
+				"width": "Available width",
+				"reset": "Reset width",
+				"deviceLabel": "Adaptive note preview",
+				"app": "Field notes",
+				"beside": "Beside",
+				"outline": "Outline",
+				"closeOutline": "Close outline",
+				"outlineNav": "Note list",
+				"noteRegion": "Current note",
+				"splitStatus": "{width} px · Outline stays beside the note. Resize below 600 px to move it into a drawer.",
+				"drawerStatus": "{width} px · Outline sits in a drawer. Open it, press Escape, and focus returns to the trigger.",
+				"notes": [
+					{
+						"id": "01",
+						"title": "River at dawn",
+						"meta": "Field note · 08:12",
+						"body": [
+							"The fog lifts first along the stone steps, then across the ferry ropes.",
+							"Old Zhou counts seven passengers for the last crossing, one fewer than yesterday.",
+							"He marks the time in the margin and lets the rope slip free."
+						]
+					},
+					{
+						"id": "02",
+						"title": "Space on the page",
+						"meta": "Layout · 09:40",
+						"body": [
+							"Group a label with its field, then let 16 px separate one field from the next.",
+							"Before adding a rule, try 32 px between sections. Most dividers become unnecessary.",
+							"On wide screens the outline sits beside the note; narrow screens move it into a drawer."
+						]
+					},
+					{
+						"id": "03",
+						"title": "A drawer for small screens",
+						"meta": "Layout · 10:05",
+						"body": [
+							"On narrow windows the outline moves into a drawer so the note keeps a readable column.",
+							"Closing the drawer returns keyboard focus to the Outline button and leaves reading position untouched.",
+							"At 200% text size the drawer still scrolls, and labels wrap instead of clipping."
+						]
+					}
+				],
+				"specs": [
+					"Below 600 px the outline moves into the drawer; the reading column keeps its own scroll position.",
+					"Opening moves focus to Close outline; Escape or Close returns focus to the Outline trigger.",
+					"Every interactive target in the preview is at least 44 × 44 px, including each outline row.",
+					"Resize with the slider or switch notes: focus rings stay visible and text wraps without horizontal scrolling."
+				]
+			},
+			"surfaces": {
+				"title": "Paper and glass",
+				"text": "Keep the page steady while menus and notices float above it. A hint of the notebook’s color ties the save receipt to the right book.",
+				"specs": [
+					"Scattering softens the binding beneath the receipt and lets the cover color through.",
+					"Reverse the light to see the warm and cool edges trade places. They suggest refraction while the text stays sharp.",
+					"Move the pointer to see light spread across the nearest edge."
+				],
+				"material": "Glass and directional light",
+				"solid": "Use solid fill",
+				"frost": "Use glass",
+				"flip": "Reverse light",
+				"saved": "Note saved",
+				"sample": "Bookmarked at Tide",
+				"paper": "Notebook cover color",
+				"tints": ["Teal", "Amber", "Sky", "Lilac"]
+			},
+			"radii": {
+				"title": "Align nested corners",
+				"text": "A panel needs a larger radius than the control inside it. Increase the difference as the inset grows.",
+				"label": "Radius and corner shape",
+				"names": {
+					"control": "Controls",
+					"surface": "Panels",
+					"pill": "Tags & pills"
+				},
+				"specs": [
+					"Use --ti-radius-control (16 px) for controls, --ti-radius-surface (24 px) for panels, and --ti-radius-pill for capsules.",
+					"Nest a 16 px corner inside a 24 px panel with 8 px of space to keep the two arcs aligned."
+				]
+			}
+		},
+		"interaction": {
+			"intro": "Save a profile, archive a note or undo a change. Watch where focus moves and how the result is announced.",
+			"form": {
+				"label": "Profile form",
+				"tip": "Clear a field or submit an invalid value. Enter taken@teal-ink.me to simulate a rejected save.",
+				"nameLabel": "Name",
+				"nameHint": "Shown on saved notes.",
+				"nameRequired": "Enter a name so the profile can be saved.",
+				"emailLabel": "Email",
+				"emailHint": "Used only for save notifications.",
+				"emailRequired": "Enter an email address.",
+				"emailInvalid": "Use an address like name@example.com.",
+				"emailTaken": "That address is already registered. Try another.",
+				"save": "Save profile",
+				"cancel": "Cancel",
+				"idle": "Draft matches the saved profile.",
+				"editing": "Unsaved changes. Save to apply, or cancel to restore the saved profile.",
+				"submitting": "Saving profile…",
+				"saved": "Profile saved.",
+				"discarded": "Changes discarded. Draft restored to the saved profile.",
+				"invalid": "Check the highlighted fields, then save again.",
+				"rejected": "Couldn’t save. Fix the email and try again.",
+				"specs": [
+					"Labels stay visible; errors appear after blur or submit.",
+					"Each error is linked with aria-describedby and specific text.",
+					"Failed submit keeps the draft and focuses the first invalid field.",
+					"Saving blocks duplicate commits; success is announced in role=\"status\"."
+				]
+			},
+			"recovery": {
+				"label": "Feedback and recovery",
+				"statusIdle": "Actions announce changes in this status region.",
+				"notes": ["Design review notes", "Sprint checklist"],
+				"inbox": "Note in inbox",
+				"archived": "Note archived",
+				"archive": "Archive",
+				"undo": "Undo archive",
+				"delete": "Delete",
+				"confirmGroup": "Confirm permanent deletion",
+				"confirmCancel": "Cancel",
+				"confirmDelete": "Delete permanently",
+				"confirmText": "Delete “{title}”? This cannot be undone.",
+				"archivedMsg": "“{title}” archived. Undo archive stays available.",
+				"restoredMsg": "“{title}” restored to the inbox.",
+				"deletedMsg": "“{title}” deleted permanently.",
+				"empty": "No notes left.",
+				"restore": "Restore sample notes",
+				"restoredAll": "Sample notes restored.",
+				"specs": [
+					"Archive commits immediately; the same focused button becomes Undo archive.",
+					"The row changes wording, not just color, and Undo never times out.",
+					"Delete names the note, states the irreversible result, and focuses Cancel first.",
+					"Escape cancels and restores focus to the opener; after deletion focus moves to the next item or empty-state action."
+				]
+			},
+			"motion": {
+				"label": "Bookmark and archive",
+				"reduce": "Reduce motion",
+				"systemReduce": "Reduce motion (system setting is on)",
+				"groupLabel": "Chapter",
+				"options": ["Rain", "Tide"],
+				"stageLabel": "Archiving keeps your place.",
+				"show": "Archive notebook",
+				"hide": "Retrieve notebook",
+				"notice": "Archived with your bookmark.",
+				"normalReadout": "The ribbon can rebound while chapter titles stay still. The whole notebook moves as one when archived.",
+				"reducedReadout": "The bookmark, check mark and archive status remain visible without movement.",
+				"chosen": "Bookmark moved to {option}.",
+				"revealed": "Notebook archived.",
+				"hidden": "Notebook retrieved at your bookmarked chapter.",
+				"statusIdle": "Bookmark on Rain.",
+				"specs": [
+					"Move the ribbon from its current position when the reader changes direction.",
+					"The theme indicator settles exactly on its target. The bookmark has room for a small rebound.",
+					"Retrace the archive path on retrieval. Preserve the final composition and result with reduced motion."
+				],
+				"curveTitle": "Easing and springs",
+				"play": "Play together",
+				"axes": "Time runs left to right. Height shows progress. A curve above the top line overshoots its target. Compare how each motion starts and settles.",
+				"names": ["Linear", "Ease out", "Ease in", "Ease in and out", "Critical damping", "Gentle rebound"],
+				"uses": [
+					"160 ms sample. Track real progress with data and direct manipulation with the pointer.",
+					"160 ms for hover, selection and appearing notices. Respond quickly and settle softly.",
+					"160 ms for a departing notice. Retrace its entry path.",
+					"160 ms between visible positions. Slow down at both ends.",
+					"360 ms for the theme indicator. Stop exactly on target.",
+					"360 ms after a drop. Travel about 2.8% beyond the target before settling."
+				],
+				"spring": "Both springs start at rest with mass 1 and stiffness 400. Lowering damping from 40 to 30 adds rebound. Use 40 for precise alignment. Keep text, focus and errors steady.",
+				"details": "Explore curves, springs and implementation values"
+			}
+		},
+		"accessibility": {
+			"lede": "Change the theme, zoom in and complete a task by keyboard. Check contrast, focus and feedback at each step.",
+			"calcTitle": "Contrast check",
+			"calcNote": "WCAG AA",
+			"calcModeLabel": "Theme mode",
+			"light": "Light",
+			"dark": "Dark",
+			"calcPairsLabel": "Semantic pairs",
+			"pairNames": {
+				"body": "Body",
+				"secondary": "Secondary",
+				"primary": "Action",
+				"accent": "Accent",
+				"focus": "Focus",
+				"error": "Error"
+			},
+			"calcForeground": "Foreground",
+			"calcBackground": "Background",
+			"swap": "Swap",
+			"swapLabel": "Swap foreground and background",
+			"calcRatio": "Contrast ratio",
+			"calcNormal": "Body text ≥ 4.5:1",
+			"calcLarge": "Large text, focus & controls ≥ 3:1",
+			"pass": "Pass",
+			"fail": "Fail",
+			"calcSampleTitle": "Readable by default",
+			"calcSampleText": "Check labels, actions and focus rings in both themes.",
+			"calcFootnote": "For translucent materials, check the text against the actual backdrop.",
+			"zoomTitle": "Text at 200%",
+			"zoomNote": "The viewport stays the same width; only the text size changes.",
+			"zoomLabel": "Text size",
+			"zoomEyebrow": "Inbox · Note",
+			"zoomHeading": "Last ferry at dusk",
+			"zoomBody": "Seven passengers waited in the fog.",
+			"zoomCancel": "Cancel",
+			"zoomArchive": "Archive note",
+			"zoomFootnote": "Actions wrap instead of clipping; every control stays inside the card.",
+			"focusTitle": "Focus enters and returns",
+			"focusNote": "A modal dialog takes focus on open. Escape closes it and returns focus to the trigger.",
+			"focusMeta": "2 px focus ring",
+			"openDialog": "Open dialog",
+			"focusHint": "closes and returns focus",
+			"dialog": {
+				"eyebrow": "Draft · Delete",
+				"title": "Delete this draft?",
+				"text": "This demo keeps the draft. Focus starts on Keep editing and returns to Open dialog when the dialog closes.",
+				"keep": "Keep editing",
+				"discard": "Discard draft"
+			},
+			"keysTitle": "One tab stop, arrows inside",
+			"keysNote": "Tab enters the selected tab; Left, Right, Home and End move and activate; Tab then moves into the panel.",
+			"keysLabel": "Reading order steps",
+			"tabs": {
+				"trigger": {
+					"label": "Trigger",
+					"title": "Trigger",
+					"text": "Tab reaches the trigger first. Enter or Space opens the layer."
+				},
+				"inside": {
+					"label": "Inside",
+					"title": "Inside",
+					"text": "Focus moves to the first control inside. Escape closes the layer."
+				},
+				"return": {
+					"label": "Return",
+					"title": "Return",
+					"text": "Closing returns focus to the trigger, never to the top of the page."
+				}
+			},
+			"statusTitle": "Explain errors, announce results",
+			"statusNote": "Submit empty to see the linked error and focus move; submit a title to update the status region while focus stays on Save.",
+			"fieldLabel": "Note title",
+			"fieldPlaceholder": "e.g. Ferry timetable",
+			"fieldHint": "Keep the label visible. 24 characters max.",
+			"titleRequired": "Enter a note title before saving.",
+			"save": "Save note",
+			"liveLabel": "Live region",
+			"statusIdle": "Routine results appear here.",
+			"saved": "Saved “{title}” to drafts."
+		},
+		"tasks": {
+			"good": "Prefer",
+			"bad": "Avoid",
+			"test": "How to check",
+			"navigation": {
+				"intro": "Return readers to the item they opened in Recent. If they came from search, restore the query and filters too.",
+				"first": "Recents",
+				"next": "White space · Chapter 3",
+				"last": "Back to Recents · Item 12",
+				"title1": "Separate destinations from filters",
+				"body1": "Give Library, Notes and Settings stable entrances. Keep All and Unread near the list heading and preserve the sort order.",
+				"title2": "Keep the reader’s place",
+				"body2": "On narrow screens, hide the outline and keep the current paragraph in view. Reopen the outline at the active chapter.",
+				"title3": "Support direct links",
+				"body3": "Offer a link to the full book and preserve browser history. If a chapter is gone, explain why and link to the contents.",
+				"good": "Restore focus and scroll position to item 12",
+				"bad": "Return to the default shelf and make the reader search again",
+				"test": "Open result 12 from a filtered list. Narrow the window and go back. Check the filters, scroll position and keyboard focus."
+			},
+			"search": {
+				"intro": "Readers may remember only a phrase. Show where the search runs, then let them narrow the results.",
+				"first": "All notes · White space",
+				"next": "Favorites only · 0 results",
+				"last": "Remove Favorites · 8 results",
+				"title1": "Keep the scope visible",
+				"body1": "Label the field “Search this book.” When expanding to all notes, keep the query and input focus.",
+				"title2": "Show the matching passage",
+				"body2": "Include the chapter and a short excerpt. Highlight the matching words and reserve the row background for selection.",
+				"title3": "Distinguish no matches from failure",
+				"body3": "Wait for text composition to finish. Offer Retry after a failed request. Suggest removing filters after a successful search returns no matches.",
+				"good": "No favorites match. View all 8 matching notes",
+				"bad": "Nothing found. Reset everything and return home",
+				"test": "Submit two queries and return the first response last. Both the list and the announcement should reflect the second query."
+			},
+			"selection": {
+				"intro": "Before archiving, show which notes will move, including selections hidden by a filter.",
+				"first": "20 selected on this page",
+				"next": "Extend to all 86 matches",
+				"last": "Archive 86 notes",
+				"title1": "Separate reading from selection",
+				"body1": "Open the note from its title. Use a checkbox for batch actions, a ring for focus and a distinct mark for the open note.",
+				"title2": "Define the scope of Select all",
+				"body2": "Select the current page first. Offer to extend the selection to all matches. Count hidden selections and allow an action on visible notes alone.",
+				"title3": "Retry only failed items",
+				"body3": "Remove archived notes and keep failed items selected. Offer Retry for network errors and a way to request access for read-only notes.",
+				"good": "84 archived. 1 to retry, 1 read-only",
+				"bad": "Action failed. Select all notes again",
+				"test": "Select two notes, then open a third. The count should stay at two. Fail one archive request and check the retry scope."
+			},
+			"sync": {
+				"intro": "When the connection drops, tell the writer where the draft is stored. Show Synced only after the server confirms the update.",
+				"first": "14:08 · Saved on device",
+				"next": "14:12 · Another version found",
+				"last": "14:15 · Both versions kept",
+				"title1": "Match the scope of the problem",
+				"body1": "Mark a pending upload beside the note title. If the whole library is offline, explain at the top what can still be read or edited.",
+				"title2": "Preserve both versions first",
+				"body2": "Show the device, time and changed passages. Compare side by side on wide screens and label each passage on narrow ones. Device clocks can disagree.",
+				"title3": "Let the writer decide later",
+				"body3": "Keep both versions by default. Explain which copy a replacement removes. If local storage fails, offer Copy or Export immediately.",
+				"good": "Saved on this device. Sync will resume online",
+				"bad": "Saved and up to date on every device",
+				"test": "Edit offline and change the same passage on a second device. Reconnect and locate both versions. Check that Copy works when storage is full."
+			},
+			"related": "Related components",
+			"feedback": {
+				"intro": "A save can finish quietly. A failed upload needs a way to fix it. Withdrawing a public article calls for confirmation.",
+				"first": "Draft saved",
+				"next": "Cover upload failed",
+				"last": "Confirm withdrawal",
+				"title1": "Keep the caret in place",
+				"body1": "Show Saved near the title. Announce a change once and preserve the caret and selection.",
+				"title2": "Resolve errors where they occur",
+				"body2": "Show size limits and Choose again by the cover. Let the author keep editing the text.",
+				"title3": "Explain what withdrawal changes",
+				"body3": "Name the article and explain that its public link will stop working. Focus Cancel first and label the other action Withdraw article.",
+				"good": "White Space saved. The cover exceeds 5 MB. Choose another image.",
+				"bad": "Operation failed. Dismiss this message and try again.",
+				"test": "Select a sentence and trigger autosave. Check the selection. Cancel withdrawal with Escape and verify the link and focus."
+			},
+			"choices": {
+				"NMenu": "Move between destinations that each keep their own place.",
+				"NTabs": "Switch between text, notes and history within one essay.",
+				"NInput": "Keep a freeform query visible and editable.",
+				"NSelect": "Narrow results using a known set of categories.",
+				"NCheckbox": "Select items independently and show a mixed state for a partial batch.",
+				"NRadio": "Keep exactly one choice in a group, such as an export format.",
+				"NMessageProvider": "Acknowledge a result briefly when its status remains available elsewhere.",
+				"NDialog": "Ask for an explicit decision before a hard-to-reverse change.",
+				"NAlert": "Explain what remains available while the connection is down.",
+				"NProgress": "Show progress for a known total. Confirm sync only after the upload succeeds."
+			}
+		},
+		"find": "Search guides and components",
+		"close": "Close",
+		"checks": "Design checks"
+	},
+	"workshop": {
+		"directory": "Component directory",
+		"search": "Search components",
+		"placeholder": "Component or category",
+		"count": "{examples} examples covering {components} components",
+		"picker": "Choose a component",
+		"empty": "Nothing matches “{query}”",
+		"clear": "Clear search",
+		"groups": {
+			"teal": "Teal Ink",
+			"theme": "Theme and config",
+			"inputs": "Inputs and forms",
+			"display": "Data display",
+			"feedback": "Feedback",
+			"navigation": "Navigation",
+			"layout": "Layout and type"
+		},
+		"members": "Also covers {names}",
+		"view": "View",
+		"views": {
+			"preview": "Preview",
+			"code": "Code",
+			"api": "API"
+		},
+		"isolated": "Standalone preview of {name}",
+		"reset": "Reset example",
+		"open": "Open in a new tab",
+		"code": {
+			"import": "Import statement",
+			"source": "Example source",
+			"importCopy": "Copy the import statement",
+			"sourceCopy": "Copy the example source"
+		},
+		"apiNote": "Only runtime props are listed here. The TypeScript declarations have the full types.",
+		"noProps": "No runtime props",
+		"sourceFailed": "Couldn’t load the example source.",
+		"apiFailed": "Couldn’t load the API tables. Check your connection and try again.",
+		"retry": "Try again",
+		"columns": {
+			"name": "Name",
+			"type": "Type",
+			"value": "Default"
+		},
+		"aliases": {
+			"TiButton": "action button",
+			"NButton": "button group action",
+			"NSelect": "dropdown picker",
+			"TiInput": "text field",
+			"NInput": "text field textarea",
+			"NDatePicker": "date picker calendar",
+			"NTimePicker": "time picker",
+			"NDataTable": "data table grid",
+			"NTable": "simple table",
+			"NTabs": "tab bar",
+			"NCard": "panel",
+			"TiCard": "raised panel glass",
+			"NSwitch": "toggle",
+			"NMenu": "navigation menu",
+			"NTag": "chip label",
+			"TiTag": "chip label",
+			"NModal": "popup",
+			"NDialog": "confirmation",
+			"NDrawer": "side sheet",
+			"NMessageProvider": "toast",
+			"NNotificationProvider": "notification banner",
+			"NForm": "form validation",
+			"NCheckbox": "multiple choice check box",
+			"NRadio": "single choice radio button",
+			"NPopover": "bubble popover",
+			"NTooltip": "tool tip hint",
+			"NSpin": "loading",
+			"NSlider": "range",
+			"NProgress": "progress bar",
+			"NTree": "hierarchy",
+			"NUpload": "file picker",
+			"NPagination": "pages",
+			"TiThemeSwitch": "theme switch light dark system appearance",
+			"NAlert": "warning",
+			"NAvatar": "profile photo",
+			"NImage": "picture photo",
+			"NIcon": "symbol",
+			"NLayout": "layout sidebar",
+			"NBreadcrumb": "breadcrumb trail",
+			"NEmpty": "empty state"
+		}
+	},
+	"standalone": {
+		"missing": "No example named “{name}”"
+	},
+	"examples": {
+		"NAvatar": {
+			"portrait": "Portrait of Lin Qing",
+			"initial": "LQ",
+			"studio": "NB",
+			"reviewers": "{count} early readers on chapter 12"
+		},
+		"NBadge": {
+			"letters": "Reader letters",
+			"comments": "Comments",
+			"proofs": "Proofs",
+			"chapter": "Chapter 12",
+			"new": "New"
+		},
+		"NCalendar": {
+			"events": {
+				"chapter12": "Chapter 12 goes out",
+				"proofs": "Printer’s proofs due",
+				"chapter13": "Chapter 13 goes out",
+				"ships": "Books ship"
+			}
+		},
+		"NCarousel": {
+			"ferry": {
+				"kind": "Serial novel · Chapter 12 on Dec 4",
+				"title": "The Ferry in Fog",
+				"blurb": "A ferryman, a river town and the fog that keeps what it takes."
+			},
+			"hills": {
+				"kind": "Essays · 500 copies",
+				"title": "Letters from the Hills",
+				"blurb": "Twelve letters written at a kitchen table, one for each month."
+			},
+			"zine": {
+				"kind": "Poetry zine · Issue 7",
+				"title": "Night Crossing",
+				"blurb": "Short poems for the walk home, out every season."
+			}
+		},
+		"NCountdown": {
+			"label": "Submissions for issue 8 close in",
+			"pause": "Pause",
+			"resume": "Resume"
+		},
+		"NDataTable": {
+			"title": "Title",
+			"author": "Author",
+			"status": "Status",
+			"words": "Words",
+			"updated": "Updated",
+			"people": {
+				"linQing": "Lin Qing",
+				"suWan": "Su Wan"
+			},
+			"statuses": {
+				"draft": "Draft",
+				"review": "In review",
+				"copyediting": "Copyediting",
+				"scheduled": "Scheduled",
+				"published": "Published"
+			},
+			"rows": {
+				"ferry12": {
+					"title": "Chapter 12: The fog rolls in",
+					"updated": "2 hours ago"
+				},
+				"ferry13": {
+					"title": "Chapter 13: Low water",
+					"updated": "Just now"
+				},
+				"well": {
+					"title": "The old well",
+					"updated": "Yesterday"
+				},
+				"zine7": {
+					"title": "Night Crossing, issue 7",
+					"updated": "Nov 28"
+				},
+				"pines": {
+					"title": "Pines after rain",
+					"updated": "Nov 20"
+				},
+				"foreword": {
+					"title": "Foreword to Letters from the Hills",
+					"updated": "Nov 12"
+				}
+			}
+		},
+		"NDescriptions": {
+			"title": "Letters from the Hills",
+			"author": {
+				"label": "Author",
+				"value": "Lin Qing"
+			},
+			"editor": {
+				"label": "Editor",
+				"value": "Su Wan"
+			},
+			"format": {
+				"label": "Format",
+				"value": "Paperback, 130 × 184 mm"
+			},
+			"pages": {
+				"label": "Pages",
+				"value": "248"
+			},
+			"printRun": {
+				"label": "Print run",
+				"value": "500 numbered copies"
+			},
+			"release": {
+				"label": "Ships",
+				"value": "Dec 23, 2026"
+			}
+		},
+		"NEllipsis": {
+			"synopsis": "Synopsis",
+			"synopsisText": "Old Zhou has rowed the same crossing for forty years. When a schoolteacher from the city starts taking the first boat every morning and never the last one back, the town begins to talk, and the fog lifts a little later each day.",
+			"letters": "Latest reader letters",
+			"subjects": {
+				"ferry": "Re: chapter 9. I missed my stop because of that last page and I’m not even sorry",
+				"ending": "Please don’t let the schoolteacher leave on the last boat, I’ve worried about her all week",
+				"map": "Is there a real town behind the ferry? I think I saw that bell tower on a trip in 2019"
+			}
+		},
+		"NEquation": {
+			"legend": "Reading time t in minutes for a chapter of w words, at 250 words per minute",
+			"example": "Chapter 12:"
+		},
+		"NGradientText": {
+			"masthead": "Stories worth slowing down for"
+		},
+		"NHeatmap": {
+			"label": "Writing days, September to November 2026"
+		},
+		"NHighlight": {
+			"query": "fog",
+			"placeholder": "Find in chapter",
+			"passage": "The fog came in before dawn. By noon it had swallowed the ferry, and Old Zhou talked about the fog the way other men talk about their children."
+		},
+		"NIcon": {
+			"title": "Print edition",
+			"detail": "Letters from the Hills ships Dec 23"
+		},
+		"NImage": {
+			"caption": "Cover sketches by Xu Ran. Click one to compare them full size.",
+			"alt": {
+				"river": "Sketch of hills above the river at noon",
+				"ferryman": "Sketch of Old Zhou",
+				"dusk": "Sketch of the crossing at dusk"
+			}
+		},
+		"NImagePreview": {
+			"alt": "Cover proof for Letters from the Hills",
+			"title": "Cover proof, version 3",
+			"detail": "Sent by Xu Ran this morning",
+			"open": "View full size"
+		},
+		"NInfiniteScroll": {
+			"letter": "Reader letter {number}",
+			"end": "That’s every letter so far",
+			"cities": {
+				"dali": "Dali",
+				"hangzhou": "Hangzhou",
+				"chengdu": "Chengdu",
+				"xiamen": "Xiamen",
+				"harbin": "Harbin"
+			}
+		},
+		"NLog": {
+			"prepare": "Preparing the chapter 11 newsletter",
+			"render": "Rendered web and email versions",
+			"send": "Sent to 1,286 subscribers",
+			"bounce": "3 addresses bounced and were paused",
+			"opened": "400 opens so far",
+			"replies": "12 replies forwarded to Su Wan"
+		},
+		"NMarquee": {
+			"quotes": {
+				"daiLin": "“I missed my stop because of chapter 9.” Dai Lin",
+				"hanBo": "“Old Zhou feels like someone I used to know.” Han Bo",
+				"shenHe": "“I read the fog chapter twice, the second time slowly.” Shen He"
+			}
+		},
+		"NQrCode": {
+			"title": "Scan to subscribe",
+			"detail": "New chapters by email every other Friday. Free, and easy to leave."
+		},
+		"NStatistic": {
+			"subscribers": "Subscribers",
+			"openRate": "Open rate",
+			"words": "Words this month"
+		},
+		"NTable": {
+			"stage": "Stage",
+			"owner": "Owner",
+			"due": "Due",
+			"stages": {
+				"copyedit": {
+					"name": "Copyedit",
+					"owner": "Lu Chuan",
+					"due": "Dec 2"
+				},
+				"cover": {
+					"name": "Final cover",
+					"owner": "Xu Ran",
+					"due": "Dec 5"
+				},
+				"proofs": {
+					"name": "Printer’s proofs",
+					"owner": "Su Wan",
+					"due": "Dec 11"
+				},
+				"delivery": {
+					"name": "Ship to readers",
+					"owner": "Lin Qing",
+					"due": "Dec 23"
+				}
+			}
+		},
+		"NTag": {
+			"draft": "Draft",
+			"review": "In review",
+			"copyediting": "Copyediting",
+			"published": "Published",
+			"returned": "Returned",
+			"city": "Near Hangzhou",
+			"topics": {
+				"fiction": "Fiction",
+				"essays": "Essays",
+				"poetry": "Poetry"
+			}
+		},
+		"NTime": {
+			"edited": "Last edited",
+			"published": "Chapter 11 published",
+			"next": "Next newsletter"
+		},
+		"NTimeline": {
+			"draft": {
+				"title": "Draft finished",
+				"content": "Lin Qing sent in 4,820 words"
+			},
+			"notes": {
+				"title": "Editor’s notes",
+				"content": "Su Wan suggested opening on the riverbank"
+			},
+			"copyedit": {
+				"title": "Copyediting",
+				"content": "Lu Chuan left 2 queries about dates"
+			},
+			"scheduled": {
+				"title": "Scheduled",
+				"content": "Goes out with the next newsletter"
+			}
+		},
+		"NTree": {
+			"ferry": "The Ferry in Fog",
+			"partOne": "Part one: The river",
+			"partTwo": "Part two: The crossing",
+			"chapter": "Chapter {chapter}",
+			"extras": "Extras",
+			"map": "Map of the river town",
+			"afterword": "Afterword"
+		},
+		"NVirtualList": {
+			"reader": "Subscriber {number}",
+			"cities": {
+				"dali": "Dali",
+				"hangzhou": "Hangzhou",
+				"chengdu": "Chengdu",
+				"xiamen": "Xiamen",
+				"harbin": "Harbin"
+			}
+		},
+		"NWatermark": {
+			"mark": "Proof · Not for sale",
+			"title": "Chapter 12: The fog rolls in",
+			"body": "The fog came in before dawn and did not lift. On the far bank someone was ringing the ferry bell, slowly, as if counting."
+		},
+		"NAlert": {
+			"review": {
+				"title": "Su Wan is reviewing this chapter",
+				"content": "You can keep writing. Her notes will appear in the margin."
+			},
+			"scheduled": {
+				"title": "Chapter 12 is scheduled",
+				"content": "It goes out on Friday, December 4 at 8:30."
+			},
+			"queries": {
+				"title": "2 open queries",
+				"content": "Lu Chuan flagged two dates that don’t match chapter 3."
+			},
+			"bounced": {
+				"title": "3 emails bounced",
+				"content": "Those subscribers are paused. Check their addresses before the next send."
+			}
+		},
+		"NDialog": {
+			"live": "Chapter 11 is live for subscribers",
+			"hidden": "Chapter 11 is hidden from readers",
+			"open": "Unpublish",
+			"republish": "Publish again",
+			"title": "Unpublish chapter 11?",
+			"content": "Readers who open the link will see a short notice instead. Comments are kept, and you can publish it again at any time.",
+			"confirm": "Unpublish",
+			"cancel": "Keep it live"
+		},
+		"NDialogProvider": {
+			"archiveButton": "Archive draft",
+			"archiveTitle": "Archive “Tea at four”?",
+			"archiveContent": "It moves out of your drafts. You can restore it from the archive at any time.",
+			"archive": "Archive",
+			"cancel": "Cancel",
+			"archived": "Draft archived",
+			"aboutButton": "What does archiving do?",
+			"aboutTitle": "About the archive",
+			"aboutContent": "Archived drafts stay searchable but leave your writing list, so the work in progress stays short.",
+			"gotIt": "Got it"
+		},
+		"NDrawer": {
+			"open": "Show notes ({count})",
+			"title": "Notes on chapter 12",
+			"later": "Later",
+			"resolve": "Resolve all",
+			"notes": {
+				"opening": {
+					"author": "Su Wan · Editor",
+					"text": "Try opening on the riverbank. The first page should smell of water."
+				},
+				"dates": {
+					"author": "Lu Chuan · Copyeditor",
+					"text": "The ferry timetable says 1987, but chapter 3 says 1986."
+				},
+				"bell": {
+					"author": "Xu Ran · Designer",
+					"text": "Could the ferry bell go on the chapter opener? I’d love to draw it."
+				}
+			}
+		},
+		"NEmpty": {
+			"description": "No comments on chapter 13 yet",
+			"invite": "Invite early readers"
+		},
+		"NLoadingBarProvider": {
+			"open": "Open chapter 12",
+			"missing": "Open a deleted draft"
+		},
+		"NMessageProvider": {
+			"save": "Save",
+			"saved": "Draft saved",
+			"who": "Who’s editing?",
+			"editing": "Su Wan is also editing this chapter",
+			"spellcheck": "Check spelling",
+			"typos": "Found 3 possible typos",
+			"export": "Export EPUB",
+			"exporting": "Exporting EPUB",
+			"exported": "EPUB ready to download"
+		},
+		"NModal": {
+			"open": "Preview email",
+			"title": "Chapter 12: The fog rolls in",
+			"excerpt": "By six the far bank was gone. Old Zhou untied the boat anyway, because the schoolteacher was already waiting on the steps.",
+			"close": "Close",
+			"sendTest": "Send me a test",
+			"sent": "Test email sent"
+		},
+		"NModalProvider": {
+			"guidelines": "Submission guidelines",
+			"guidelinesTitle": "Submitting to Night Crossing",
+			"guidelinesContent": "Send up to three unpublished poems in a single document. Su Wan reads every submission and replies within four weeks.",
+			"discardButton": "Discard changes",
+			"discardTitle": "Discard your changes?",
+			"discardContent": "Edits made since 10:42 will be lost. The last saved version stays as it is.",
+			"discard": "Discard",
+			"keep": "Keep editing"
+		},
+		"NNotificationProvider": {
+			"reply": "Check for replies",
+			"replyTitle": "Dai Lin replied to chapter 11",
+			"replyContent": "“I read the last page twice. Is Old Zhou going to be all right?”",
+			"replyMeta": "Just now",
+			"markRead": "Mark as read",
+			"backup": "Back up now",
+			"backupTitle": "Backup complete",
+			"backupContent": "All 3 manuscripts were saved to the studio drive."
+		},
+		"NPopconfirm": {
+			"reader": "Han Bo on chapter 11",
+			"comment": "Anyone else think the schoolteacher is Old Zhou’s daughter? Calling it now.",
+			"hide": "Hide comment",
+			"question": "Hide this comment? It may spoil chapter 12 for other readers.",
+			"confirm": "Hide",
+			"cancel": "Keep",
+			"hidden": "Comment hidden. Only you and Han Bo can see it.",
+			"undo": "Show it again"
+		},
+		"NPopover": {
+			"passage": "{name} knows every rock along this stretch of the river, and he still counts his strokes under his breath.",
+			"name": "Old Zhou",
+			"role": "Ferryman · first appears in chapter 1",
+			"note": "Based on the boatmen Lin Qing watched as a child."
+		},
+		"NPopselect": {
+			"label": "Visible to",
+			"audiences": {
+				"everyone": "Everyone",
+				"subscribers": "Subscribers",
+				"earlyReaders": "Early readers"
+			}
+		},
+		"NProgress": {
+			"draft": "Chapter 13 draft",
+			"presale": "Pre-orders for Letters from the Hills: {sold} of {total}",
+			"mailing": "Subscribers on your plan: {used} of {limit}"
+		},
+		"NResult": {
+			"label": "Payment outcome",
+			"success": {
+				"tab": "Paid",
+				"title": "Your copy is reserved",
+				"description": "Letters from the Hills, copy 321 of 500, ships on December 23.",
+				"action": "View order"
+			},
+			"warning": {
+				"tab": "Pending",
+				"title": "Waiting for your bank",
+				"description": "We’re holding copy 321 for 30 minutes while the payment is confirmed.",
+				"action": "Check again"
+			},
+			"error": {
+				"tab": "Failed",
+				"title": "Payment didn’t go through",
+				"description": "Nothing was charged. Try another card or pay by bank transfer.",
+				"action": "Try again"
+			}
+		},
+		"NSkeleton": {
+			"initial": "DL",
+			"name": "Dai Lin",
+			"letter": "Chapter 11 made me call my grandfather. He took a ferry to school every day until 1979.",
+			"show": "Show letter",
+			"reload": "Load again"
+		},
+		"NSpin": {
+			"title": "Print-ready PDF",
+			"details": "Letters from the Hills · 248 pages · 130 × 184 mm",
+			"rendering": "Laying out pages",
+			"show": "Show result",
+			"render": "Render again"
+		},
+		"NTooltip": {
+			"readingTime": "20 min read",
+			"readingTimeTip": "4,820 words at about 250 words a minute",
+			"publish": "Publish",
+			"publishTip": "Available once Lu Chuan finishes copyediting"
+		},
+		"NAutoComplete": {
+			"label": "Reviewer email",
+			"placeholder": "Type a name to complete the address"
+		},
+		"NButton": {
+			"chapter": "Chapter {n}",
+			"pier": "The stone steps ran down into the water.",
+			"fog": "Mist drifted across the river until only the ferry light remained.",
+			"crossing": "A whistle sounded and the ferry pulled away.",
+			"previous": "Previous",
+			"next": "Next",
+			"mark": "Bookmark here",
+			"remove": "Remove bookmark",
+			"resume": "Return to chapter {n}"
+		},
+		"NCascader": {
+			"placeholder": "Choose where it appears",
+			"ferry": "The Ferry in Fog",
+			"partOne": "Part one: The river",
+			"partTwo": "Part two: The crossing",
+			"hills": "Letters from the Hills",
+			"spring": "Spring letters",
+			"autumn": "Autumn letters",
+			"zine": "Night Crossing",
+			"issue": "Issue {issue}"
+		},
+		"NCheckbox": {
+			"all": "All checks done",
+			"steps": {
+				"proofread": "Proofread by Lu Chuan",
+				"cover": "Cover approved",
+				"links": "Links checked",
+				"schedule": "Send time set"
+			}
+		},
+		"NColorPicker": {
+			"label": "Cover accent"
+		},
+		"NDatePicker": {
+			"publishOn": "Publish on",
+			"preorder": "Pre-order window"
+		},
+		"NDynamicInput": {
+			"label": "Sources",
+			"placeholder": "Add a source",
+			"timetable": "County ferry timetable, 1987",
+			"interview": "Interview with a retired boatman"
+		},
+		"NDynamicTags": {
+			"label": "Keywords",
+			"river": "River",
+			"fog": "Fog",
+			"smallTowns": "Small towns"
+		},
+		"NFloatButton": {
+			"excerpt": "By the time the ferry reached the middle of the river, the far bank had disappeared. Old Zhou kept rowing as if he could still see it, and nobody asked him how.",
+			"note": "Note",
+			"bookmark": "Bookmark"
+		},
+		"NForm": {
+			"title": "Working title",
+			"titlePlaceholder": "Something we can call it for now",
+			"titleRequired": "Give your piece a working title",
+			"email": "Email",
+			"emailInvalid": "Enter an email we can reply to",
+			"summary": "Your pitch in a few sentences",
+			"submit": "Send pitch",
+			"sent": "Pitch sent. Su Wan usually replies within a week.",
+			"checkFields": "A couple of fields need another look"
+		},
+		"NFormItemCol": {
+			"recipient": "Recipient",
+			"recipientValue": "Hillside Bookshop",
+			"copies": "Copies",
+			"address": "Delivery address",
+			"addressPlaceholder": "Street, city and postcode"
+		},
+		"NFormItemGi": {
+			"penName": "Pen name",
+			"penNameValue": "Lin Qing",
+			"city": "Based in",
+			"cityValue": "Hangzhou",
+			"bio": "Short bio",
+			"bioValue": "Writes about rivers, small towns and the people who never leave them."
+		},
+		"NInput": {
+			"subject": "Newsletter subject",
+			"subjectValue": "Chapter 12 is here: the fog rolls in",
+			"excerpt": "Preview text shown under the subject",
+			"search": "Search manuscripts"
+		},
+		"NInputGroup": {
+			"address": "Link address",
+			"copy": "Copy link",
+			"copied": "Link copied",
+			"copyFailed": "Couldn’t copy the link. Select it and copy it by hand.",
+			"printRun": "Print run",
+			"copies": "copies"
+		},
+		"NInputNumber": {
+			"printRun": "Print run",
+			"copies": "copies",
+			"lineHeight": "Line height"
+		},
+		"NInputOtp": {
+			"hint": "Enter the 6-digit code from your email",
+			"verified": "Verified. Welcome back."
+		},
+		"NLegacyTransfer": {
+			"drafts": "Essay drafts",
+			"book": "In the collection",
+			"essays": {
+				"well": "The old well",
+				"tea": "Tea at four",
+				"letters": "Letters never sent",
+				"bus": "The last bus up the hill",
+				"pines": "Pines after rain",
+				"snow": "First snow, late"
+			}
+		},
+		"NMention": {
+			"comment": "{name} could you check the dates in the ferry chapter before Friday?",
+			"placeholder": "Leave a comment. Type {'@'} to mention someone",
+			"team": {
+				"linQing": "Lin Qing",
+				"suWan": "Su Wan",
+				"xuRan": "Xu Ran",
+				"luChuan": "Lu Chuan"
+			},
+			"roles": {
+				"linQing": "Author",
+				"suWan": "Editor",
+				"xuRan": "Designer",
+				"luChuan": "Copyeditor"
+			}
+		},
+		"NRadio": {
+			"cadence": "Newsletter frequency",
+			"cadences": {
+				"weekly": "Weekly",
+				"biweekly": "Every two weeks",
+				"monthly": "Monthly"
+			},
+			"format": "Edition",
+			"formats": {
+				"web": "Web",
+				"epub": "EPUB",
+				"print": "Print"
+			}
+		},
+		"NRate": {
+			"yourRating": "How was chapter 12?",
+			"average": "{score} from {count} readers"
+		},
+		"NSelect": {
+			"status": "Status",
+			"statuses": {
+				"draft": "Draft",
+				"review": "In review",
+				"scheduled": "Scheduled",
+				"published": "Published"
+			},
+			"reviewers": "Reviewers",
+			"reviewersPlaceholder": "Add reviewers",
+			"team": {
+				"linQing": "Lin Qing",
+				"suWan": "Su Wan",
+				"xuRan": "Xu Ran",
+				"luChuan": "Lu Chuan"
+			}
+		},
+		"NSlider": {
+			"lineHeight": "Line height",
+			"samplePages": "Free sample pages",
+			"page": "Page {page}"
+		},
+		"NSwitch": {
+			"serif": "Serif",
+			"spacious": "Large type",
+			"notes": "Show notes",
+			"excerpt": "The sun was still behind the hills when the first ferry docked. The boatman looped the rope around a post and the river went quiet again.",
+			"note": "Note · Pause here to listen to the water."
+		},
+		"NTimePicker": {
+			"sendAt": "Send newsletter at",
+			"reminderAt": "Writing reminder"
+		},
+		"NTransfer": {
+			"source": "Subscribers",
+			"target": "Early readers",
+			"readers": {
+				"chenYu": "Chen Yu",
+				"hanBo": "Han Bo",
+				"daiLin": "Dai Lin",
+				"fangQiao": "Fang Qiao",
+				"guYan": "Gu Yan",
+				"shenHe": "Shen He",
+				"yeZhou": "Ye Zhou"
+			}
+		},
+		"NTreeSelect": {
+			"placeholder": "Choose a folder",
+			"ferry": "The Ferry in Fog",
+			"chapter": "Chapter {chapter}",
+			"hills": "Letters from the Hills",
+			"well": "The old well",
+			"pines": "Pines after rain",
+			"inbox": "Unsorted"
+		},
+		"NUpload": {
+			"chapterFile": "chapter-12-the-fog-rolls-in.docx",
+			"coverFile": "cover-sketch-v3.png",
+			"drop": "Drop manuscripts or cover art here, or click to browse",
+			"formats": "Word, Markdown, plain text, PNG or JPG, up to 20 MB each"
+		},
+		"NA": {
+			"sentence": "Missed an issue? Every chapter so far is in the {archive}, and you can change how often we write in your {preferences}.",
+			"archive": "reading archive",
+			"preferences": "email preferences"
+		},
+		"NBlockquote": {
+			"quote": "Some letters take a week to arrive and a year to answer. I keep those in the drawer by the window, where the afternoon light can reach them.",
+			"source": "— Lin Qing, “Letters never sent,” Letters from the Hills"
+		},
+		"NCard": {
+			"title": "Letters from the Hills",
+			"status": "Pre-order",
+			"description": "Twelve essays on old wells, afternoon tea and late snow, written over three winters in the hills above Dali.",
+			"specs": "248 pages · 130 × 184 mm · 500 numbered copies",
+			"sample": "Read a sample",
+			"reserve": "Reserve copy No. 321"
+		},
+		"NCollapse": {
+			"schedule": {
+				"title": "When do new chapters go out?",
+				"answer": "Every other Friday at 8:30 in the morning. Chapter 12 arrives on December 4."
+			},
+			"archive": {
+				"title": "Can I read earlier chapters?",
+				"answer": "Yes. Subscribers can read every published chapter on the studio site, along with Lin Qing’s notes."
+			},
+			"shipping": {
+				"title": "When do printed copies ship?",
+				"answer": "Pre-orders close on December 20, and numbered copies ship together on December 23."
+			}
+		},
+		"NCollapseTransition": {
+			"show": "Show the chapter 12 outline",
+			"hide": "Hide the outline",
+			"beats": {
+				"dawn": "Fog rises off the water before dawn",
+				"steps": "The teacher waits on the stone steps",
+				"river": "Midstream, the oars fall silent",
+				"bell": "The bell rings again from the far bank"
+			}
+		},
+		"NDivider": {
+			"details": {
+				"author": "Lin Qing",
+				"words": "4,820 words",
+				"time": "20-minute read"
+			},
+			"part": "Part two: The crossing",
+			"opening": "The fog came early that winter. When the school bell rang, the ferry was still tied up on the far bank, and the teacher began counting the steps down to the water.",
+			"next": "Chapter 13 arrives on December 18."
+		},
+		"NElement": {
+			"label": "Editor’s note",
+			"body": "Keep the bell. It’s the only sound that crosses the river before the boat does.",
+			"meta": "Su Wan · Chapter 12, paragraph 4"
+		},
+		"NFlex": {
+			"title": "Chapter 12: The fog rolls in",
+			"status": "Scheduled for Friday, December 4 at 8:30",
+			"preview": "Preview",
+			"edit": "Edit",
+			"motifs": {
+				"fog": "Fog",
+				"river": "River",
+				"winter": "Winter",
+				"bell": "The bell",
+				"letters": "Letters"
+			}
+		},
+		"NGrid": {
+			"ferry": {
+				"kind": "Serial novel",
+				"title": "The Ferry in Fog",
+				"status": "Chapter 12 goes out December 4"
+			},
+			"hills": {
+				"kind": "Essay collection",
+				"title": "Letters from the Hills",
+				"status": "320 of 500 copies reserved"
+			},
+			"zine": {
+				"kind": "Poetry zine",
+				"title": "Night Crossing",
+				"status": "Issue 7 in layout"
+			}
+		},
+		"NH1": {
+			"book": "The Ferry in Fog",
+			"part": "Part two: The crossing",
+			"chapter": "Chapter 12: The fog rolls in",
+			"scene": "Before dawn",
+			"notes": "Notes for the copyeditor",
+			"edited": "Last edited by Lin Qing on December 1"
+		},
+		"NHr": {
+			"closing": "That’s all for this issue. Chapter 13 will reach you on December 18, fog permitting.",
+			"footer": "You’re getting this letter because you subscribed to North Bank Studio. Reply any time; Lin Qing reads every one."
+		},
+		"NLayout": {
+			"studio": "North Bank Studio",
+			"folders": {
+				"drafts": "Drafts",
+				"scheduled": "Scheduled",
+				"published": "Published"
+			},
+			"chapter": "Chapter 13: Low water",
+			"excerpt": "By January the river had shrunk to a ribbon, and Old Zhou could walk halfway across on the stones.",
+			"status": "1,960 words · Saved at 9:40"
+		},
+		"NList": {
+			"header": "Reader letters · {count} new",
+			"letters": {
+				"chenYu": {
+					"initials": "CY",
+					"name": "Chen Yu",
+					"excerpt": "Finished chapter 11 on the night bus. Is the teacher coming back?",
+					"date": "Nov 30"
+				},
+				"daiLin": {
+					"initials": "DL",
+					"name": "Dai Lin",
+					"excerpt": "My grandmother also stopped everything for tea at four.",
+					"date": "Nov 28"
+				},
+				"shenHe": {
+					"initials": "SH",
+					"name": "Shen He",
+					"excerpt": "Our book club is reading the first ten chapters together this month.",
+					"date": "Nov 27"
+				}
+			}
+		},
+		"NOl": {
+			"stepsTitle": "How a chapter goes out",
+			"steps": {
+				"draft": "Lin Qing finishes the draft",
+				"edit": "Su Wan edits for shape and pace",
+				"copyedit": "Lu Chuan checks every line",
+				"send": "It goes out on Friday at 8:30"
+			},
+			"parcelTitle": "In every parcel",
+			"parcel": {
+				"copy": "A numbered copy of the book",
+				"bookmark": "A letterpress bookmark",
+				"postcard": "A postcard from Dali"
+			}
+		},
+		"NP": {
+			"synopsis": "For forty years Old Zhou has rowed the same crossing. Then, one foggy winter, a teacher arrives from the city, and the town begins to talk about building a bridge.",
+			"schedule": "A new chapter every other Friday. Subscribers can read the full archive."
+		},
+		"NRow": {
+			"pages": "Pages",
+			"trim": "Trim size in mm",
+			"copies": "Numbered copies",
+			"binding": "Printed on cream paper and sewn by hand in Hangzhou."
+		},
+		"NScrollbar": {
+			"page": "p. {page}",
+			"queries": {
+				"title": "The chapter title doesn’t match the table of contents.",
+				"fare": "Two coins or three? The fare went up in chapter 7.",
+				"years": "Forty years here, thirty-nine in chapter 3.",
+				"steps": "36 stone steps here, 38 in chapter 9.",
+				"sunrise": "Sunrise at 6:40 seems early for December.",
+				"teacher": "The teacher’s name appears for the first time. Add it to the style sheet?",
+				"dialect": "Keep Old Zhou’s dialect word, or add a footnote?",
+				"bell": "The bell rings twice on this page. On purpose?",
+				"dashes": "The dialogue mixes em dashes and spaced en dashes."
+			}
+		},
+		"NSpace": {
+			"saved": "Saved at 9:40",
+			"discard": "Discard changes",
+			"save": "Save draft",
+			"schedule": "Schedule chapter 13"
+		},
+		"NSplit": {
+			"manuscript": "Manuscript",
+			"text": "The teacher asked whether the fog ever lifted before noon. Old Zhou took three strokes to think about it, then said that depended on who was asking.",
+			"notes": "Notes",
+			"list": {
+				"suWan": "Su Wan: Lovely. Keep the three strokes.",
+				"luChuan": "Lu Chuan: Chapter 4 says “midday,” not “noon.”"
+			}
+		},
+		"NText": {
+			"strong": "Names on first mention",
+			"italic": "Inner monologue",
+			"underline": "Added in copyedit",
+			"delete": "Cut in copyedit",
+			"success": "Ready to send",
+			"warning": "2 open queries",
+			"error": "Cover alt text missing",
+			"secondary": "Margin note"
+		},
+		"NThing": {
+			"initials": "HB",
+			"name": "Han Bo",
+			"time": "Yesterday at 10:14 pm",
+			"reader": "Subscriber since chapter 1 · Harbin",
+			"letter": "I grew up beside a crossing much like this one. After the bridge opened, my grandfather still walked down to the old landing every morning to see who was waiting. Thank you for writing Old Zhou.",
+			"reply": "Reply",
+			"feature": "Add to next issue"
+		},
+		"NAffix": {
+			"hint": "Scroll the excerpt. The chapter title stays pinned at the top.",
+			"chapter": "Chapter 12 · The fog rolls in",
+			"paragraphs": {
+				"dawn": "The fog came up from the water before dawn, as it did every December. By the time the first bell rang, the far bank was only a guess.",
+				"steps": "The schoolteacher was already waiting on the stone steps, holding her bag against her chest as if the fog might take that too.",
+				"coins": "She paid with two coins, still warm from her pocket. Old Zhou dropped them into the tin without looking and untied the boat by feel.",
+				"river": "Halfway across, the oars went quiet. There was no bank ahead and none behind, only the water and, far off, someone ringing the bell again."
+			}
+		},
+		"NAnchor": {
+			"well": {
+				"title": "The old well",
+				"body": "Every house on our lane drew water from the same well. We learned the neighbors’ news there long before we learned to read."
+			},
+			"tea": {
+				"title": "Tea at four",
+				"body": "At four o’clock my grandmother put down whatever she was doing. The kettle went on, and for twenty minutes the hills could wait."
+			},
+			"pines": {
+				"title": "Pines after rain",
+				"body": "After a night of rain the pines smell like a new book. I take the long way to the post office just to walk past them."
+			},
+			"snow": {
+				"title": "First snow, late",
+				"body": "The snow came a month late that year and stayed for a single night, but the children talked about it until spring."
+			}
+		},
+		"NBackTop": {
+			"label": "Back to the top",
+			"chapters": {
+				"ferryman": "The ferryman",
+				"coins": "Two coins for the crossing",
+				"flood": "The flood of 1986",
+				"persimmons": "Persimmons on the roof",
+				"teacher": "A teacher from the city",
+				"lastBoat": "The last boat",
+				"bridge": "Talk of a bridge",
+				"letters": "Letters across the river",
+				"bell": "The ferry bell",
+				"son": "Old Zhou’s son",
+				"eve": "The night before",
+				"fog": "The fog rolls in"
+			}
+		},
+		"NBreadcrumb": {
+			"studio": "North Bank Studio",
+			"ferry": "The Ferry in Fog",
+			"partTwo": "Part two: The crossing",
+			"chapter": "Chapter 12: The fog rolls in"
+		},
+		"NDropdown": {
+			"button": "Chapter actions",
+			"actions": {
+				"pin": "Pin to top",
+				"duplicate": "Duplicate",
+				"move": "Move to",
+				"partOne": "Part one: The river",
+				"partTwo": "Part two: The crossing",
+				"archive": "Archive"
+			},
+			"done": {
+				"pin": "Chapter 12 pinned to the top of your drafts",
+				"duplicate": "Made a copy of chapter 12",
+				"partOne": "Moved chapter 12 to part one",
+				"archive": "Chapter 12 archived"
+			}
+		},
+		"NMenu": {
+			"writing": "Writing",
+			"drafts": "Drafts",
+			"scheduled": "Scheduled",
+			"published": "Published",
+			"readers": "Readers",
+			"subscribers": "Subscribers",
+			"letters": "Reader letters",
+			"settings": "Studio settings"
+		},
+		"NPageHeader": {
+			"studio": "North Bank Studio",
+			"works": "Works",
+			"title": "The Ferry in Fog",
+			"subtitle": "A serial novel by Lin Qing",
+			"share": "Share",
+			"newChapter": "New chapter",
+			"chapters": "Chapters",
+			"words": "Words",
+			"subscribers": "Subscribers",
+			"next": "Chapter 12 goes out on Friday, December 4."
+		},
+		"NPagination": {
+			"range": "Subscribers {from}–{to} of {total}"
+		},
+		"NSteps": {
+			"back": "Back",
+			"next": "Next step",
+			"draft": {
+				"title": "Draft",
+				"description": "4,820 words"
+			},
+			"edit": {
+				"title": "Edit",
+				"description": "Notes from Su Wan"
+			},
+			"copyedit": {
+				"title": "Copyedit",
+				"description": "2 open queries"
+			},
+			"publish": {
+				"title": "Send",
+				"description": "Dec 4 at 8:30"
+			}
+		},
+		"NTab": {
+			"filters": {
+				"all": "All",
+				"draft": "Drafts",
+				"scheduled": "Scheduled",
+				"published": "Published"
+			},
+			"statuses": {
+				"draft": "Draft",
+				"scheduled": "Scheduled",
+				"published": "Published"
+			},
+			"pieces": {
+				"ferry13": "Chapter 13: Low water",
+				"tea": "Tea at four",
+				"ferry12": "Chapter 12: The fog rolls in",
+				"pines": "Pines after rain",
+				"foreword": "Foreword to Letters from the Hills"
+			}
+		},
+		"NTabs": {
+			"text": "Text",
+			"notes": "Notes",
+			"history": "History",
+			"excerpt": "Old Zhou had rowed the crossing for forty years, and in all that time nobody had asked him where the fog went in the afternoons.",
+			"notesList": {
+				"suWan": {
+					"author": "Su Wan · Editor",
+					"text": "Lovely last line. Could the bell come back here?"
+				},
+				"luChuan": {
+					"author": "Lu Chuan · Copyeditor",
+					"text": "Chapter 3 says thirty-nine years. Which one is right?"
+				}
+			},
+			"versions": {
+				"v4": {
+					"label": "Version 4 · Lin Qing",
+					"time": "Today at 9:40"
+				},
+				"v3": {
+					"label": "Version 3 · Su Wan",
+					"time": "Nov 28"
+				},
+				"v2": {
+					"label": "Version 2 · Lin Qing",
+					"time": "Nov 24"
+				}
+			}
+		},
+		"TiButton": {
+			"style": "Button style",
+			"primary": "Primary",
+			"secondary": "Secondary",
+			"ghost": "Ghost",
+			"text": "Text",
+			"round": "Pill shape",
+			"save": "Add to shelf",
+			"undo": "Remove from shelf",
+			"saved": "The Ferry in Fog is on your shelf",
+			"reading": "Reading a sample of The Ferry in Fog"
+		},
+		"TiCard": {
+			"title": "The Ferry in Fog",
+			"status": "Ongoing",
+			"summary": "Chapter 12 is with the copyeditor: 4,820 words and two open comments.",
+			"continue": "Keep writing",
+			"outline": "Outline",
+			"letter": "Reader letter",
+			"letterBody": "“I reread the ferry scene three times. Please don’t rush the ending.”",
+			"close": "Close",
+			"rain": "Rain on the pier",
+			"fog": "The fog rolls in",
+			"departure": "Last crossing",
+			"draft": "Local draft"
+		},
+		"TiInput": {
+			"title": "Chapter title",
+			"titleValue": "Twelve: The fog rolls in",
+			"titleHint": "Up to 30 characters",
+			"penName": "Pen name",
+			"penNameValue": "Lin Qing",
+			"penNameTaken": "Another author already uses this name",
+			"note": "Note to your editor",
+			"notePlaceholder": "What should they read first?"
+		},
+		"TiLogo": {
+			"label": "Teal Ink"
+		},
+		"TiTag": {
+			"draft": "Draft",
+			"featured": "Editor’s pick",
+			"published": "Published",
+			"inReview": "In review",
+			"needsSources": "Needs sources",
+			"returned": "Returned",
+			"topic": "Travel writing",
+			"restore": "Restore tag"
+		},
+		"TiProvider": {
+			"title": "Night reading preview",
+			"body": "This card has its own TiProvider, so readers can try a dark page while the rest of the site stays as it is.",
+			"hint": "Only this card changes"
+		},
+		"TiThemeSwitch": {
+			"modes": {
+				"light": "Light",
+				"dark": "Dark",
+				"system": "System"
+			},
+			"status": "Chosen: {mode} · Showing: {theme}"
+		},
+		"NConfigProvider": {
+			"publish": "Publish",
+			"description": "Ready to send “The Ferry in Fog” to subscribers? You can still edit it after it goes out.",
+			"later": "Later",
+			"saved": "Draft saved",
+			"savedDetail": "Saved on this device 2 minutes ago."
+		},
+		"NGlobalStyle": {
+			"publish": "Publish",
+			"title": "Chapter one: The ferry",
+			"description": "Fog sat on the river until noon. Old Zhou counted the passengers twice, as if the water might keep one."
+		},
+		"NThemeEditor": {
+			"publish": "Publish",
+			"saveDraft": "Save draft",
+			"title": "Try your own palette",
+			"description": "Open the theme editor in the corner and adjust the colors. Changes stay inside this preview."
+		}
+	}
+}

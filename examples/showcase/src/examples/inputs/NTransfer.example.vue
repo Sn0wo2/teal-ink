@@ -19,7 +19,7 @@ export default defineComponent(() => {
 			sourceTitle={t("examples.NTransfer.source")}
 			targetTitle={t("examples.NTransfer.target")}
 			sourceFilterable
-			style="max-width: 560px; height: 300px"
+			style="max-width: 560px"
 		/>
 	)
 })

@@ -4,10 +4,7 @@ import { defineComponent } from "vue"
 import { useI18n } from "vue-i18n"
 
 export default defineComponent(() => {
-	const actions = [
-		{ key: "note", path: "M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4" },
-		{ key: "bookmark", path: "M7 4h10v16l-5-4-5 4V4Z" },
-	]
+	const actions = ["note", "bookmark"]
 	const { t } = useI18n()
 	return () => (
 		<div class="reading-page">
@@ -15,20 +12,13 @@ export default defineComponent(() => {
 			<NFloatButtonGroup position="absolute" right={16} bottom={16} shape="square">
 				{actions.map((action) => (
 					<NFloatButton
-						key={action.key}
+						key={action}
 						v-slots={{
-							description: () => t(`examples.NFloatButton.${action.key}`),
+							description: () => t(`examples.NFloatButton.${action}`),
 							default: () => (
 								<NIcon>
-									<svg
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="1.5"
-										stroke-linejoin="round"
-										aria-hidden="true"
-									>
-										<path d={action.path} />
+									<svg aria-hidden="true">
+										<use href={`./icons/showcase.svg#${action}`} />
 									</svg>
 								</NIcon>
 							),
