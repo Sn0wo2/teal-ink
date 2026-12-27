@@ -4,6 +4,8 @@
 		"description": "青墨是一套通用的界面设计系统，涵盖色彩、排版、布局和交互规范。"
 	},
 	"common": {
+		"loading": "正在加载…",
+		"reload": "内容加载失败，点击重新加载页面",
 		"copy": "复制",
 		"copyValue": "复制 {value}",
 		"copied": "已复制：{value}",

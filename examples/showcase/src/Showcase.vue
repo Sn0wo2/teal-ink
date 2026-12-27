@@ -17,6 +17,7 @@ import {
 import { useI18n } from "vue-i18n"
 
 import AccessibilityGuide from "./components/AccessibilityGuide.vue"
+import { loading } from "./components/AsyncPlaceholder.vue"
 import IntegrationGuide from "./components/IntegrationGuide.vue"
 import InteractionGuide from "./components/InteractionGuide.vue"
 import LayoutGuide from "./components/LayoutGuide.vue"
@@ -24,7 +25,10 @@ import VisualFoundations from "./components/VisualFoundations.vue"
 import { examples } from "./examples"
 
 export default defineComponent(() => {
-	const ComponentWorkshop = defineAsyncComponent(() => import("./components/ComponentWorkshop.vue"))
+	const ComponentWorkshop = defineAsyncComponent({
+		loader: () => import("./components/ComponentWorkshop.vue"),
+		...loading,
+	})
 	const choices = {
 		navigation: ["NMenu", "NTabs"],
 		search: ["NInput", "NSelect"],
@@ -63,26 +67,6 @@ export default defineComponent(() => {
 	}
 	const narrow = matchMedia("(max-width: 1100px)")
 	const compact = ref(narrow.matches)
-	const reduced = matchMedia("(prefers-reduced-motion: reduce)")
-	const opening = ref(!reduced.matches)
-	const hidden = ref(document.hidden)
-	watchEffect((cleanup) => {
-		if (!opening.value) return
-		const events = new AbortController()
-		const options = { signal: events.signal, passive: true, capture: true }
-		const dismiss = () => {
-			opening.value = false
-		}
-		const visibility = () => {
-			hidden.value = document.hidden
-		}
-		visibility()
-		document.addEventListener("visibilitychange", visibility, options)
-		reduced.addEventListener("change", dismiss, options)
-		for (const event of ["keydown", "pointerdown", "wheel", "touchstart"])
-			window.addEventListener(event, dismiss, options)
-		cleanup(() => events.abort())
-	})
 	const sheet = useTemplateRef<HTMLDialogElement>("sheet")
 	const indexedHeadings: HTMLElement[] = []
 	const finder = useTemplateRef<HTMLDialogElement>("finder")
@@ -311,18 +295,6 @@ export default defineComponent(() => {
 		)
 		return (
 			<div id="top" class="showcase">
-				{opening.value && !hidden.value && (
-					<div
-						class="opening"
-						aria-hidden="true"
-						onAnimationend={(event) => {
-							if (event.target === event.currentTarget) opening.value = false
-						}}
-					>
-						<TiLogo size={68} />
-						<span>{t("showcase.brand")}</span>
-					</div>
-				)}
 				<a href="#main" class="skip-link">
 					{t("showcase.skip")}
 				</a>
@@ -387,21 +359,7 @@ export default defineComponent(() => {
 					</div>
 				</dialog>
 				<header class="wrap site-header ti-glass">
-					<a
-						href="#top"
-						class="brand"
-						aria-label={t("showcase.home")}
-						onClick={(event) => {
-							if (
-								!event.ctrlKey &&
-								!event.metaKey &&
-								!event.shiftKey &&
-								!event.altKey &&
-								!reduced.matches
-							)
-								opening.value = true
-						}}
-					>
+					<a href="#top" class="brand" aria-label={t("showcase.home")}>
 						<TiLogo size={30} />
 						<span class="brand__name">{t("showcase.brand")}</span>
 					</a>
@@ -1124,49 +1082,6 @@ main :deep(.command)
 			gap: var(--ti-space-4)
 			div + div
 				margin: 0
-
-.opening
-	position: fixed
-	inset: 0
-	z-index: 10000
-	display: flex
-	align-items: center
-	justify-content: center
-	gap: var(--ti-space-4)
-	background: var(--ti-color-canvas)
-	color: var(--ti-color-text)
-	--ti-logo-accent: var(--ti-palette-teal)
-	font: unquote("550 clamp(36px, 6vw, 54px) / 1.2 var(--ti-font-serif)")
-	animation: opening-exit 420ms 1250ms var(--ti-motion-move) forwards
-	svg
-		overflow: visible
-	:deep(path)
-		transform-box: fill-box
-		transform-origin: right bottom
-		animation: unfold 840ms var(--ti-motion-settle) backwards
-	:deep(path:last-child)
-		transform-origin: left bottom
-		animation-delay: 140ms
-		filter: drop-shadow(0 0 6px #39c5bb66)
-	span
-		animation: appear 620ms 340ms var(--ti-motion-easing) backwards
-
-@keyframes unfold
-	from
-		opacity: 0
-		transform: perspective(160px) rotateY(84deg) translateY(6px)
-	to
-		opacity: 1
-		transform: perspective(160px) rotateY(0) translateY(0)
-
-@keyframes opening-exit
-	to
-		opacity: 0
-		visibility: hidden
-
-@media (prefers-reduced-motion: reduce)
-	.opening
-		display: none
 
 @keyframes appear
 	from

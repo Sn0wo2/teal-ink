@@ -1,22 +1,12 @@
 <script lang="tsx">
-import {
-	NEmpty,
-	NFormItem,
-	NSelect,
-	NSpin,
-	NTable,
-	type SelectOption,
-	TiButton,
-	TiInput,
-	useTiTheme,
-} from "@teal-ink/vue"
-import { watch, defineAsyncComponent, defineComponent, computed, onMounted, ref, shallowRef, useTemplateRef } from "vue"
+import { NEmpty, NFormItem, NSelect, NTable, type SelectOption, TiButton, TiInput, useTiTheme } from "@teal-ink/vue"
+import { watch, defineComponent, computed, onMounted, ref, shallowRef, useTemplateRef } from "vue"
 import { useI18n } from "vue-i18n"
 
 import { examples, groups } from "../examples"
 import { useCopy } from "../utils/clipboard"
+import AsyncPlaceholder, { CodeBlock } from "./AsyncPlaceholder.vue"
 
-const CodeBlock = defineAsyncComponent(() => import("./CodeBlock.vue"))
 export default defineComponent(
 	(props: { selected: string | null; onSelect: (name: string) => void }) => {
 		const views = ["preview", "code", "api"] as const
@@ -328,7 +318,7 @@ export default defineComponent(
 										</TiButton>
 									</div>
 								) : !source.value ? (
-									<NSpin />
+									<AsyncPlaceholder />
 								) : null}
 							</div>
 						) : (
@@ -347,7 +337,7 @@ export default defineComponent(
 										}}
 									/>
 								) : !library.value ? (
-									<NSpin />
+									<AsyncPlaceholder />
 								) : null}
 								{api.value.map((entry) => (
 									<section key={entry.name} aria-labelledby={`api-${entry.name}`}>

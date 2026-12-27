@@ -4,6 +4,8 @@
 		"description": "Teal Ink is a design system for user interfaces, with guidelines for color, typography, layout and interaction."
 	},
 	"common": {
+		"loading": "Loading…",
+		"reload": "Couldn’t load this section. Reload the page",
 		"copy": "Copy",
 		"copyValue": "Copy {value}",
 		"copied": "Copied: {value}",

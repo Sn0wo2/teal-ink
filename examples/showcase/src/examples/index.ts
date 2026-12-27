@@ -1,5 +1,6 @@
 import { type DefineComponent, defineAsyncComponent } from "vue"
 
+import { loading } from "../components/AsyncPlaceholder.vue"
 import { i18n } from "../i18n"
 import { exampleName } from "../utils/example-name"
 import { families } from "./families"
@@ -20,6 +21,15 @@ export const examples = Object.entries(components)
 		const source = sources[path]
 		if (!group || source === undefined) throw new Error(`Unexpected example path: ${path}`)
 		const name = exampleName(path)
-		return { name, group, component: defineAsyncComponent(load), source, members: families[name] ?? [] }
+		return {
+			name,
+			group,
+			component: defineAsyncComponent({
+				loader: load,
+				...loading,
+			}),
+			source,
+			members: families[name] ?? [],
+		}
 	})
 	.sort((a, b) => a.name.localeCompare(b.name))

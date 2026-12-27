@@ -1,16 +1,20 @@
 <script lang="tsx">
 import { dateEnUS, dateZhCN, enUS, type TiColorMode, TiProvider, zhCN } from "@teal-ink/vue"
-import { defineComponent, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watchEffect } from "vue"
+import { defineComponent, onBeforeUnmount, onMounted, ref, watchEffect } from "vue"
 import { useI18n } from "vue-i18n"
+
+const preview = new URLSearchParams(location.search).get("preview")
+const Page = preview
+	? await import("./components/StandaloneExample.vue").then(({ default: Standalone }) => () => (
+			<Standalone name={preview} />
+		))
+	: (await import("./Showcase.vue")).default
 
 export default defineComponent(() => {
 	const { t, locale } = useI18n()
 	const params = new URLSearchParams(location.search)
 	const initialMode = params.get("theme")
 	const mode = ref<TiColorMode>(initialMode === "light" || initialMode === "dark" ? initialMode : "system")
-	const preview = params.get("preview")
-	const Showcase = defineAsyncComponent(() => import("./Showcase.vue"))
-	const StandaloneExample = defineAsyncComponent(() => import("./components/StandaloneExample.vue"))
 
 	watchEffect(() => {
 		document.documentElement.lang = locale.value
@@ -36,7 +40,7 @@ export default defineComponent(() => {
 			dateLocale={locale.value === "en" ? dateEnUS : dateZhCN}
 			global
 		>
-			{preview ? <StandaloneExample name={preview} /> : <Showcase />}
+			<Page />
 		</TiProvider>
 	)
 })
@@ -68,4 +72,11 @@ body
 	mask-position: center
 	mask-size: contain
 	mask-repeat: no-repeat
+@media (prefers-reduced-motion: no-preference)
+	.preview__content > :not(.placeholder), .code__content, .api__table, .workbench
+		animation: content-ready var(--ti-motion-duration) var(--ti-motion-easing)
+
+@keyframes content-ready
+	from
+		opacity: 0
 </style>

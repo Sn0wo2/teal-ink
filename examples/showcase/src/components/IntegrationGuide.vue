@@ -1,14 +1,14 @@
 <script lang="tsx">
 import { defineTealInkElements } from "@teal-ink/elements"
 import { TiButton, useTiTheme } from "@teal-ink/vue"
-import { defineAsyncComponent, defineComponent, computed, ref } from "vue"
+import { defineComponent, computed, ref } from "vue"
 import { useI18n } from "vue-i18n"
 
 import { useCopy } from "../utils/clipboard"
+import { CodeBlock } from "./AsyncPlaceholder.vue"
 
 import tokenCss from "@teal-ink/vue/tokens.css?raw"
 
-const CodeBlock = defineAsyncComponent(() => import("./CodeBlock.vue"))
 export default defineComponent(() => {
 	const codeVisible = ref(false)
 	const cssExample = `@import '@teal-ink/vue/tokens.css';
