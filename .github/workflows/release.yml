@@ -53,7 +53,7 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
           pnpm --dir packages/teal-ink pkg set "version=$VERSION"
-          pnpm --dir packages/elements pkg set "version=$VERSION" "dependencies.@teal-ink/vue=$VERSION"
+          pnpm --dir packages/elements pkg set "version=$VERSION" "dependencies[\"@teal-ink/vue\"]=$VERSION"
           pnpm install --lockfile-only --no-frozen-lockfile
           if ! git diff --quiet -- packages/teal-ink/package.json packages/elements/package.json pnpm-lock.yaml; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
