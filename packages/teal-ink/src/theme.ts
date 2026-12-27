@@ -42,6 +42,7 @@ export function createThemeOverrides(theme: TiTheme): GlobalThemeOverrides {
 	}
 	return {
 		Space: { gapSmall: small, gapMedium: medium, gapLarge: large },
+		Collapse: { itemMargin: "0", titlePadding: "0" },
 		Table: cells,
 		DataTable: { ...cells, actionPadding: medium },
 		Descriptions: {

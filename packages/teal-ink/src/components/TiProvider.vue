@@ -30,6 +30,8 @@ export default defineComponent({
 	emits: { "update:mode": (_mode: TiColorMode) => true },
 	setup(props, { emit, slots }) {
 		const preference = typeof window === "undefined" ? undefined : window.matchMedia("(prefers-color-scheme: dark)")
+		const pointer = typeof window === "undefined" ? undefined : window.matchMedia("(pointer: coarse)")
+		const coarse = ref(pointer?.matches ?? false)
 		const systemEvents = new AbortController()
 		const currentMode = ref(props.mode)
 		const changing = ref(false)
@@ -38,7 +40,11 @@ export default defineComponent({
 			mode === "system" ? (dark ? "dark" : "light") : mode
 		const theme = computed(() => resolveTheme(currentMode.value))
 		const variables = computed(() => createCssVariables(theme.value))
-		const themeOverrides = computed(() => createThemeOverrides(theme.value))
+		const themeOverrides = computed(() => {
+			const overrides = createThemeOverrides(theme.value)
+			if (coarse.value) overrides.Tree = { nodeHeight: "44px", nodeWrapperPadding: "0px 0px" }
+			return overrides
+		})
 		const owner = Symbol("teal-ink-global-theme")
 		let requestedMode = props.mode
 		let mounted = false
@@ -122,6 +128,13 @@ export default defineComponent({
 		onMounted(() => {
 			mounted = true
 			if (props.global) setGlobalTheme(owner, theme.value)
+			pointer?.addEventListener(
+				"change",
+				(event) => {
+					coarse.value = event.matches
+				},
+				{ signal: systemEvents.signal },
+			)
 			preference?.addEventListener(
 				"change",
 				() => {
@@ -186,6 +199,12 @@ export default defineComponent({
 :where(.ti-provider, :root[data-ti-theme] body) .n-h
 	font-family: var(--ti-font-serif)
 
+.ti-provider .n-collapse .n-collapse-item
+	.n-collapse-item__header
+		min-height: 44px
+	.n-collapse-item__content-wrapper .n-collapse-item__content-inner
+		padding-block: 0 var(--ti-space-3)
+
 @supports (corner-shape: round)
 	:is(.ti-provider, :root[data-ti-theme] body) :is(.n-base-selection, .n-base-selection__border, .n-base-selection__state-border, .n-button, .n-button__border, .n-button__state-border, .n-input, .n-input__border, .n-input__state-border, .n-message, .n-tag, .n-alert, .n-auto-complete-menu, .n-base-select-menu, .n-card, .n-cascader-menu, .n-color-picker, .n-color-picker-panel, .n-date-panel, .n-dialog, .n-dropdown-menu, .n-mention-menu, .n-notification, .n-popover, .n-popselect-menu, .n-time-picker-panel, .n-tree-select-menu, .n-upload-dragger)
 		corner-shape: var(--ti-corner-shape)
@@ -243,18 +262,86 @@ export default defineComponent({
 	to
 		clip-path: circle(var(--ti-theme-radius) at var(--ti-theme-origin-x) var(--ti-theme-origin-y))
 
+@media (max-width: 600px)
+	:is(.ti-provider, :root[data-ti-theme] body) .n-cascader-menu
+		max-width: calc(100vw - 24px)
+		.n-cascader-submenu-wrapper
+			overflow-x: auto
+			overscroll-behavior: contain
+		.n-cascader-submenu
+			min-width: calc(50vw - 12px)
+			flex: 1
+		.n-cascader-option
+			min-width: 0
+			padding-inline-start: var(--ti-space-2)
+	:is(.ti-provider, :root[data-ti-theme] body) .n-date-panel
+		max-width: calc(100vw - 24px)
+		max-height: calc(100dvh - 24px)
+		overflow: auto
+		overscroll-behavior: contain
+		&.n-date-panel--daterange
+			max-height: 64dvh
+			grid-template-areas: "left-calendar" "right-calendar" "footer" "action"
+			.n-date-panel__vertical-divider
+				display: none
+			.n-date-panel-actions
+				position: sticky
+				bottom: 0
+				background: var(--n-panel-color)
+				z-index: 1
+	.ti-provider
+		.n-calendar-header
+			flex-wrap: wrap
+			gap: var(--ti-space-2)
+		.n-calendar-cell
+			padding: var(--ti-space-1)
+			min-width: 0
+			.n-calendar-date
+				flex-direction: column-reverse
+				height: auto
+				padding-bottom: 0
+				font-size: var(--ti-font-size-label)
+			.n-calendar-date__date
+				margin-left: 0
+		.n-transfer, .n-legacy-transfer
+			flex-direction: column
+			height: auto
+			align-items: center
+			gap: var(--ti-space-2)
+		.n-transfer .n-transfer-list, .n-legacy-transfer .n-legacy-transfer-list
+			flex: none
+			width: 100%
+			height: unquote("clamp(210px, 34dvh, 300px)")
+			border-radius: var(--ti-radius-control)
+		.n-transfer .n-transfer-list .n-transfer-list__border
+			border: 1px solid var(--n-border-color)
+		.n-legacy-transfer .n-legacy-transfer-gap
+			width: 100%
+			flex-direction: row
+			gap: var(--ti-space-3)
+			.n-button
+				margin: 0
+				svg
+					transform: rotate(90deg)
+
 @media (pointer: coarse)
 	.ti-provider
 		--ti-control-height: 44px !important
-	.ti-provider :is(.n-button, .n-input, .n-base-selection)
+	.ti-provider :is(.n-button, .n-input, .n-input__input-el, .n-base-selection, .n-base-selection-label, .n-base-selection-tags, .n-tag--closable, .n-base-close, .n-base-clear, .n-base-clear__clear, .n-checkbox, .n-radio, .n-tabs-tab)
 		min-height: var(--ti-control-height)
-	.ti-provider :is(.n-tag--closable, .n-base-close, .n-base-clear, .n-base-clear__clear, .n-input__input-el, .n-checkbox, .n-radio, .n-tabs-tab)
-		min-height: var(--ti-control-height)
-	.ti-provider :is(.n-base-close, .n-base-clear, .n-base-clear__clear, .n-checkbox, .n-radio, .n-tabs-tab)
-		min-width: var(--ti-control-height)
-	.ti-provider .n-base-clear__clear
+	.ti-provider .n-input-group-label
+		height: auto
+		display: inline-flex
 		align-items: center
+	.ti-provider .n-base-selection .n-base-suffix
+		right: var(--ti-space-4)
+	.ti-provider :is(.n-base-close, .n-base-clear, .n-base-clear__clear, .n-checkbox, .n-radio, .n-tabs-tab, .n-tree-node-checkbox)
+		min-width: var(--ti-control-height)
+	.ti-provider :is(.n-checkbox, .n-radio, .n-base-clear__clear)
+		align-items: center
+	.ti-provider :is(.n-checkbox:not(.n-checkbox--show-label), .n-radio:not(:has(.n-radio__label)), .n-base-clear__clear)
 		justify-content: center
+	.ti-provider .n-base-clear__clear
 		transform: translate(-50%, -50%) !important
 	.ti-provider .n-tag--round.n-tag--closable
 		border-radius: var(--ti-radius-pill)
