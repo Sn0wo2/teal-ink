@@ -1,34 +1,26 @@
-<script setup lang="ts">
-import { NCard } from 'naive-ui'
+<script lang="tsx">
+import { NCard } from "naive-ui"
+import { defineComponent, type PropType } from "vue"
 
-withDefaults(defineProps<{
-  title?: string
-  raised?: boolean
-  size?: 'small' | 'medium' | 'large'
-}>(), { size: 'medium' })
-
-defineOptions({ inheritAttrs: false })
+export default defineComponent({
+	name: "TiCard",
+	props: {
+		title: String,
+		raised: Boolean,
+		size: { type: String as PropType<"small" | "medium" | "large">, default: "medium" },
+	},
+	inheritAttrs: false,
+	setup(props, { attrs, slots }) {
+		return () => (
+			<NCard
+				bordered={false}
+				{...{ ...attrs, ...(props.title === undefined ? {} : { title: props.title }) }}
+				class={["ti-card", { "ti-glass": props.raised }]}
+				style={props.raised ? undefined : { backgroundColor: "var(--ti-color-surface)" }}
+				size={props.size}
+				v-slots={slots}
+			/>
+		)
+	},
+})
 </script>
-
-<template>
-  <NCard
-    v-bind="{ ...$attrs, ...(title === undefined ? {} : { title }) }"
-    class="ti-card"
-    :style="{
-      backgroundColor: raised ? 'var(--ti-color-raised)' : 'var(--ti-color-surface)',
-      boxShadow: raised ? 'var(--ti-shadow-floating)' : undefined,
-    }"
-    :size="size"
-  >
-    <template v-if="$slots['header']" #header>
-      <slot name="header" />
-    </template>
-    <template v-if="$slots['header-extra']" #header-extra>
-      <slot name="header-extra" />
-    </template>
-    <slot />
-    <template v-if="$slots['footer']" #footer>
-      <slot name="footer" />
-    </template>
-  </NCard>
-</template>
