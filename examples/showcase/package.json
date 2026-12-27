@@ -1,27 +1,28 @@
 {
-  "name": "@teal-ink/showcase",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite --port 6006",
-    "test": "bun scripts/check-examples.ts",
-    "build": "bun run test && vue-tsc -p ../../tsconfig.json --noEmit && vite build",
-    "preview": "vite preview --port 6006"
-  },
-  "dependencies": {
-    "@teal-ink/elements": "workspace:*",
-    "@teal-ink/vue": "workspace:*",
-    "colorjs.io": "0.7.1",
-    "vue": "3.5.46",
-    "vue-i18n": "11.4.24"
-  },
-  "devDependencies": {
-    "@fontsource-variable/noto-sans-mono": "5.3.0",
-    "@fontsource-variable/noto-sans-sc": "5.3.1",
-    "@fontsource-variable/noto-serif-sc": "5.3.1",
-    "@vitejs/plugin-vue": "6.0.11",
-    "highlight.js": "11.12.0",
-    "katex": "0.19.1",
-    "vite": "8.4.0"
-  }
+	"name": "@teal-ink/showcase",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite --port 6006",
+		"test": "node scripts/check-examples.ts",
+		"build": "vite build",
+		"preview": "vite preview --port 6006"
+	},
+	"dependencies": {
+		"@teal-ink/elements": "workspace:*",
+		"@teal-ink/vue": "workspace:*",
+		"colorjs.io": "0.7.1",
+		"vue": "3.5.46",
+		"vue-i18n": "11.4.24"
+	},
+	"devDependencies": {
+		"@fontsource-variable/noto-sans-mono": "5.3.0",
+		"@fontsource-variable/noto-sans-sc": "5.3.1",
+		"@fontsource-variable/noto-serif-sc": "5.3.1",
+		"@vitejs/plugin-vue": "6.1.2",
+		"highlight.js": "11.12.0",
+		"katex": "0.19.1",
+		"vite": "8.4.0",
+		"@vitejs/plugin-vue-jsx": "5.1.8"
+	}
 }

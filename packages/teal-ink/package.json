@@ -1,60 +1,62 @@
 {
-  "name": "@teal-ink/vue",
-  "version": "0.2.0",
-  "type": "module",
-  "description": "Teal Ink for Vue 3: a warm paper-and-ink theme for Naive UI, with matched light and dark modes and a few signature components",
-  "keywords": [
-    "vue",
-    "vue3",
-    "naive-ui",
-    "theme",
-    "design-system",
-    "ui-components",
-    "dark-mode",
-    "teal-ink"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Sn0wo2/teal-ink-design.git",
-    "directory": "packages/teal-ink"
-  },
-  "files": [
-    "dist",
-    "src"
-  ],
-  "sideEffects": [
-    "**/*.css",
-    "**/*.scss"
-  ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "teal-ink-source": "./src/index.ts",
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./style.css": "./dist/style.css",
-    "./tokens": {
-      "teal-ink-source": "./src/tokens.ts",
-      "types": "./dist/tokens.d.ts",
-      "import": "./dist/tokens.js"
-    },
-    "./tokens.css": "./dist/tokens.css"
-  },
-  "scripts": {
-    "build": "vite build && vue-tsc -p tsconfig.build.json",
-    "prepack": "bun run build"
-  },
-  "peerDependencies": {
-    "vue": "^3.5.0"
-  },
-  "dependencies": {
-    "naive-ui": "2.45.3"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-vue": "6.0.11",
-    "vite": "8.4.0"
-  }
+	"name": "@teal-ink/vue",
+	"version": "0.2.0",
+	"type": "module",
+	"description": "Teal Ink for Vue 3: a warm paper-and-ink theme for Naive UI, with matched light and dark modes and a few signature components",
+	"keywords": [
+		"vue",
+		"vue3",
+		"naive-ui",
+		"theme",
+		"design-system",
+		"ui-components",
+		"dark-mode",
+		"teal-ink"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Sn0wo2/teal-ink.git",
+		"directory": "packages/teal-ink"
+	},
+	"files": [
+		"dist",
+		"src"
+	],
+	"sideEffects": [
+		"**/*.css",
+		"**/*.styl"
+	],
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"teal-ink-source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./style.css": "./dist/style.css",
+		"./tokens": {
+			"teal-ink-source": "./src/tokens.ts",
+			"types": "./dist/tokens.d.ts",
+			"import": "./dist/tokens.js"
+		},
+		"./tokens.css": "./dist/tokens.css"
+	},
+	"scripts": {
+		"build": "vite build && vue-tsc -p tsconfig.build.json",
+		"prepack": "pnpm run build"
+	},
+	"peerDependencies": {
+		"vue": "^3.5.0"
+	},
+	"dependencies": {
+		"naive-ui": "2.45.3"
+	},
+	"devDependencies": {
+		"@vitejs/plugin-vue": "6.1.2",
+		"vite": "8.4.0",
+		"@vitejs/plugin-vue-jsx": "5.1.8",
+		"vue": "3.5.46"
+	}
 }

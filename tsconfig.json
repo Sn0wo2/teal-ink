@@ -1,20 +1,23 @@
 {
-  "extends": "./tsconfig.base.json",
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "allowImportingTsExtensions": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "verbatimModuleSyntax": true,
-    "erasableSyntaxOnly": true,
-    "resolveJsonModule": true,
-    "types": ["vite/client", "node"],
-    "customConditions": ["teal-ink-source"]
-  },
-  "vueCompilerOptions": {
-    "checkUnknownComponents": true
-  },
-  "include": ["packages/**/*.ts", "packages/**/*.vue", "examples/**/*.ts", "examples/**/*.vue"],
-  "exclude": ["**/dist/**", "**/node_modules/**"]
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"verbatimModuleSyntax": true,
+		"erasableSyntaxOnly": true,
+		"resolveJsonModule": true,
+		"types": ["vite/client", "node"],
+		"customConditions": ["teal-ink-source"],
+		"jsx": "preserve",
+		"jsxImportSource": "vue"
+	},
+	"vueCompilerOptions": {
+		"checkUnknownComponents": true
+	},
+	"include": ["packages/**/*.ts", "packages/**/*.vue", "examples/**/*.ts", "examples/**/*.vue", "vite.config.ts"],
+	"exclude": ["**/dist/**", "**/node_modules/**"]
 }
