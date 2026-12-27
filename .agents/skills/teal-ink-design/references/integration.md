@@ -1,7 +1,11 @@
 # Web integration
 
-- **Vue:** Import `@teal-ink/vue/style.css` once and wrap the app in `TiProvider` with matching `locale` and `date-locale`. The provider themes its subtree and starts in light mode; `mode="system"` follows the OS, and `global` also themes the document root. Without `global`, keep token-dependent overlays inside the provider. `useMessage` and `useDialog` work without extra providers, and Naive UI headings use the serif
-- **Custom elements:** Import `@teal-ink/elements/register` and wrap `ti-*` controls in `ti-provider`; styles are included. Import `@teal-ink/elements/register-full` instead when you need `ti-component` for other Naive UI components
-- **Plain CSS:** Copy [tokens.css](../assets/tokens.css) into the app and set `data-ti-theme` on the theme root to `light` or `dark`, following `prefers-color-scheme` while system mode is selected. The sheet defines only variables and `color-scheme`; apply the roles in your own components
+[Installation](https://github.com/Sn0wo2/teal-ink#installation) · [Vue and HTML](https://teal-ink.me0wo.cc/#start) · [Components](https://teal-ink.me0wo.cc/#components)
 
-For custom controls, keep keyboard focus visible, give coarse pointers 44 px targets, and honor reduced motion. In an existing integration, prefer the live package tokens over the bundled snapshot
+Prefer installed package tokens over the portable snapshot.
+
+- **CSS** · Import `@teal-ink/vue/tokens.css` for system appearance and reduced motion without Vue at runtime. For a standalone copy, use [tokens.css](../assets/tokens.css) and set `data-ti-theme="light"` or `"dark"` on the theme root. Follow `prefers-color-scheme` while in system mode. Both provide variables for your own styles.
+- **Vue** · Import `@teal-ink/vue/style.css` once. Wrap the app in `TiProvider` with matching `locale` and `date-locale`. It defaults to light and themes descendants. Use `mode="system"` to follow the OS and `global` to theme the document root. Otherwise keep token-dependent overlays inside the provider. `useMessage` and `useDialog` need no extra providers.
+- **Custom elements** · Import `@teal-ink/elements/register` once and wrap `ti-*` controls in `ti-provider`. Styles are included. Choose `register-full` for `ti-component` and other Naive UI components. Without a bundler load the corresponding `dist/register.global.js` or `dist/register-full.global.js`.
+
+Inside a provider use `.ti-glass` for floating surfaces and `.ti-light` for custom targets. Raised Teal Ink cards already have glass. Check [lighting and fallbacks](effects.md).

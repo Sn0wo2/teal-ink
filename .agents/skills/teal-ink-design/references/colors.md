@@ -1,8 +1,14 @@
 # Teal Ink colors
 
+[Palette](https://teal-ink.me0wo.cc/#colors) · [Role definitions](https://github.com/Sn0wo2/teal-ink/blob/main/packages/teal-ink/src/tokens.ts) · [Layer decisions](https://github.com/Sn0wo2/teal-ink/blob/main/DESIGN.md#give-each-layer-a-job)
+
+Use `canvas` for the page, `surface` for groups and `raised` for overlays. Tune each mode independently. Keep instructions legible. Use `borderStrong` for empty fields, `border` for grouping and `borderSubtle` for decoration.
+
+Pair teal fills with `onAccent`, lighten on hover and darken on press. Use `accentText` for links. Pair `selection` with `onSelection` and a visible marker. Keep the focus outline at least 2 px wide and clear of clipping and sticky bars.
+
 Fixed swatches: paper `#faf9f5`, ivory `#f5f4ed`, sand `#e8e6dc`, ink `#141413`, charcoal `#292929`, teal `#39c5bb`, sage `#8a9a78`
 
-Role values are sRGB and match `themes` in `packages/teal-ink/src/tokens.ts`; the variables match [tokens.css](../assets/tokens.css). Eight-digit values are `#RRGGBBAA`; convert or composite them for the target medium
+Role values are sRGB and match `themes`. Variables match [tokens.css](../assets/tokens.css). Eight-digit values are `#RRGGBBAA`; convert or composite them for the target medium
 
 | Role | Variable | Light | Dark |
 | --- | --- | --- | --- |

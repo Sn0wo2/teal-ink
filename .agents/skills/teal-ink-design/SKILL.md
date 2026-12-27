@@ -8,20 +8,20 @@ license: Apache-2.0
 
 # Teal Ink (青墨)
 
-Identify the medium, the first thing the reader needs to understand and the action they can take. For a review, trace one complete task and report the failing state, its effect and the smallest correction. For a new design, carry the same task through narrow layouts and both themes where applicable.
+Start with the medium, reading order and primary task. Follow the [design guide](https://github.com/Sn0wo2/teal-ink/blob/main/DESIGN.md) and use the relevant references below.
 
-## Assign roles
+- [Colors](references/colors.md) · Reserve fixed swatches for marks and samples. Build on warm paper or ink. Use teal for the primary action, sage for support and neutral text for reading. Pair status colors with words or shapes.
+- [Layout and imagery](references/layout.md) · Group with space. Use serif headings, sans for reading and controls, mono for code. Preserve the subject and reading order across sizes.
+- [Interaction and recovery](references/patterns.md) · Keep selection distinct from hover and focus. Preserve work through reflow, navigation and failure.
+- [Motion and glass](references/effects.md) · Show results immediately. Keep reading and editing opaque. Use light to reveal floating layers and pointer targets.
+- [Web integration](references/integration.md) · Choose CSS, Vue or custom elements for browser work.
 
-- Reserve the seven fixed swatches for marks and samples. Assign color by role: warm neutrals dominate, teal marks the primary action or a focal accent, and sage supports. Use ink on teal fills and neutral primary/secondary text for reading
-- Anchor light work in warm paper and dark work in warm ink. Separate base, local, and raised layers with small lightness shifts or restrained edges. Calibrate each mode separately. Keep reading surfaces opaque. Use a single 20 px blur with 145% saturation. Tint sticky navigation at 78%, raised surfaces at 84%, search and compact chapter sheets at 90%, and menus at 94%. Keep light on the upper edge and a soft shadow below. Let a local teal reflection follow the mouse over controls. Keep keyboard focus explicit and turn off tracking for reduced motion. Restore solid fills for reduced transparency or high contrast
-- Use 160 ms ease-out for control feedback. Settle precise indicators with critical damping over 360 ms. Keep focus immediate and skip transitions for reduced motion
-- Build hierarchy with type and spacing: group related content closely, use sans for reading, serif for display, and mono for code where useful
-- Where applicable, use muted green for success, purple for info, amber for warning, and red for error. Keep meanings consistent and pair color with text or shape. In interactive work, keep teal-family selection and focus distinct from hover; lighten accent on hover, darken on press
+## Review one complete task
 
-Use [exact color values](references/colors.md) when specifying colors. Read [web integration](references/integration.md) only for browser work.
+Check applicable modes on real backgrounds. Require 4.5:1 for body text and 3:1 for large text, focus and essential boundaries. Verify meaning in grayscale.
 
-## Verify the result
+For interfaces, test narrow layouts, 200% text, keyboard dismissal and focus return, reduced motion and recovery after a failed save. Keep touch targets at least 44 × 44 logical units and offer a single-pointer alternative to dragging.
 
-- Check 4.5:1 for body text and 3:1 for large text, keyboard focus and essential boundaries against the actual background. Check grayscale for meaning that depends on color.
-- For interactive work, resize during editing and verify the draft and selection survive. Test keyboard order, visible focus, Escape and focus restoration. Keep touch targets at least 44 × 44 logical units and offer an alternative to dragging.
-- For slides, documents and print, inspect the exported result at the intended reading size. Check line breaks, page boundaries and captions. When rendering or device testing is unavailable, identify what still needs inspection.
+For documents, slides and print, inspect the export at reading size for line breaks, page boundaries and captions.
+
+For reviews, report each failing state, its effect and the smallest correction. Flag any checks you could not run.
