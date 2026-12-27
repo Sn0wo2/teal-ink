@@ -1,21 +1,30 @@
-<script setup lang="ts">
-import { NEmpty } from '@teal-ink/vue'
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { examples } from '../examples'
+<script lang="tsx">
+import { NEmpty } from "@teal-ink/vue"
+import { defineComponent, computed } from "vue"
+import { useI18n } from "vue-i18n"
 
-const props = defineProps<{ name: string }>()
-const { t } = useI18n({ useScope: 'global' })
-const example = computed(() => examples.find(({ name }) => name === props.name))
+import { examples } from "../examples"
+
+export default defineComponent({
+	name: "StandaloneExample",
+	props: { name: { type: String, required: true } },
+	setup(props) {
+		const { t } = useI18n()
+		const example = computed(() => examples.find(({ name }) => name === props.name))
+		return () => (
+			<main class="standalone">
+				{example.value ? (
+					<example.value.component />
+				) : (
+					<NEmpty description={t("standalone.missing", { name: props.name })} />
+				)}
+			</main>
+		)
+	},
+})
 </script>
 
-<template>
-  <main class="standalone">
-    <component :is="example.component" v-if="example" />
-    <NEmpty v-else :description="t('standalone.missing', { name })" />
-  </main>
-</template>
-
-<style scoped>
-.standalone { padding: var(--ti-space-6); }
+<style scoped lang="stylus">
+.standalone
+	padding: var(--ti-space-6)
 </style>

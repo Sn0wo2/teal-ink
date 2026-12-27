@@ -1,25 +1,30 @@
-<script setup lang="ts">
-import { NCheckbox, NCheckboxGroup, NFlex } from '@teal-ink/vue'
-import { computed, ref } from 'vue'
+<script lang="tsx">
+import { NCheckbox, NCheckboxGroup, NFlex } from "@teal-ink/vue"
+import { defineComponent, computed, ref } from "vue"
+import { useI18n } from "vue-i18n"
 
-const steps = ['proofread', 'cover', 'links', 'schedule']
-const done = ref<Array<string | number>>(['proofread', 'cover'])
-const allDone = computed(() => done.value.length === steps.length)
+export default defineComponent(() => {
+	const steps = ["proofread", "cover", "links", "schedule"]
+	const done = ref<Array<string | number>>(["proofread", "cover"])
+	const allDone = computed(() => done.value.length === steps.length)
+	const { t } = useI18n()
+	return () => (
+		<NFlex vertical size={12}>
+			<NCheckbox
+				checked={allDone.value}
+				indeterminate={done.value.length > 0 && !allDone.value}
+				onUpdate:checked={(checked) => (done.value = checked ? [...steps] : [])}
+			>
+				{t("examples.NCheckbox.all")}
+			</NCheckbox>
+			<NCheckboxGroup v-model:value={done.value}>
+				<NFlex vertical size={10} style="padding-inline-start: 26px">
+					{steps.map((step) => (
+						<NCheckbox key={step} value={step} label={t(`examples.NCheckbox.steps.${step}`)} />
+					))}
+				</NFlex>
+			</NCheckboxGroup>
+		</NFlex>
+	)
+})
 </script>
-
-<template>
-  <NFlex vertical :size="12">
-    <NCheckbox
-      :checked="allDone"
-      :indeterminate="done.length > 0 && !allDone"
-      @update:checked="(checked) => (done = checked ? [...steps] : [])"
-    >
-      {{ $t('examples.NCheckbox.all') }}
-    </NCheckbox>
-    <NCheckboxGroup v-model:value="done">
-      <NFlex vertical :size="10" style="padding-inline-start: 26px">
-        <NCheckbox v-for="step in steps" :key="step" :value="step" :label="$t(`examples.NCheckbox.steps.${step}`)" />
-      </NFlex>
-    </NCheckboxGroup>
-  </NFlex>
-</template>

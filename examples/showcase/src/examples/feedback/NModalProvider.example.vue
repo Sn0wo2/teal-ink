@@ -1,10 +1,14 @@
-<script setup lang="ts">
-import { NModalProvider } from '@teal-ink/vue'
-import ModalProviderActions from './parts/ModalProviderActions.vue'
-</script>
+<script lang="tsx">
+import { NModalProvider } from "@teal-ink/vue"
+import { defineComponent } from "vue"
 
-<template>
-  <NModalProvider>
-    <ModalProviderActions />
-  </NModalProvider>
-</template>
+import ModalProviderActions from "./parts/ModalProviderActions.vue"
+
+export default defineComponent(() => {
+	return () => (
+		<NModalProvider>
+			<ModalProviderActions />
+		</NModalProvider>
+	)
+})
+</script>

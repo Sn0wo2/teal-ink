@@ -1,30 +1,39 @@
-<script setup lang="ts">
-import { NButton, NFlex, NText, NTooltip } from '@teal-ink/vue'
+<script lang="tsx">
+import { NButton, NFlex, NText, NTooltip } from "@teal-ink/vue"
+import { defineComponent } from "vue"
+import { useI18n } from "vue-i18n"
+
+export default defineComponent(() => {
+	const { t } = useI18n()
+	return () => (
+		<NFlex align="center" size={16}>
+			<NTooltip
+				v-slots={{
+					trigger: () => <NText class="hint">{t("examples.NTooltip.readingTime")}</NText>,
+					default: () => <> {t("examples.NTooltip.readingTimeTip")}</>,
+				}}
+			/>
+			<NTooltip
+				placement="bottom"
+				v-slots={{
+					trigger: () => (
+						<span>
+							<NButton type="primary" disabled>
+								{t("examples.NTooltip.publish")}
+							</NButton>
+						</span>
+					),
+					default: () => <> {t("examples.NTooltip.publishTip")}</>,
+				}}
+			/>
+		</NFlex>
+	)
+})
 </script>
 
-<template>
-  <NFlex align="center" :size="16">
-    <NTooltip>
-      <template #trigger>
-        <NText class="hint">{{ $t('examples.NTooltip.readingTime') }}</NText>
-      </template>
-      {{ $t('examples.NTooltip.readingTimeTip') }}
-    </NTooltip>
-    <NTooltip placement="bottom">
-      <template #trigger>
-        <span>
-          <NButton type="primary" disabled>{{ $t('examples.NTooltip.publish') }}</NButton>
-        </span>
-      </template>
-      {{ $t('examples.NTooltip.publishTip') }}
-    </NTooltip>
-  </NFlex>
-</template>
-
-<style scoped>
-.hint {
-  text-decoration: underline dotted;
-  text-underline-offset: 0.25em;
-  cursor: help;
-}
+<style scoped lang="stylus">
+.hint
+	text-decoration: underline dotted
+	text-underline-offset: 0.25em
+	cursor: help
 </style>

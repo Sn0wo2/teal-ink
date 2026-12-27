@@ -1,11 +1,16 @@
-<script setup lang="ts">
-import { NButton, NEmpty } from '@teal-ink/vue'
-</script>
+<script lang="tsx">
+import { NButton, NEmpty } from "@teal-ink/vue"
+import { defineComponent } from "vue"
+import { useI18n } from "vue-i18n"
 
-<template>
-  <NEmpty :description="$t('examples.NEmpty.description')" style="max-width: 420px">
-    <template #extra>
-      <NButton size="small">{{ $t('examples.NEmpty.invite') }}</NButton>
-    </template>
-  </NEmpty>
-</template>
+export default defineComponent(() => {
+	const { t } = useI18n()
+	return () => (
+		<NEmpty
+			description={t("examples.NEmpty.description")}
+			style="max-width: 420px"
+			v-slots={{ extra: () => <NButton size="small">{t("examples.NEmpty.invite")}</NButton> }}
+		/>
+	)
+})
+</script>

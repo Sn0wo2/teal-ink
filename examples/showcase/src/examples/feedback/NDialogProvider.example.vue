@@ -1,10 +1,14 @@
-<script setup lang="ts">
-import { NDialogProvider } from '@teal-ink/vue'
-import DialogProviderActions from './parts/DialogProviderActions.vue'
-</script>
+<script lang="tsx">
+import { NDialogProvider } from "@teal-ink/vue"
+import { defineComponent } from "vue"
 
-<template>
-  <NDialogProvider>
-    <DialogProviderActions />
-  </NDialogProvider>
-</template>
+import DialogProviderActions from "./parts/DialogProviderActions.vue"
+
+export default defineComponent(() => {
+	return () => (
+		<NDialogProvider>
+			<DialogProviderActions />
+		</NDialogProvider>
+	)
+})
+</script>

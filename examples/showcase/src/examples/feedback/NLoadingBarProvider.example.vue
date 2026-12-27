@@ -1,10 +1,14 @@
-<script setup lang="ts">
-import { NLoadingBarProvider } from '@teal-ink/vue'
-import LoadingBarProviderActions from './parts/LoadingBarProviderActions.vue'
-</script>
+<script lang="tsx">
+import { NLoadingBarProvider } from "@teal-ink/vue"
+import { defineComponent } from "vue"
 
-<template>
-  <NLoadingBarProvider>
-    <LoadingBarProviderActions />
-  </NLoadingBarProvider>
-</template>
+import LoadingBarProviderActions from "./parts/LoadingBarProviderActions.vue"
+
+export default defineComponent(() => {
+	return () => (
+		<NLoadingBarProvider>
+			<LoadingBarProviderActions />
+		</NLoadingBarProvider>
+	)
+})
+</script>

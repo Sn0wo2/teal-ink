@@ -1,10 +1,14 @@
-<script setup lang="ts">
-import { NMessageProvider } from '@teal-ink/vue'
-import MessageProviderActions from './parts/MessageProviderActions.vue'
-</script>
+<script lang="tsx">
+import { NMessageProvider } from "@teal-ink/vue"
+import { defineComponent } from "vue"
 
-<template>
-  <NMessageProvider :max="3" keep-alive-on-hover>
-    <MessageProviderActions />
-  </NMessageProvider>
-</template>
+import MessageProviderActions from "./parts/MessageProviderActions.vue"
+
+export default defineComponent(() => {
+	return () => (
+		<NMessageProvider max={3} keepAliveOnHover>
+			<MessageProviderActions />
+		</NMessageProvider>
+	)
+})
+</script>

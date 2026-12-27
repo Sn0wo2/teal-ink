@@ -1,10 +1,14 @@
-<script setup lang="ts">
-import { NNotificationProvider } from '@teal-ink/vue'
-import NotificationProviderActions from './parts/NotificationProviderActions.vue'
-</script>
+<script lang="tsx">
+import { NNotificationProvider } from "@teal-ink/vue"
+import { defineComponent } from "vue"
 
-<template>
-  <NNotificationProvider :max="3">
-    <NotificationProviderActions />
-  </NNotificationProvider>
-</template>
+import NotificationProviderActions from "./parts/NotificationProviderActions.vue"
+
+export default defineComponent(() => {
+	return () => (
+		<NNotificationProvider max={3}>
+			<NotificationProviderActions />
+		</NNotificationProvider>
+	)
+})
+</script>

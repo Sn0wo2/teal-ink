@@ -1,13 +1,21 @@
-<script setup lang="ts">
-import { NColorPicker, NFlex, NText, palette } from '@teal-ink/vue'
-import { ref } from 'vue'
+<script lang="tsx">
+import { NColorPicker, NFlex, NText, palette } from "@teal-ink/vue"
+import { defineComponent, ref } from "vue"
+import { useI18n } from "vue-i18n"
 
-const value = ref<string>(palette.sage)
+export default defineComponent(() => {
+	const value = ref<string>(palette.sage)
+	const { t } = useI18n()
+	return () => (
+		<NFlex vertical size={8} class="example-field">
+			<NText depth="3">{t("examples.NColorPicker.label")}</NText>
+			<NColorPicker
+				v-model:value={value.value}
+				swatches={Object.values(palette)}
+				modes={["hex"]}
+				showAlpha={false}
+			/>
+		</NFlex>
+	)
+})
 </script>
-
-<template>
-  <NFlex vertical :size="8" class="example-field">
-    <NText depth="3">{{ $t('examples.NColorPicker.label') }}</NText>
-    <NColorPicker v-model:value="value" :swatches="Object.values(palette)" :modes="['hex']" :show-alpha="false" />
-  </NFlex>
-</template>

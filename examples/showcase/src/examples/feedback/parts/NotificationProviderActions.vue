@@ -1,36 +1,38 @@
-<script setup lang="ts">
-import { NButton, NFlex, useNotification } from '@teal-ink/vue'
-import { h } from 'vue'
-import { useI18n } from 'vue-i18n'
+<script lang="tsx">
+import { NButton, NFlex, useNotification } from "@teal-ink/vue"
+import { defineComponent } from "vue"
+import { useI18n } from "vue-i18n"
 
-const { t } = useI18n({ useScope: 'global' })
-const notification = useNotification()
+export default defineComponent(() => {
+	const { t } = useI18n()
+	const notification = useNotification()
 
-function replyArrived() {
-  const reply = notification.info({
-    title: t('examples.NNotificationProvider.replyTitle'),
-    content: t('examples.NNotificationProvider.replyContent'),
-    meta: t('examples.NNotificationProvider.replyMeta'),
-    action: () =>
-      h(NButton, { text: true, type: 'primary', onClick: () => reply.destroy() }, () =>
-        t('examples.NNotificationProvider.markRead'),
-      ),
-  })
-}
+	function replyArrived() {
+		const reply = notification.info({
+			title: t("examples.NNotificationProvider.replyTitle"),
+			content: t("examples.NNotificationProvider.replyContent"),
+			meta: t("examples.NNotificationProvider.replyMeta"),
+			action: () => (
+				<NButton text type="primary" onClick={() => reply.destroy()}>
+					{t("examples.NNotificationProvider.markRead")}
+				</NButton>
+			),
+		})
+	}
 
-function backupDone() {
-  notification.success({
-    title: t('examples.NNotificationProvider.backupTitle'),
-    content: t('examples.NNotificationProvider.backupContent'),
-    duration: 4000,
-    keepAliveOnHover: true,
-  })
-}
+	function backupDone() {
+		notification.success({
+			title: t("examples.NNotificationProvider.backupTitle"),
+			content: t("examples.NNotificationProvider.backupContent"),
+			duration: 4000,
+			keepAliveOnHover: true,
+		})
+	}
+	return () => (
+		<NFlex>
+			<NButton onClick={replyArrived}>{t("examples.NNotificationProvider.reply")}</NButton>
+			<NButton onClick={backupDone}>{t("examples.NNotificationProvider.backup")}</NButton>
+		</NFlex>
+	)
+})
 </script>
-
-<template>
-  <NFlex>
-    <NButton @click="replyArrived">{{ t('examples.NNotificationProvider.reply') }}</NButton>
-    <NButton @click="backupDone">{{ t('examples.NNotificationProvider.backup') }}</NButton>
-  </NFlex>
-</template>
